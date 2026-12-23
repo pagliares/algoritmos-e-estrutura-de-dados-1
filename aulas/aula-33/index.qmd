@@ -1,0 +1,22 @@
+---
+title: "Aula 33 · Prova 2"
+subtitle: "Seg 13/12/2027 · 21h · Avaliação"
+---
+
+## Conteúdo
+
+Conteúdo das aulas 21 a 31.
+
+## Materiais
+
+Nesta aula não há materiais.
+
+## Entregas
+
+Prova 2.
+
+## Estudo da semana
+
+**Semana 17** · Seg 13/12 a Dom 19/12 · aulas 33 a 36
+
+É a semana da Prova 2 e das apresentações do projeto final. O plano desta semana sai junto com o enunciado do [projeto final](../../projeto/index.qmd).

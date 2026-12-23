@@ -1,0 +1,12 @@
+---
+title: "9. Quick sort"
+subtitle: "Unidade 3 · Ordenação"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [17](../aulas/aula-17/index.qmd).
+
+## O que vem neste capítulo
+
+- Pivô e partição
+- Implementação recursiva
+- Caso médio, pior caso e escolha do pivô

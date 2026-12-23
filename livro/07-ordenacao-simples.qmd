@@ -1,0 +1,14 @@
+---
+title: "7. Bubble, selection e insertion sort"
+subtitle: "Unidade 3 · Ordenação"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha as aulas [12](../aulas/aula-12/index.qmd), [13](../aulas/aula-13/index.qmd) e [14](../aulas/aula-14/index.qmd).
+
+## O que vem neste capítulo
+
+- O problema da ordenação e os algoritmos estáveis
+- Bubble sort
+- Selection sort
+- Insertion sort
+- Quando um algoritmo O(n²) é suficiente

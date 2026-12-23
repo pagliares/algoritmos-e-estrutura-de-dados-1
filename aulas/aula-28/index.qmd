@@ -1,0 +1,21 @@
+---
+title: "Aula 28 · Deques e aplicações"
+subtitle: "Seg 29/11/2027 · 21h · Unidade 5 · Pilhas e filas"
+---
+
+## Conteúdo
+
+Inserção e eliminação nas duas pontas; `collections.deque`; escolha da estrutura para cada problema.
+
+## Materiais
+
+- Livro: [capítulo 16, Deques](../../livro/16-deques.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 15 está na [página da aula 29](../aula-29/index.qmd#estudo-da-semana).

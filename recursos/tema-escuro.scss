@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+// Modo escuro do site, nos mesmos tons de verde-noite da capa da disciplina.
+// Parte do tema cosmo, para manter fontes e espaçamentos do modo claro.
+
+$body-bg: #0a211d;
+$body-color: #dcebe6;
+$link-color: #7fdcc0;
+$headings-color: #f2fbf8;
+$text-muted: #9dbdb3;
+
+$border-color: #25493f;
+$table-border-color: #25493f;
+$table-striped-bg: rgba(159, 255, 215, 0.05);
+$table-hover-bg: rgba(159, 255, 215, 0.08);
+
+$code-color: #ffb4a2;
+$code-bg: #0f2f29;
+$code-block-bg: #0f2f29;
+
+$toc-color: #9dbdb3;
+$footer-bg: #071a17;
+$footer-fg: #9dbdb3;
+
+/*-- scss:rules --*/
+// Tabelas: cabeçalho com linha mais visível sobre o fundo escuro.
+.table > thead { border-bottom-color: #4a8676; }
+.table { --bs-table-color: #{$body-color}; }
+
+// Selo do Colab e outras imagens com fundo transparente continuam legíveis.
+img[src*="colab-badge"] { filter: none; }
+
+// Caixas de aviso: fundo levemente destacado do fundo da página.
+.callout { background-color: #0e2b26; }

@@ -1,0 +1,24 @@
+---
+title: "Aula 35 · Projeto final: apresentações II"
+subtitle: "Qua 15/12/2027 · 21h · Projeto final"
+---
+
+::: {.callout-note}
+Reposição de segunda-feira, conforme o calendário acadêmico. O horário é o mesmo da segunda.
+:::
+
+## Conteúdo
+
+Apresentação dos projetos.
+
+## Materiais
+
+Em breve.
+
+## Entregas
+
+As regras de entrega estão em definição na página do [projeto final](../../projeto/index.qmd).
+
+## Estudo da semana
+
+O estudo em casa da semana 17 está na [página da aula 33](../aula-33/index.qmd#estudo-da-semana).

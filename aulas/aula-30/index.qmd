@@ -1,0 +1,21 @@
+---
+title: "Aula 30 · Colisões I: encadeamento"
+subtitle: "Seg 06/12/2027 · 21h · Unidade 6 · Tabelas hash"
+---
+
+## Conteúdo
+
+Por que há colisões; uma lista em cada posição; eliminação.
+
+## Materiais
+
+- Livro: [capítulo 18, Colisões](../../livro/18-colisoes.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 16 está na [página da aula 31](../aula-31/index.qmd#estudo-da-semana).

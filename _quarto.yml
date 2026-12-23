@@ -1,0 +1,110 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "*.ipynb"
+    - "!estudo-professor/"
+    - "!README.md"
+    - "!DECISOES.md"
+
+lang: pt-BR
+
+# Texto justificado nos slides (ver recursos/slides-alinhamento.html)
+filters:
+  - recursos/slides-alinhamento.lua
+
+website:
+  title: "Algoritmos e Estruturas de Dados I"
+  description: "Disciplina Algoritmos e Estruturas de Dados I · Bacharelado em Ciência de Dados · Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG, campus Varginha · 2027/02"
+  site-url: "https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/"
+  repo-url: "https://github.com/pagliares/algoritmos-e-estrutura-de-dados-1"
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    # Título curto: o nome completo não cabe ao lado do menu em telas de notebook.
+    title: "AED I"
+    background: "#06231f"
+    foreground: "#e8eef7"
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Livro"
+        href: livro/index.qmd
+      - text: "Cronograma"
+        href: cronograma.qmd
+      - text: "Estudo em casa"
+        href: estudo.qmd
+      - text: "Exercícios"
+        href: exercicios/index.qmd
+      - text: "Avaliação"
+        href: avaliacao.qmd
+      - text: "Projeto final"
+        href: projeto/index.qmd
+      - text: "Referências"
+        href: referencias.qmd
+      - text: "Professor"
+        href: professor.qmd
+    right:
+      - text: "Ambiente"
+        href: ambiente.qmd
+      - icon: github
+        href: "https://github.com/pagliares/algoritmos-e-estrutura-de-dados-1"
+  sidebar:
+    # Menu lateral do livro: aparece só nas páginas da pasta livro/.
+    - id: livro
+      title: "Livro"
+      style: docked
+      collapse-level: 2
+      contents:
+        - text: "Sobre o livro"
+          href: livro/index.qmd
+        - section: "Unidade 1 · Complexidade, arrays e memória"
+          contents:
+            - livro/01-algoritmos-e-estruturas.qmd
+            - livro/02-analise-de-algoritmos.qmd
+            - livro/03-memoria-e-referencias.qmd
+            - livro/04-arrays.qmd
+        - section: "Unidade 2 · Recursão e pesquisa"
+          contents:
+            - livro/05-recursao.qmd
+            - livro/06-pesquisa.qmd
+        - section: "Unidade 3 · Ordenação"
+          contents:
+            - livro/07-ordenacao-simples.qmd
+            - livro/08-merge-sort.qmd
+            - livro/09-quick-sort.qmd
+            - livro/10-ordenacao-na-pratica.qmd
+        - section: "Unidade 4 · Listas encadeadas"
+          contents:
+            - livro/11-classes-objetos-e-nos.qmd
+            - livro/12-listas-encadeadas.qmd
+            - livro/13-listas-duplas-e-circulares.qmd
+        - section: "Unidade 5 · Pilhas e filas"
+          contents:
+            - livro/14-pilhas.qmd
+            - livro/15-filas.qmd
+            - livro/16-deques.qmd
+        - section: "Unidade 6 · Tabelas hash"
+          contents:
+            - livro/17-tabelas-hash.qmd
+            - livro/18-colisoes.qmd
+  page-footer:
+    # Foto do professor em círculo, à esquerda da identificação em duas linhas
+    # (disciplina; professor, instituto e semestre). Tamanho, forma e arranjo
+    # vão no próprio atributo style, para não depender de um site.css antigo
+    # guardado no cache do navegador.
+    center: '[![](/recursos/capa/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,200,87,0.55)" fig-alt="Foto do professor Rodrigo Martins Pagliares"} [[Algoritmos e Estruturas de Dados I]{style="display:block"} [Prof. Rodrigo Martins Pagliares](/professor.qmd) · ICSA/UNIFAL-MG · 2027/02]{style="display:block;line-height:1.45"}]{.rodape-professor style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
+
+format:
+  html:
+    # Modo claro e modo escuro: o Quarto põe um ícone de alternância no menu
+    # e guarda a escolha do aluno no navegador. Na primeira visita, vale a
+    # preferência do sistema operacional. Os slides não são afetados.
+    theme:
+      light: cosmo
+      dark: [cosmo, recursos/tema-escuro.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-title: "Nesta página"
+    css: recursos/site.css

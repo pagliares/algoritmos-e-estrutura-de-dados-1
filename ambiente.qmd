@@ -1,0 +1,27 @@
+---
+title: "Configuração do ambiente"
+---
+
+## Opção 1: Google Colab (recomendada)
+
+Não é preciso instalar nada. Cada notebook do site terá um botão **Abrir no Colab**.
+
+Clique, entre com sua conta Google e execute as células com **Shift+Enter**. Para guardar suas alterações, use **Arquivo → Salvar uma cópia no Drive**.
+
+Se você ainda não tem conta Google, crie uma antes da aula 1 em <https://accounts.google.com/signup>.
+
+## Opção 2: instalação local
+
+Opcional, para quem quiser rodar os notebooks no próprio computador.
+
+1. Instale o Python 3.11 ou mais recente.
+2. Baixe o repositório e instale as dependências:
+
+```bash
+git clone https://github.com/pagliares/algoritmos-e-estrutura-de-dados-1.git
+cd algoritmos-e-estrutura-de-dados-1
+python -m venv .venv
+source .venv/bin/activate        # no Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter lab
+```

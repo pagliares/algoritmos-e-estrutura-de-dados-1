@@ -1,0 +1,37 @@
+---
+title: "N. Título do capítulo"
+subtitle: "Unidade N · Nome da unidade"
+---
+
+[Em construção]{.selo .selo-construcao} Este capítulo acompanha as aulas [X](../aulas/aula-0X/index.qmd) e [Y](../aulas/aula-0Y/index.qmd).
+
+Um parágrafo com o problema que motiva o capítulo, de preferência com dados reais.
+
+## Primeira ideia
+
+Texto, com um exemplo curto:
+
+```python
+def exemplo(valores):
+    for valor in valores:
+        print(valor)
+```
+
+## Quanto custa
+
+| Operação | Custo | Por quê |
+|---|:-:|---|
+| Visitar todos os elementos | O(n) | passa uma vez por elemento |
+
+## Pratique
+
+1. Exercício curto.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Texto da resposta.
+:::
+
+## Resumo
+
+- Uma frase por ideia do capítulo.

@@ -1,0 +1,12 @@
+---
+title: "16. Deques"
+subtitle: "Unidade 5 · Pilhas e filas"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [28](../aulas/aula-28/index.qmd).
+
+## O que vem neste capítulo
+
+- Operações nas duas pontas
+- `collections.deque`
+- Como escolher entre pilha, fila e deque

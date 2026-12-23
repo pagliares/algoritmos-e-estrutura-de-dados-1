@@ -1,0 +1,21 @@
+---
+title: "Aula 09 · Recursão II: custo e alternativas"
+subtitle: "Seg 30/08/2027 · 21h · Unidade 2 · Recursão e pesquisa"
+---
+
+## Conteúdo
+
+Custo de funções recursivas; recursão ou repetição; problemas comuns.
+
+## Materiais
+
+- Livro: [capítulo 5, Recursão](../../livro/05-recursao.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 5 está na [página da aula 10](../aula-10/index.qmd#estudo-da-semana).

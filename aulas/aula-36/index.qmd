@@ -1,0 +1,20 @@
+---
+title: "Aula 36 · Retrospectiva"
+subtitle: "Qui 16/12/2027 · 19h · Encerramento"
+---
+
+::: {.callout-note}
+Reposição de terça-feira, conforme o calendário acadêmico. O horário é o mesmo da terça.
+:::
+
+## Conteúdo
+
+Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso.
+
+## Materiais
+
+Em breve.
+
+## Entregas
+
+Nesta aula não há nada para me entregar.

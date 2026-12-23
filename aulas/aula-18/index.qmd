@@ -1,0 +1,32 @@
+---
+title: "Aula 18 · Ordenação na prática"
+subtitle: "Ter 05/10/2027 · 19h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+Comparação dos algoritmos vistos; `sorted` e `sort` do Python; ordenar por uma chave.
+
+## Materiais
+
+- Livro: [capítulo 10, Ordenação na prática](../../livro/10-ordenacao-na-pratica.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 9** · Seg 04/10 a Dom 10/10 · aulas 17 e 18 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 9](../../livro/09-quick-sort.qmd) do livro | 50 min |
+| Implementar o quick sort e provocar o pior caso | 1h10 |
+| Ler o [capítulo 10](../../livro/10-ordenacao-na-pratica.qmd) do livro | 30 min |
+| Ordenar uma pequena tabela de dados por mais de uma chave com `sorted` | 30 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

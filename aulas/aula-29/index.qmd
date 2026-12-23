@@ -1,0 +1,32 @@
+---
+title: "Aula 29 · Funções e tabelas hash"
+subtitle: "Ter 30/11/2027 · 19h · Unidade 6 · Tabelas hash"
+---
+
+## Conteúdo
+
+Da chave à posição; o que é uma boa função hash; inserção e pesquisa.
+
+## Materiais
+
+- Livro: [capítulo 17, Funções e tabelas hash](../../livro/17-tabelas-hash.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 15** · Seg 29/11 a Dom 05/12 · aulas 28 e 29 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 16](../../livro/16-deques.qmd) do livro | 30 min |
+| Resolver um problema curto com `collections.deque` | 40 min |
+| Ler o [capítulo 17](../../livro/17-tabelas-hash.qmd) do livro | 50 min |
+| Escrever duas funções hash para textos e comparar como distribuem cem palavras | 1h |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

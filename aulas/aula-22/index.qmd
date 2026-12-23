@@ -1,0 +1,32 @@
+---
+title: "Aula 22 · Lista encadeada I: criar, visitar e inserir"
+subtitle: "Ter 26/10/2027 · 19h · Unidade 4 · Listas encadeadas"
+---
+
+## Conteúdo
+
+Lista simplesmente encadeada; visita aos nós; inserção no início e no fim.
+
+## Materiais
+
+- Livro: [capítulo 12, Listas simplesmente encadeadas](../../livro/12-listas-encadeadas.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 11** · Seg 25/10 a Dom 31/10 · aulas 21 e 22 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 11](../../livro/11-classes-objetos-e-nos.qmd) do livro | 40 min |
+| Criar e encadear cinco nós à mão e desenhar o resultado | 30 min |
+| Ler o [capítulo 12](../../livro/12-listas-encadeadas.qmd) do livro, até a inserção | 40 min |
+| Implementar a lista com visita e inserção no início e no fim | 1h10 |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

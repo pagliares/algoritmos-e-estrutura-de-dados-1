@@ -1,0 +1,19 @@
+---
+title: "Referências"
+---
+
+O material principal da disciplina é o [livro](livro/index.qmd) que escrevo e publico neste site. Os títulos abaixo são a bibliografia oficial da ementa e servem para quem quiser consultar outra explicação. A maioria usa a linguagem C ou Java; nas aulas e no livro, usamos Python.
+
+## Básicas
+
+- BACKES, André Ricardo. *Algoritmos e estruturas de dados em linguagem C*. Rio de Janeiro: LTC, 2023. E-book. ISBN 9788521638315. Disponível em: <https://integrada.minhabiblioteca.com.br/books/9788521638315>. Acesso em: 9 dez. 2025.
+- PINTO, Rafael Albuquerque et al. *Estrutura de dados*. Porto Alegre: SAGAH, 2020. E-book. ISBN 9786581492953. Disponível em: <https://integrada.minhabiblioteca.com.br/books/9786581492953>. Acesso em: 9 dez. 2025.
+- PEREIRA, Silvio do Lago. *Estruturas de dados em C: uma abordagem didática*. São Paulo: Erica, 2016. E-book. ISBN 9788536517254. Disponível em: <https://integrada.minhabiblioteca.com.br/books/9788536517254>. Acesso em: 9 dez. 2025.
+
+## Complementares
+
+- TENENBAUM, Aaron M. *Estruturas de dados usando C*. São Paulo: Makron Books, 2005. 884 p. ISBN 8534603480.
+- SZWARCFITER, Jayme Luiz; MARKENZON, Lilian. *Estruturas de dados e seus algoritmos*. 3. ed. Rio de Janeiro: LTC, 2010. E-book. ISBN 9788521629955.
+- BHARGAVA, Aditya Y. *Entendendo algoritmos: um guia ilustrado para programadores e outros curiosos*. São Paulo: Novatec, 2017. E-book. ISBN 9788575226629.
+- GOODRICH, Michael T.; TAMASSIA, Roberto; COPSTEIN, Bernardo. *Estruturas de dados e algoritmos em Java*. 5. ed. Porto Alegre: Bookman, 2013.
+- CORMEN, Thomas H. et al. *Algoritmos: teoria e prática*. 4. ed. Rio de Janeiro: GEN LTC, 2024. E-book. ISBN 9788595159914. Disponível em: <https://integrada.minhabiblioteca.com.br/books/9788595159914>. Acesso em: 9 dez. 2025.

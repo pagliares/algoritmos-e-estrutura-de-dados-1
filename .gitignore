@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Quarto
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Material de estudo do professor (não publicar)
+/estudo-professor/
+
+# Dependência para gerar os PDFs dos slides (instalada no CI)
+node_modules/
+
+# Programa de ensino em PDF (leva os logos da UNIFAL-MG, que não entram no repositório público)
+/programa/

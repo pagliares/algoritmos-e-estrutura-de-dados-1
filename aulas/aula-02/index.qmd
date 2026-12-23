@@ -1,0 +1,31 @@
+---
+title: "Aula 02 · Algoritmos e estruturas de dados"
+subtitle: "Ter 03/08/2027 · 19h · Unidade 1 · Complexidade, arrays e memória"
+---
+
+## Conteúdo
+
+O que é um algoritmo; o que é uma estrutura de dados; a mesma tarefa com estruturas diferentes.
+
+## Materiais
+
+- Livro: [capítulo 1, Algoritmos e estruturas de dados](../../livro/01-algoritmos-e-estruturas.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 1** · Seg 02/08 a Dom 08/08 · aulas 1 e 2 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 1](../../livro/01-algoritmos-e-estruturas.qmd) do livro | 1h |
+| Preparar o [ambiente](../../ambiente.qmd) e rodar um primeiro programa | 30 min |
+| Rever listas, funções e repetições em Python, escrevendo três funções curtas que percorram uma lista | 1h30 |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

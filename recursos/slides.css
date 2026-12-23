@@ -1,0 +1,128 @@
+/* Estilo comum a todos os slides da disciplina */
+.reveal table { font-size: 0.6em; }
+.reveal pre code { font-size: 0.85em; line-height: 1.35; }
+.reveal .slide p, .reveal .slide li { font-size: 0.9em; }
+.reveal .callout { font-size: 0.85em; }
+
+/* Links de navegação no rodapé */
+.reveal .footer a { color: #2780e3; text-decoration: none; pointer-events: auto; }
+.reveal .footer a:hover { text-decoration: underline; }
+
+/* Indicação discreta do capítulo do livro da disciplina correspondente ao slide.
+   Uso, logo abaixo do título:  ::: {.secao-livro}  Livro · cap. 4  :::
+   Nos slides de conteúdo fica no canto superior direito; nos slides de abertura
+   de seção (título com #), fica logo abaixo do título. */
+.reveal .slides section .secao-livro {
+  position: absolute; top: 0; right: 0; margin: 0;
+  color: #8a8f98; letter-spacing: 0.02em;
+}
+.reveal .slides section .secao-livro p { font-size: 18px; margin: 0; }
+/* Reserva o canto para o título não passar por baixo da indicação. */
+.reveal .slides section.level2:has(> .secao-livro) > h2 { padding-right: 160px; }
+/* Indicação com o título do capítulo (ex.: "Livro · cap. 4 · *Arrays*").
+   Numa linha só, logo acima do título, para não apertar o título. */
+.reveal .slides section.level2 > .secao-livro:has(em) { top: -28px; white-space: nowrap; }
+.reveal .slides section.level2:has(> .secao-livro em) > h2 { padding-right: 0; }
+.reveal .slides section.level1 .secao-livro { position: static; margin-top: 0.4em; }
+.reveal .slides section.level1 .secao-livro p { font-size: 26px; }
+/* Mesma indicação dentro do texto, como no roteiro: [§1.1]{.secao-inline} */
+.reveal .secao-inline { color: #8a8f98; font-size: 0.7em; }
+
+/* Slide de capa: fundo da disciplina (recursos/capa/, gerado por scripts/gerar_capas.py).
+   Texto à esquerda, em branco; o lado direito fica livre para a foto do professor.
+   A foto do professor (recursos/capa/professor.png) entra à direita como segunda
+   camada do fundo do primeiro slide, sem mudar os arquivos .qmd. */
+.reveal #title-slide { text-align: left; padding-right: 34%; box-sizing: border-box; }
+.reveal #title-slide .subtitle {
+  color: #ffc857; font-size: 0.55em; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4em;
+}
+.reveal #title-slide .title { color: #ffffff; font-size: 1.9em; line-height: 1.1; }
+.reveal #title-slide .title::after {
+  content: ""; display: block; width: 110px; height: 5px;
+  background: #ffc857; margin-top: 0.45em;
+}
+.reveal #title-slide .quarto-title-author-name { color: #ffffff; font-weight: 600; }
+.reveal #title-slide .quarto-title-affiliation { color: #a5cfc3; font-size: 0.6em; }
+.reveal #title-slide .quarto-title-authors { justify-content: flex-start; }
+.reveal #title-slide .quarto-title-author { padding-left: 0; }
+/* Rodapé legível sobre fundo escuro (a capa declara data-background-color escuro). */
+.reveal.has-dark-background .footer a { color: #8ecae6; }
+.reveal.has-dark-background .slide-number { color: #a5cfc3; background: transparent; }
+
+/* Foto do professor no slide de capa (sempre o primeiro slide do deck), em tamanho
+   discreto no canto inferior direito, sem halo, fundida ao fundo escuro.
+   A segunda e a terceira regras cobrem o modo de impressão (?print-pdf), usado para gerar o PDF.
+   A terceira vale para decks com seções (títulos de nível 1): o reveal.js deixa as pilhas
+   de seção, vazias, antes das páginas, e a primeira página deixa de ser :first-child. */
+.reveal .backgrounds > .slide-background:first-child .slide-background-content,
+.reveal .slides > .pdf-page:first-child > .slide-background .slide-background-content,
+.reveal .slides > div.pdf-page:first-of-type > .slide-background .slide-background-content {
+  background-image: url("capa/professor.png"), url("capa/capa-listas.svg") !important;
+  background-size: 14% auto, cover !important;
+  background-position: right 1.5vw bottom, left center !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+/* Segundo slide de cada deck: título da aula, sem foto nem dados do professor
+   (o primeiro slide é a capa da disciplina). Uso, logo após o cabeçalho YAML:
+     # Título da aula {.titulo-aula}
+     ::: {.aula-numero}
+     Aula 04
+     :::                                                                       */
+.reveal .slides section.level1.titulo-aula h1 { font-size: 2.2em; line-height: 1.1; padding-right: 20%; }
+.reveal .slides section.level1.titulo-aula .aula-numero p {
+  color: #ffc857; font-size: 0.7em; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.6em;
+}
+
+/* No PDF a página é mais estreita que a tela 16:9 e o título encostaria no eixo y
+   do fundo: recua o texto como na tela. */
+html.print-pdf .reveal #title-slide { padding-left: 11% !important; padding-right: 22% !important; }
+
+/* Fundo dos slides internos combinando com a capa da disciplina.
+   Reveal copia as classes de cada slide (level1, level2...) para o elemento de
+   fundo correspondente, inclusive no modo de impressão (?print-pdf), por isso
+   as regras abaixo valem para a tela e para o PDF.
+   - Slides de conteúdo (##): verde bem claro, para a leitura no projetor, com
+     redemoinhos no estilo Van Gogh e a rede de nós da capa esmaecidos nas bordas
+     (recursos/fundo/slides-conteudo.svg, gerado por scripts/gerar-fundo-slides.py)
+     e títulos no verde-noite da capa.
+   - Slides de abertura de seção (#): o mesmo fundo escuro da capa. */
+.reveal .slide-background.level2 .slide-background-content {
+  background-color: #f4faf7;
+  background-image: url("fundo/slides-conteudo.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.reveal .slide-background.level1 .slide-background-content {
+  background-color: #06231f;
+  background-image: url("capa/capa-listas.svg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Títulos dos slides de conteúdo: verde-noite com o traço âmbar da capa. */
+.reveal .slides section.level2 > h2 { color: #06231f; }
+.reveal .slides section.level2 > h2::after {
+  content: ""; display: block; width: 70px; height: 4px;
+  background: #ffc857; margin-top: 0.25em;
+}
+/* Slides sem título (como a epígrafe) não ganham o traço. */
+.reveal .slides section.level2 > h2:empty::after { display: none; }
+
+/* Aberturas de seção: texto claro sobre o fundo escuro. */
+.reveal .slides section.level1 h1 { color: #ffffff; }
+.reveal .slides section.level1 h1::after {
+  content: ""; display: block; width: 110px; height: 5px;
+  background: #ffc857; margin-top: 0.35em;
+}
+.reveal .slides section.level1 .secao-livro p { color: #a5cfc3; }
+.reveal .slides section.level1 { text-align: left; }
+/* No PDF, recua o título da seção para não encostar no eixo y do fundo, como na capa. */
+html.print-pdf .reveal .slides section.level1 { padding-left: 11% !important; box-sizing: border-box; }
+
+/* Slide com código longo. Uso: ## Título {.codigo-compacto} */
+.reveal .slides section.codigo-compacto pre { margin: 0.3em 0; }
+.reveal .slides section.codigo-compacto pre code { font-size: 0.8em; line-height: 1.3; }
+.reveal .slides section.codigo-compacto p { margin: 0.3em 0; }

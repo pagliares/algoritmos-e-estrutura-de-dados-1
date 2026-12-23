@@ -1,0 +1,21 @@
+---
+title: "Aula 15 · Merge sort I: dividir e intercalar"
+subtitle: "Seg 27/09/2027 · 21h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+Dividir para conquistar; intercalar duas sequências ordenadas.
+
+## Materiais
+
+- Livro: [capítulo 8, Merge sort](../../livro/08-merge-sort.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 8 está na [página da aula 16](../aula-16/index.qmd#estudo-da-semana).

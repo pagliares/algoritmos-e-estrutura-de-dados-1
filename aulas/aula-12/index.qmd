@@ -1,0 +1,32 @@
+---
+title: "Aula 12 · Bubble sort"
+subtitle: "Ter 14/09/2027 · 19h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+O problema da ordenação; trocas entre vizinhos; parada antecipada; algoritmos estáveis.
+
+## Materiais
+
+- Livro: [capítulo 7, Bubble, selection e insertion sort](../../livro/07-ordenacao-simples.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 6** · Seg 13/09 a Dom 19/09 · aulas 11 e 12 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Terminar o [capítulo 6](../../livro/06-pesquisa.qmd) do livro | 40 min |
+| Implementar a pesquisa binária nas versões iterativa e recursiva e testar os casos extremos | 1h10 |
+| Ler o [capítulo 7](../../livro/07-ordenacao-simples.qmd) do livro, a parte do bubble sort | 30 min |
+| Implementar o bubble sort com parada antecipada | 40 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

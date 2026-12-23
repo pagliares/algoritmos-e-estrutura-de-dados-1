@@ -1,0 +1,21 @@
+---
+title: "Aula 17 · Quick sort"
+subtitle: "Seg 04/10/2027 · 21h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+Pivô e partição; caso médio e pior caso; escolha do pivô.
+
+## Materiais
+
+- Livro: [capítulo 9, Quick sort](../../livro/09-quick-sort.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 9 está na [página da aula 18](../aula-18/index.qmd#estudo-da-semana).

@@ -1,0 +1,80 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 01 · Apresentação do Programa de Ensino"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Apresentação do Programa de Ensino {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 01
+:::
+
+## Roteiro da aula
+
+- A disciplina: ementa e funcionamento
+- As seis unidades
+- O livro da disciplina
+- Avaliação e datas importantes
+- Ambiente de trabalho
+
+## Boas-vindas
+
+- Disciplina do **2º período** do bacharelado em Ciência de Dados, ICSA/UNIFAL-MG, campus Varginha.
+- **60 h** em **36 aulas** de 1h40min, de 2/8 a 16/12/2027.
+- **Segundas, das 21h às 22h40**, e **terças, das 19h às 20h40**, no Lab. Bloco B.
+- Todo o material fica no site: <https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/>
+
+## Ementa
+
+> Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estruturas de dados lineares: pesquisa, inserção, eliminação, visitas e ordenação; Ponteiros. Alocação dinâmica de memória. Tabelas Hash.
+
+## As seis unidades
+
+| Unidade | Aulas |
+|---|:-:|
+| 1. Complexidade, arrays e memória | 2–7 |
+| 2. Recursão e pesquisa | 8–11 |
+| 3. Ordenação | 12–18 |
+| 4. Listas encadeadas | 21–24 |
+| 5. Pilhas e filas | 25–28 |
+| 6. Tabelas hash | 29–31 |
+
+## O livro da disciplina
+
+- **Algoritmos e Estruturas de Dados em Python**, escrito por mim para esta turma.
+- Publico os capítulos no site ao longo do semestre.
+- Cada capítulo acompanha uma ou mais aulas e termina com exercícios para praticar.
+- Achou um erro ou um trecho confuso? Me avise: o texto melhora com a sua leitura.
+
+## Avaliação e datas
+
+- **Prova 1:** aula 20, terça 19/10, sobre as aulas 2 a 18.
+- **Prova 2:** aula 33, segunda 13/12, sobre as aulas 21 a 31.
+- **Projeto final:** apresentações nas aulas 34 e 35, em 14/12 e 15/12.
+- Os pesos e os critérios ficam na página **Avaliação** do site.
+
+## Estudo em casa
+
+- Reserve **no mínimo 3h20 por semana**, o mesmo tempo das aulas.
+- A página da aula traz o **Estudo da semana**, com atividades e tempos.
+- Escreva cada estrutura de dados sem olhar o material e teste os casos extremos.
+
+## Ambiente de trabalho
+
+- Usaremos **Python**, no Google Colab ou no seu computador.
+- Crie a sua conta Google, se ainda não tiver uma.
+- O passo a passo está na página **Ambiente** do site.

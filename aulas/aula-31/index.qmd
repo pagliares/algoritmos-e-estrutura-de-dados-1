@@ -1,0 +1,31 @@
+---
+title: "Aula 31 · Colisões II: endereçamento aberto"
+subtitle: "Ter 07/12/2027 · 19h · Unidade 6 · Tabelas hash"
+---
+
+## Conteúdo
+
+Sondagem linear; fator de carga; redimensionamento; como funcionam `dict` e `set`.
+
+## Materiais
+
+- Livro: [capítulo 18, Colisões](../../livro/18-colisoes.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 16** · Seg 06/12 a Dom 12/12 · aulas 30 a 32 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 18](../../livro/18-colisoes.qmd) do livro | 1h |
+| Implementar uma tabela hash com encadeamento | 1h |
+| Refazer, sem consulta, a eliminação em lista encadeada e a fila circular | 40 min |
+| Fazer um resumo de uma página com o custo das operações de cada estrutura | 40 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

@@ -1,0 +1,21 @@
+---
+title: "Aula 07 · Arrays dinâmicos"
+subtitle: "Seg 23/08/2027 · 21h · Unidade 1 · Complexidade, arrays e memória"
+---
+
+## Conteúdo
+
+Alocação dinâmica de memória; como a `list` do Python cresce; custo amortizado de `append`.
+
+## Materiais
+
+- Livro: [capítulo 4, Arrays](../../livro/04-arrays.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 4 está na [página da aula 08](../aula-08/index.qmd#estudo-da-semana).

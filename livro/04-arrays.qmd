@@ -1,0 +1,13 @@
+---
+title: "4. Arrays"
+subtitle: "Unidade 1 · Complexidade, arrays e memória"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha as aulas [6](../aulas/aula-06/index.qmd) e [7](../aulas/aula-07/index.qmd).
+
+## O que vem neste capítulo
+
+- Posições contíguas e acesso por índice
+- Visita, pesquisa, inserção e eliminação
+- Alocação dinâmica: como um array cresce
+- A `list` do Python por dentro

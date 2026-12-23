@@ -1,0 +1,12 @@
+---
+title: "6. Pesquisa sequencial e pesquisa binária"
+subtitle: "Unidade 2 · Recursão e pesquisa"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha as aulas [10](../aulas/aula-10/index.qmd) e [11](../aulas/aula-11/index.qmd).
+
+## O que vem neste capítulo
+
+- Pesquisa sequencial
+- Pesquisa binária, iterativa e recursiva
+- O preço de manter os dados ordenados

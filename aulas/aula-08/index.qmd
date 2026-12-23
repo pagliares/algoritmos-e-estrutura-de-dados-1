@@ -1,0 +1,32 @@
+---
+title: "Aula 08 · Recursão I: caso base e pilha de chamadas"
+subtitle: "Ter 24/08/2027 · 19h · Unidade 2 · Recursão e pesquisa"
+---
+
+## Conteúdo
+
+Funções que chamam a si mesmas; caso base e passo recursivo; a pilha de chamadas.
+
+## Materiais
+
+- Livro: [capítulo 5, Recursão](../../livro/05-recursao.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 4** · Seg 23/08 a Dom 29/08 · aulas 7 e 8 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Terminar o [capítulo 4](../../livro/04-arrays.qmd) do livro | 30 min |
+| Implementar um array dinâmico que dobra de capacidade | 1h |
+| Ler o [capítulo 5](../../livro/05-recursao.qmd) do livro, até a pilha de chamadas | 40 min |
+| Escrever três funções recursivas e desenhar a pilha de chamadas de uma delas | 50 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

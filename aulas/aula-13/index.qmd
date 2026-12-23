@@ -1,0 +1,21 @@
+---
+title: "Aula 13 · Selection sort"
+subtitle: "Seg 20/09/2027 · 21h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+Selecionar o menor elemento; contagem de comparações e de trocas.
+
+## Materiais
+
+- Livro: [capítulo 7, Bubble, selection e insertion sort](../../livro/07-ordenacao-simples.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 7 está na [página da aula 14](../aula-14/index.qmd#estudo-da-semana).

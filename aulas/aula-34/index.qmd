@@ -1,0 +1,20 @@
+---
+title: "Aula 34 · Projeto final: apresentações I"
+subtitle: "Ter 14/12/2027 · 19h · Projeto final"
+---
+
+## Conteúdo
+
+Apresentação dos projetos.
+
+## Materiais
+
+Em breve.
+
+## Entregas
+
+As regras de entrega estão em definição na página do [projeto final](../../projeto/index.qmd).
+
+## Estudo da semana
+
+O estudo em casa da semana 17 está na [página da aula 33](../aula-33/index.qmd#estudo-da-semana).

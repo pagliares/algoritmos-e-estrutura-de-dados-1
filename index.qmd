@@ -1,0 +1,58 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "[Bacharelado em Ciência de Dados]{.capa-curso} [Instituto de Ciências Sociais Aplicadas (ICSA) · [UNIFAL-MG, campus Varginha]{.sem-quebra}]{.capa-instituicao} [Prof. Rodrigo Martins Pagliares · Semestre 2027/02]{.capa-autoria}"
+toc: false
+title-block-banner: recursos/capa/capa-listas.svg
+title-block-banner-color: "#ffffff"
+---
+
+Bem-vindo ao site da disciplina. Aqui ficam o livro, o cronograma, os slides, os notebooks e os enunciados dos exercícios e do projeto final.
+
+::: {.chamada-livro}
+**Algoritmos e Estruturas de Dados em Python** é o livro da disciplina. Escrevo e publico os capítulos aqui no site, ao longo do semestre.
+
+[Abrir o livro](livro/index.qmd){.btn .btn-success}
+:::
+
+## Ementa
+
+Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estruturas de dados lineares: pesquisa, inserção, eliminação, visitas e ordenação; Ponteiros. Alocação dinâmica de memória. Tabelas Hash.
+
+## Informações gerais
+
+| | |
+|---|---|
+| Disciplina | Algoritmos e Estruturas de Dados I · 2º período |
+| Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
+| Carga horária | 60h (36 aulas de 1h40, duas vezes por semana, em um total de 18 semanas) |
+| Horário | Segundas das 21h às 22h40 e terças das 19h às 20h40 · Lab. Bloco B |
+| Semestre | 2027/02 (aulas de 2 de agosto a 16 de dezembro de 2027) |
+| Linguagem | Python |
+| Material | [Livro da disciplina](livro/index.qmd), escrito por mim e publicado aqui, capítulo a capítulo |
+| Avaliação | Duas provas, exercícios e projeto final ([detalhes](avaliacao.qmd)) |
+| Estudo em casa | No mínimo 3h20 por semana, o mesmo tempo das aulas ([detalhes](estudo.qmd)) |
+
+## Por onde começar
+
+1. Veja o [cronograma](cronograma.qmd) do semestre.
+2. Prepare o [ambiente](ambiente.qmd). O caminho mais simples é o Google Colab, sem instalar nada.
+3. Antes de cada aula, abra a página dela pelo [cronograma](cronograma.qmd) para ver os materiais e o estudo da semana.
+4. Leia o capítulo correspondente do [livro](livro/index.qmd).
+
+## Organização
+
+A disciplina se divide em seis unidades, as mesmas do livro:
+
+| Unidade | Aulas | Tópico da ementa |
+|---|:-:|---|
+| Abertura | 1 | Apresentação da disciplina |
+| 1. Complexidade, arrays e memória | 2–7 | Estruturas de dados lineares; ponteiros; alocação dinâmica de memória |
+| 2. Recursão e pesquisa | 8–11 | Algoritmos afins: pesquisa |
+| 3. Ordenação | 12–18 | Algoritmos afins: ordenação |
+| 4. Listas encadeadas | 21–24 | Listas: pesquisa, inserção, eliminação e visitas; ponteiros |
+| 5. Pilhas e filas | 25–28 | Pilhas e filas |
+| 6. Tabelas hash | 29–31 | Tabelas hash |
+
+As aulas 19, 20, 32 e 33 são de revisão e prova, as aulas 34 e 35 ficam para o projeto final e a aula 36 é a retrospectiva.
+
+![Prédio D do campus Varginha da UNIFAL-MG, sede do ICSA, em versão noturna com o céu inspirado na *Noite Estrelada*, de Van Gogh.](imagens/icsa-noite.jpg){fig-alt="Fachada do Prédio D do campus Varginha da UNIFAL-MG à noite, com o letreiro UNIFAL-MG na torre central e várias janelas acesas em amarelo. O céu é feito de espirais de pinceladas azuis, com uma lua crescente, estrelas com halos amarelos e grupos de pontos coloridos ligados por linhas, como uma constelação." width="100%"}

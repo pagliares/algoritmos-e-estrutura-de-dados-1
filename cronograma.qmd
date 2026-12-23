@@ -1,0 +1,32 @@
+---
+title: "Cronograma"
+toc: false
+page-layout: full
+tbl-colwidths: [5, 12, 20, 16, 37, 10]
+---
+
+As aulas são às **segundas, das 21h às 22h40**, e às **terças, das 19h às 20h40**, no Lab. Bloco B do campus Varginha, de 2 de agosto a 16 de dezembro de 2027. Clique no tema para abrir a página da aula, com conteúdo, materiais e o estudo da semana.
+
+::: {.callout-note}
+Primeira versão do cronograma. Os temas podem mudar até o início do semestre.
+:::
+
+{{< include _cronograma_tabela.md >}}
+
+## Sobre o cronograma
+
+As datas seguem o [calendário acadêmico 2027 da UNIFAL-MG](https://www.unifal-mg.edu.br/graduacao/wp-content/uploads/sites/94/2026/11/Calendario_Academico_2027_aprovado_5_10_2026.pdf) e já descontam os feriados e recessos.
+
+São 36 aulas de 1h40 (2 horas-aula de 50 min), que somam 60 h. Na tabela, o horário indica o início da aula. Não há aula em 6 e 7/9, 11 e 12/10, 1 e 2/11 e 15/11. Três aulas caem em outro dia da semana, nas reposições de dezembro.
+
+A coluna Unidade liga cada aula ao tópico da ementa:
+
+| Unidade | Aulas | Tópico da ementa |
+|---|:-:|---|
+| Abertura | 1 | Apresentação da disciplina |
+| 1. Complexidade, arrays e memória | 2–7 | Estruturas de dados lineares; ponteiros; alocação dinâmica de memória |
+| 2. Recursão e pesquisa | 8–11 | Algoritmos afins: pesquisa |
+| 3. Ordenação | 12–18 | Algoritmos afins: ordenação |
+| 4. Listas encadeadas | 21–24 | Listas: pesquisa, inserção, eliminação e visitas; ponteiros |
+| 5. Pilhas e filas | 25–28 | Pilhas e filas |
+| 6. Tabelas hash | 29–31 | Tabelas hash |
