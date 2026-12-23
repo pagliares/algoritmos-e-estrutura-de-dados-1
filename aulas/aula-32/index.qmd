@@ -3,8 +3,8 @@ title: "Aula 32 · Revisão para a Prova 2"
 subtitle: "Qua 08/12/2027 · 21h · Avaliação"
 ---
 
-::: {.callout-warning}
-Data a confirmar: o calendário acadêmico marca 08/12 como reposição de segunda-feira e também como feriado municipal em Varginha.
+::: {.callout-note}
+Reposição de segunda-feira, conforme o calendário acadêmico. O horário é o mesmo da segunda. Haverá aula, mesmo sendo feriado municipal em Varginha.
 :::
 
 ## Conteúdo

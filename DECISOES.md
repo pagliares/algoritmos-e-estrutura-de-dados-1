@@ -103,6 +103,14 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 **Em avaliação.** Mesma regra das outras disciplinas: no mínimo 3h20 por semana, com o plano nas seções **Estudo da semana**. São 17 semanas com aula.
 
+## 2026-12-23 · Aula em 8/12
+
+**Decidido.** Haverá aula na quarta 8/12 (aula 32, revisão para a Prova 2), como reposição de segunda, mesmo sendo feriado municipal em Varginha. Resolve a pendência da entrada "Datas das aulas", e as 36 datas ficam valendo.
+
+## 2026-12-23 · Unidades e cronograma confirmados
+
+**Decidido.** Valem as seis unidades, o cronograma das 36 aulas e as apresentações do projeto final nas aulas 34 e 35. Substitui a situação "em avaliação" da entrada "Unidades, cronograma e capítulos".
+
 ## 2026-12-23 · Pendências
 
 - Pesos da avaliação, Prova Especial e recuperação.

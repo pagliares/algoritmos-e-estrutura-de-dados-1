@@ -7,10 +7,6 @@ tbl-colwidths: [5, 12, 20, 16, 37, 10]
 
 As aulas são às **segundas, das 21h às 22h40**, e às **terças, das 19h às 20h40**, no Lab. Bloco B do campus Varginha, de 2 de agosto a 16 de dezembro de 2027. Clique no tema para abrir a página da aula, com conteúdo, materiais e o estudo da semana.
 
-::: {.callout-note}
-Primeira versão do cronograma. Os temas podem mudar até o início do semestre.
-:::
-
 {{< include _cronograma_tabela.md >}}
 
 ## Sobre o cronograma
