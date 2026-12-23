@@ -345,11 +345,11 @@
 
     const previsao = el("select", { onchange: () => { parar(); desenhar(); } },
       el("option", { value: "passo" }, "A cada passo"),
-      el("option", { value: "chave" }, "Só em pontos-chave"),
+      el("option", { value: "chave" }, "Pontos-chave"),
       el("option", { value: "nao" }, "Desligada"));
     const pivo = el("select", { onchange: () => reiniciar() },
-      el("option", { value: "ultimo" }, "Último elemento"),
-      el("option", { value: "meio" }, "Elemento do meio"));
+      el("option", { value: "ultimo" }, "Último"),
+      el("option", { value: "meio" }, "Do meio"));
     if (["passo", "chave", "nao"].includes(raiz.dataset.previsao)) previsao.value = raiz.dataset.previsao;
     if (["ultimo", "meio"].includes(raiz.dataset.pivo)) pivo.value = raiz.dataset.pivo;
 
