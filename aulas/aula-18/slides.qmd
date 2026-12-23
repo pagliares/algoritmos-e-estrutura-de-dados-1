@@ -1,0 +1,178 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 18 · Ordenação na prática"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Ordenação na prática {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 18
+:::
+
+::: {.secao-livro}
+Livro · seção 3.4
+:::
+
+## Roteiro da aula
+
+- Os algoritmos lado a lado
+- `sorted`, `sort` e o parâmetro `key`
+- Mais de um critério
+- Por dentro da `sorted`
+- Medir em vez de supor
+
+::: {.notes}
+Sugestão de tempo: comparação, 15 min; sorted, sort e key, 25 min; previsão, 10 min; laboratório, 30 min; Timsort e medidas, 15 min; resumo da unidade, 5 min.
+:::
+
+## Os algoritmos lado a lado
+
+| Algoritmo | Melhor | Médio | Pior | Memória auxiliar | Estável |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | sim |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | não |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | sim |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | sim |
+| Quick | O(n log n) | O(n log n) | O(n²) | só a pilha | não |
+| `sorted` | O(n) | O(n log n) | O(n log n) | O(n) | sim |
+
+Só com comparações, não dá para fazer melhor que n log n no pior caso.
+
+## `sorted` e `sort`
+
+```python
+notas = [8, 6, 9]
+print(sorted(notas), notas)   # [6, 8, 9] [8, 6, 9]
+notas.sort()
+print(notas)                  # [6, 8, 9]
+```
+
+- `sorted(dados)` devolve uma lista **nova**.
+- `lista.sort()` altera **a própria lista** e devolve `None`.
+
+O que acontece em `notas = notas.sort()`?
+
+::: {.notes}
+notas passa a valer None, e os dados se perdem.
+:::
+
+## Ordenar por uma chave
+
+```python
+def nota(aluno):
+    return aluno[1]
+
+alunos = [("Ana", 8), ("Bia", 6), ("Caio", 8),
+          ("Davi", 6), ("Eva", 9)]
+
+sorted(alunos, key=nota)
+sorted(alunos, key=lambda aluno: aluno[1])
+```
+
+- `key` recebe uma **função**, sem parênteses.
+- Ela é chamada uma vez para cada elemento.
+- `lambda` é uma forma abreviada de escrever uma função curta.
+
+## Previsão: anote no papel
+
+O que cada linha imprime?
+
+1. `print([3, 1, 2].sort())`
+2. `print(sorted(["10", "9", "2"]))`
+3. `print(sorted(["Bruno", "Érica", "ana", "Davi"]))`
+
+E mais uma: quantas comparações a `sorted` faz para 800 números que já estão em ordem?
+
+## Conferindo
+
+1. `None`
+2. `['10', '2', '9']`: são textos. Use `key=int`.
+3. `['Bruno', 'Davi', 'ana', 'Érica']`: maiúsculas, minúsculas e, por fim, letras com acento.
+4. São 799, e o mesmo vale para a ordem inversa.
+
+A função `chave_texto`, na seção 3.4 do livro, ordena nomes em português.
+
+## Mais de um critério
+
+Nota decrescente e, no empate, nome em ordem alfabética:
+
+```python
+# em etapas: primeiro o desempate, depois o principal
+por_nome = sorted(alunos, key=lambda aluno: aluno[0])
+sorted(por_nome, key=lambda aluno: aluno[1], reverse=True)
+
+# de uma vez, com uma tupla
+sorted(alunos, key=lambda aluno: (-aluno[1], aluno[0]))
+```
+
+As etapas só funcionam porque a `sorted` é **estável**.
+
+No pandas: `tabela.sort_values(["nota", "nome"], ascending=[False, True])`.
+
+## Dados que faltam
+
+```python
+sorted([7, None, 3])             # TypeError
+sorted([3, float("nan"), 1, 2])  # [3, nan, 1, 2]
+```
+
+- `None` interrompe o programa.
+- `nan` é pior: o resultado sai errado **sem aviso**, porque ele nunca é menor nem maior que outro valor.
+
+Decida antes: retirar os dados que faltam ou mandá-los para o fim?
+
+## Por dentro da `sorted`: Timsort
+
+![](../../livro/figuras/3-4-trechos.svg){fig-alt="Três trechos já em ordem; o do meio, decrescente, é invertido; os três são intercalados." width="72%" fig-align="center"}
+
+Encontra trechos em ordem, completa os curtos com **insertion sort** e **intercala**, como no merge sort.
+
+## No laboratório
+
+1. Ordene uma tabela de produtos por preço decrescente e, no empate, por nome.
+2. Ordene `[7, None, 3, None, 5]` com os `None` no fim.
+3. Meça os seus cinco algoritmos e o `sort` com 5000 elementos: aleatórios, ordenados, invertidos e com muitos repetidos.
+4. **Desafio:** ordene 100 mil notas de 0 a 10 em O(n).
+
+::: {.notes}
+Item 2: key=lambda x: (x is None, x). Item 3: no quick sort, sorteie o pivô. Item 4: ordenação por contagem, exercício 4 da seção 3.4.
+:::
+
+## Medir em vez de supor
+
+Milissegundos para 5000 elementos, em uma execução de exemplo no Python 3.13:
+
+| Algoritmo | Aleatório | Já ordenado | Invertido | Repetidos |
+|---|--:|--:|--:|--:|
+| Bubble | 651 | 0,14 | 790 | 592 |
+| Selection | 274 | 264 | 292 | 255 |
+| Insertion | 308 | 0,26 | 618 | 267 |
+| Merge | 5,7 | 3,7 | 3,8 | 5,3 |
+| Quick, pivô sorteado | 4,4 | 4,0 | 4,1 | 62 |
+| `sort` | 0,44 | 0,01 | 0,02 | 0,27 |
+
+A **entrada** importa tanto quanto o algoritmo.
+
+## Fim da unidade 3
+
+- **O(n²):** bubble, selection e insertion. O insertion serve para vetores pequenos ou quase ordenados.
+- **O(n log n):** merge, sempre, com memória auxiliar. Quick, em média, sem vetor auxiliar.
+- **Na prática:** `sorted` e `sort`, com `key`.
+
+Na próxima aula, a revisão para a **Prova 1**. Traga as suas dúvidas sobre as aulas 2 a 18.
+
+**Para estudar:** [seção 3.4 do livro](../../livro/3-4-ordenacao-na-pratica.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

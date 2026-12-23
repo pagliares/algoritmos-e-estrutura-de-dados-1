@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Merge sort de 6, 3, 8, 1, 9, 2, 7, 5: divisão até um elemento e intercalação de volta</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="860" height="520" rx="10" fill="#f4faf7"/>
+<rect x="239.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="271.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="303.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="335.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="367.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="399.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="431.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="463.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="495.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="527.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<rect x="559.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="591.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="623.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="655.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<rect x="687.0" y="18" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="719.0" y="45.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<line x1="495.0" y1="60" x2="322.5" y2="85" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="495.0" y1="60" x2="667.5" y2="85" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<rect x="194.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="226.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="258.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="290.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="322.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="354.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="386.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="418.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="539.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="571.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<rect x="603.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="635.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="667.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="699.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<rect x="731.5" y="86" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="763.5" y="113.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<line x1="322.5" y1="128" x2="236.25" y2="153" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="322.5" y1="128" x2="408.75" y2="153" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="667.5" y1="128" x2="581.25" y2="153" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="667.5" y1="128" x2="753.75" y2="153" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<rect x="172.25" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="204.25" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="236.25" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="268.25" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="344.75" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="376.75" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="408.75" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="440.75" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="517.25" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="549.25" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<rect x="581.25" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="613.25" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="689.75" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="721.75" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<rect x="753.75" y="154" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="785.75" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<line x1="236.25" y1="196" x2="193.125" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="236.25" y1="196" x2="279.375" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="408.75" y1="196" x2="365.625" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="408.75" y1="196" x2="451.875" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="581.25" y1="196" x2="538.125" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="581.25" y1="196" x2="624.375" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="753.75" y1="196" x2="710.625" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="753.75" y1="196" x2="796.875" y2="221" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<rect x="161.125" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="193.125" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="247.375" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="279.375" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="333.625" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="365.625" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="419.875" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="451.875" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="506.125" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="538.125" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<rect x="592.375" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="624.375" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="678.625" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="710.625" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<rect x="764.875" y="222" width="64" height="42" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="796.875" y="249.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<text x="24" y="40" font-size="16" fill="#06231f" text-anchor="start" font-weight="bold">divide</text>
+<line x1="193.125" y1="264" x2="236.25" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="279.375" y1="264" x2="236.25" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="365.625" y1="264" x2="408.75" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="451.875" y1="264" x2="408.75" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="538.125" y1="264" x2="581.25" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="624.375" y1="264" x2="581.25" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="710.625" y1="264" x2="753.75" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="796.875" y1="264" x2="753.75" y2="289" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<rect x="172.25" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="204.25" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="236.25" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="268.25" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="344.75" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="376.75" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="408.75" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="440.75" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="517.25" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="549.25" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="581.25" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="613.25" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<rect x="689.75" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="721.75" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<rect x="753.75" y="290" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="785.75" y="317.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<line x1="236.25" y1="332" x2="322.5" y2="357" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="408.75" y1="332" x2="322.5" y2="357" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="581.25" y1="332" x2="667.5" y2="357" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="753.75" y1="332" x2="667.5" y2="357" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<rect x="194.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="226.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="258.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="290.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="322.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="354.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="386.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="418.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="539.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="571.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="603.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="635.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<rect x="667.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="699.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<rect x="731.5" y="358" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="763.5" y="385.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<line x1="322.5" y1="400" x2="495.0" y2="425" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<line x1="667.5" y1="400" x2="495.0" y2="425" stroke="#0f6b57" stroke-width="1.5" marker-end="url(#ponta)"/>
+<rect x="239.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="271.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">1</text>
+<rect x="303.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="335.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">2</text>
+<rect x="367.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="399.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">3</text>
+<rect x="431.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="463.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">5</text>
+<rect x="495.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="527.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">6</text>
+<rect x="559.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="591.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">7</text>
+<rect x="623.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="655.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">8</text>
+<rect x="687.0" y="426" width="64" height="42" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="719.0" y="453.12" font-size="17" fill="#06231f" text-anchor="middle">9</text>
+<text x="24" y="453" font-size="16" fill="#06231f" text-anchor="start" font-weight="bold">intercala</text>
+<text x="150" y="500" font-size="13" fill="#56635f" text-anchor="start">em amarelo, os trechos já ordenados</text>
+</svg>

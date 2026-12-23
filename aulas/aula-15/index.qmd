@@ -10,7 +10,8 @@ Dividir para conquistar; intercalar duas sequências ordenadas.
 ## Materiais
 
 - Livro: [seção 3.2, Merge sort](../../livro/3-2-merge-sort.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-15-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

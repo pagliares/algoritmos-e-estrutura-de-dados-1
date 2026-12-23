@@ -10,7 +10,8 @@ Inserir no trecho já ordenado; bom desempenho com dados quase ordenados.
 ## Materiais
 
 - Livro: [seção 3.1, Bubble, selection e insertion sort](../../livro/3-1-ordenacao-simples.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-14-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 
@@ -22,7 +23,7 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Terminar a [seção 3.1](../../livro/3-1-ordenacao-simples.qmd) do livro | 50 min |
+| Terminar a [seção 3.1](../../livro/3-1-ordenacao-simples.qmd) do livro, as Partes 2 e 3 | 50 min |
 | Implementar os dois algoritmos sem olhar o material da aula | 1h20 |
 | Comparar os tempos dos três algoritmos com dados aleatórios, ordenados e em ordem inversa | 50 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |

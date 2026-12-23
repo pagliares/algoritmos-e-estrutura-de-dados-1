@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Trechos já em ordem: o decrescente é invertido, e os três são intercalados</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="860" height="330" rx="10" fill="#f4faf7"/>
+<text x="34" y="34" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">três trechos em ordem, o do meio decrescente</text>
+<rect x="34" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="67.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="100" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="133.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">5</text>
+<rect x="166" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="199.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">8</text>
+<rect x="232" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="265.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">11</text>
+<rect x="298" y="48" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="331.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="364" y="48" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="397.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="430" y="48" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="463.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<rect x="496" y="48" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="529.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">1</text>
+<rect x="562" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="595.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">3</text>
+<rect x="628" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="661.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">6</text>
+<rect x="694" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="727.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">10</text>
+<rect x="760" y="48" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="793.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">12</text>
+<line x1="298" y1="43" x2="298" y2="99" stroke="#0f6b57" stroke-width="4"/>
+<line x1="562" y1="43" x2="562" y2="99" stroke="#0f6b57" stroke-width="4"/>
+<text x="34" y="132" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">o trecho decrescente é invertido</text>
+<rect x="34" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="67.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="100" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="133.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">5</text>
+<rect x="166" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="199.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">8</text>
+<rect x="232" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="265.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">11</text>
+<rect x="298" y="146" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="331.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">1</text>
+<rect x="364" y="146" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="397.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<rect x="430" y="146" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="463.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="496" y="146" width="66" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="529.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="562" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="595.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">3</text>
+<rect x="628" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="661.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">6</text>
+<rect x="694" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="727.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">10</text>
+<rect x="760" y="146" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="793.0" y="175.48" font-size="18" fill="#06231f" text-anchor="middle">12</text>
+<line x1="298" y1="141" x2="298" y2="197" stroke="#0f6b57" stroke-width="4"/>
+<line x1="562" y1="141" x2="562" y2="197" stroke="#0f6b57" stroke-width="4"/>
+<text x="34" y="230" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">os trechos são intercalados</text>
+<rect x="34" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="67.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">1</text>
+<rect x="100" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="133.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="166" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="199.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">3</text>
+<rect x="232" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="265.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<rect x="298" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="331.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">5</text>
+<rect x="364" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="397.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">6</text>
+<rect x="430" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="463.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="496" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="529.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">8</text>
+<rect x="562" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="595.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="628" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="661.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">10</text>
+<rect x="694" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="727.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">11</text>
+<rect x="760" y="244" width="66" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="793.0" y="273.48" font-size="18" fill="#06231f" text-anchor="middle">12</text>
+<text x="34" y="314" font-size="13" fill="#56635f" text-anchor="start">o traço verde separa os trechos</text>
+</svg>

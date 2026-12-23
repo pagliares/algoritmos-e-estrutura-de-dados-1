@@ -207,3 +207,11 @@ body.quarto-dark .selo-publicado { color: #8ff0d0; background: #0f4538; border-c
 .chamada-livro .btn:hover, .botao-livro:hover { background: #0b5546; border-color: #0b5546; }
 body.quarto-dark .chamada-livro { background: #0f2f29; }
 @media (max-width: 767.98px) { .chamada-livro { flex-direction: column; align-items: flex-start; } }
+
+/* Celular: tabela larga rola dentro do próprio espaço e código no meio do texto
+   quebra a linha, para a página não ficar mais larga que a tela. */
+@media (max-width: 767px) {
+  #quarto-document-content table.table { display: block; overflow-x: auto; }
+  #quarto-document-content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #quarto-document-content td > code { white-space: nowrap; }
+}

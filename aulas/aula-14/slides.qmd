@@ -1,0 +1,161 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 14 · Insertion sort"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Insertion sort {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 14
+:::
+
+::: {.secao-livro}
+Livro · seção 3.1
+:::
+
+## Roteiro da aula
+
+- Inserir no trecho já ordenado
+- Deslocamentos e inversões
+- Dados quase ordenados
+- Medir os três algoritmos
+- Quando O(n²) é suficiente
+
+::: {.notes}
+Sugestão de tempo: conceito, 20 min; visualização e previsão, 20 min; laboratório, 40 min; comparação dos três, 15 min; resumo, 5 min.
+:::
+
+## Cartas na mão
+
+Você segura algumas cartas em ordem e recebe mais uma.
+
+- Por onde começa a comparar?
+- O que acontece com as cartas maiores que a nova?
+- E se a nova for a maior de todas?
+
+## A ideia do insertion sort
+
+O trecho à esquerda está sempre em ordem. Para cada elemento da direita:
+
+1. guarde-o em `atual`;
+2. desloque uma posição para a direita cada elemento do trecho que for maior que `atual`;
+3. coloque `atual` no espaço que se abriu.
+
+O trecho está em ordem, mas **não** está na posição definitiva, como no selection sort.
+
+## Visualização
+
+![](../../livro/figuras/3-1-insertion.svg){fig-alt="Inserções de 2, 9, 4, 1 e 5 no trecho ordenado, com 1, 0, 2, 4 e 2 deslocamentos." width="68%" fig-align="center"}
+
+## Previsão: anote no papel
+
+1. O vetor está em `[3, 8, 9, 5, 1]`, com os três primeiros em ordem. Quantas comparações e quantos deslocamentos para inserir o 5?
+2. Quantas comparações para `[1, 2, 3, 4, 5, 6]`? E para `[6, 5, 4, 3, 2, 1]`?
+3. O bubble sort faz 15 comparações em `[2, 3, 4, 5, 6, 1]`. E o insertion sort?
+
+## Conferindo
+
+1. São 3 comparações, com o 9, o 8 e o 3, e 2 deslocamentos.
+2. São 5 e 15.
+3. São 9. O 1 anda todo o caminho em **uma só** inserção.
+
+## Implementação
+
+```python
+def insertion_sort(v):
+    for i in range(1, len(v)):
+        atual = v[i]
+        j = i - 1
+        while j >= 0 and v[j] > atual:
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = atual
+```
+
+1. Por que o laço começa em 1?
+2. O que acontece sem o teste `j >= 0`?
+3. E se a condição for `v[j] >= atual`?
+
+[Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20insertion_sort%28v%29%3A%0A%20%20%20%20for%20i%20in%20range%281%2C%20len%28v%29%29%3A%0A%20%20%20%20%20%20%20%20atual%20%3D%20v%5Bi%5D%0A%20%20%20%20%20%20%20%20j%20%3D%20i%20-%201%0A%20%20%20%20%20%20%20%20while%20j%20%3E%3D%200%20and%20v%5Bj%5D%20%3E%20atual%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20v%5Bj%20%2B%201%5D%20%3D%20v%5Bj%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20-%3D%201%0A%20%20%20%20%20%20%20%20v%5Bj%20%2B%201%5D%20%3D%20atual%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Ainsertion_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+::: {.notes}
+1: um elemento sozinho já está em ordem. 2: j chega a -1 e v[-1] é o último elemento. 3: o algoritmo deixa de ser estável.
+:::
+
+## Quanto custa
+
+- **Melhor caso,** já ordenado: n − 1 comparações, **O(n)**.
+- **Pior caso,** invertido: n(n − 1)/2 comparações, **O(n²)**.
+- **Caso médio:** cerca de n²/4 comparações. Ainda é O(n²).
+
+O número de deslocamentos é o número de **inversões**. Com dados **quase ordenados**, o custo fica perto de O(n).
+
+## Cuidado ao medir
+
+O que há de errado em medir a mesma lista três vezes seguidas?
+
+```python
+def medir_ordenacao(ordenar, dados, repeticoes=3):
+    tempos = []
+    for _ in range(repeticoes):
+        copia = dados.copy()
+        inicio = time.perf_counter()
+        ordenar(copia)
+        tempos.append(time.perf_counter() - inicio)
+    return min(tempos)
+```
+
+A primeira execução **ordena** a lista. Sem a cópia, as outras duas medem o melhor caso.
+
+## No laboratório
+
+1. Implemente o insertion sort e use o `testar`.
+2. Meça os três algoritmos com 1000, 2000 e 4000 elementos: aleatórios, já ordenados e invertidos.
+3. Quando n dobra, o que acontece com o tempo em cada coluna?
+4. **Desafio:** escreva `insertion_sort_por(v, chave)` e ordene os alunos pela nota.
+
+## Os três lado a lado
+
+Milissegundos para 4000 elementos, em uma execução de exemplo no Python 3.13:
+
+| Algoritmo | Aleatório | Já ordenado | Invertido |
+|---|--:|--:|--:|
+| Bubble | 421 | 0,12 | 505 |
+| Selection | 175 | 167 | 186 |
+| Insertion | 201 | 0,21 | 394 |
+
+O insertion faz metade das comparações do selection nos aleatórios, mas também **desloca** elementos. Contar só comparações não conta a história toda.
+
+## Quando O(n²) é suficiente
+
+| | Bubble | Selection | Insertion |
+|---|:-:|:-:|:-:|
+| Melhor caso | O(n) | O(n²) | O(n) |
+| Médio e pior caso | O(n²) | O(n²) | O(n²) |
+| Estável | sim | não | sim |
+
+O insertion sort é uma boa escolha para **vetores pequenos** e para **dados quase ordenados**.
+
+## Resumo
+
+- O insertion sort insere cada elemento no trecho já ordenado.
+- Ele aproveita a ordem que os dados já têm.
+- Para um milhão de elementos, nenhum dos três serve: seriam **horas**.
+
+Na próxima aula: ordenar em O(n log n).
+
+**Para estudar:** [seção 3.1 do livro, Parte 3](../../livro/3-1-ordenacao-simples.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).
