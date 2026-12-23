@@ -149,6 +149,15 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Os ponteiros aparecem com um exemplo curto em C, para comparar com as referências do Python.
 - As seções ficam como "Em construção" até a revisão do professor.
 
+## 2026-12-23 · Rascunho do capítulo 2 e simulador de recursão
+
+**Em avaliação.** As seções 2.1 e 2.2 e os slides das aulas 8 a 11 seguem o mesmo formato do capítulo 1. A seção 2.1 tem um simulador próprio, em que o aluno prevê qual chamada entra na pilha, qual sai e com que valor.
+
+- O simulador cobre quatro funções: `fatorial`, `contar`, `potencia` e `fibonacci`. Nesta última, mostra também a árvore de chamadas.
+- A pesquisa binária não tem simulador próprio. A visualização usa uma figura, uma tabela e links para o Python Tutor e o VisuAlgo.
+- Os dois simuladores são independentes, e parte do código se repete. Se a coleção for adiante, vale reunir a parte comum.
+- O professor fará revisões rápidas até o livro ficar pronto e depois relerá tudo desde o início, pedindo customizações. Até lá, as seções ficam como "Em construção".
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

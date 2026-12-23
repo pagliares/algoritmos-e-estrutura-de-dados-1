@@ -10,7 +10,9 @@ Funções que chamam a si mesmas; caso base e passo recursivo; a pilha de chamad
 ## Materiais
 
 - Livro: [seção 2.1, Recursão](../../livro/2-1-recursao.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-08-slides.pdf"}
+- [Simulador de recursão](../../simuladores/recursao.html)
+- Notebook: em breve
 
 ## Entregas
 
@@ -24,7 +26,7 @@ Nesta aula não há nada para me entregar.
 |---|:-:|
 | Terminar a [seção 1.4](../../livro/1-4-arrays.qmd) do livro | 30 min |
 | Implementar um array dinâmico que dobra de capacidade | 1h |
-| Ler a [seção 2.1](../../livro/2-1-recursao.qmd) do livro, até a pilha de chamadas | 40 min |
+| Ler a [seção 2.1](../../livro/2-1-recursao.qmd) do livro, a Parte 1 | 40 min |
 | Escrever três funções recursivas e desenhar a pilha de chamadas de uma delas | 50 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

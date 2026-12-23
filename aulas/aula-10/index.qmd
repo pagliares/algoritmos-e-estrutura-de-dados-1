@@ -10,7 +10,8 @@ Percorrer uma sequência; sentinela; melhor caso, pior caso e caso médio.
 ## Materiais
 
 - Livro: [seção 2.2, Pesquisa sequencial e pesquisa binária](../../livro/2-2-pesquisa.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-10-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

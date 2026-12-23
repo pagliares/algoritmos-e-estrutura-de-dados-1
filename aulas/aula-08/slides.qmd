@@ -1,0 +1,198 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 08 · Recursão I: caso base e pilha de chamadas"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Recursão I: caso base e pilha de chamadas {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 08
+:::
+
+::: {.secao-livro}
+Livro · seção 2.1
+:::
+
+## Roteiro da aula
+
+- Uma função que chama a si mesma
+- Caso base e passo recursivo
+- A pilha de chamadas
+- Previsão com o simulador
+- Laboratório: três funções recursivas
+
+::: {.notes}
+Sugestão de tempo: conceito, 25 min; pilha e visualização, 15 min; previsão no papel e no simulador, 25 min; laboratório, 30 min; resumo, 5 min.
+:::
+
+## Quanto ocupa esta pasta?
+
+```python
+projetos = [120, 80, [300, 45, [10]], 60]
+```
+
+Um número é um arquivo, em MB. Uma lista é uma subpasta.
+
+- Quantas repetições, uma dentro da outra, são necessárias?
+- E se houver mais um nível de pastas?
+
+Para medir uma pasta, some os arquivos e o tamanho de cada subpasta, **do mesmo jeito**.
+
+::: {.notes}
+Deixe o problema em aberto. A função fica pronta na aula 9.
+:::
+
+## Fatorial
+
+4! = 4 × 3 × 2 × 1, e 3 × 2 × 1 é 3!. Então:
+
+> n! = n × (n − 1)!, com 0! = 1
+
+```python
+def fatorial(n):
+    if n == 0:
+        return 1
+    return n * fatorial(n - 1)
+```
+
+## Duas partes obrigatórias
+
+- **Caso base:** responde na hora, sem outra chamada.
+- **Passo recursivo:** chama a função com uma entrada **mais perto do caso base** e usa o resultado.
+
+Em `fatorial`, qual linha é cada parte?
+
+## Três perguntas para escrever uma recursão
+
+1. Qual é a menor entrada, e qual é a resposta para ela?
+2. Como deixar o problema menor?
+3. Se alguém me der a resposta do problema menor, o que falta fazer?
+
+**Confie na chamada menor.** Para escrever `fatorial(4)`, suponha que `fatorial(3)` já devolve 6.
+
+## A pilha de chamadas
+
+- Cada chamada tem o seu **quadro**: parâmetros, variáveis locais e o ponto em que está.
+- Quem chama **espera**. O quadro da nova chamada entra por cima.
+- Só o **topo** executa. Quando termina, sai e entrega o valor ao de baixo.
+
+`fatorial(4)` e `fatorial(3)` são chamadas diferentes, cada uma com o seu `n`.
+
+## Visualização: `fatorial(3)`
+
+![](../../livro/figuras/2-1-pilha.svg){fig-alt="Sete momentos da pilha de fatorial(3). Ela cresce até a chamada com n igual a 0 e depois diminui." width="88%" fig-align="center"}
+
+As multiplicações acontecem todas na **volta**.
+
+## Previsão: anote no papel
+
+1. Quantas chamadas `fatorial(5)` faz? Qual é a maior altura da pilha?
+2. O que `contar(3)` imprime?
+
+```python
+def contar(n):
+    if n == 0:
+        return
+    print("desce", n)
+    contar(n - 1)
+    print("sobe", n)
+```
+
+::: {.notes}
+Peça todas as linhas da saída, na ordem, antes de abrir o simulador.
+:::
+
+## Previsão: no simulador
+
+A animação só avança depois da sua resposta.
+
+1. [Abra o simulador com `fatorial(3)`](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/recursao.html?funcao=fatorial&n=3&previsao=passo).
+2. [Depois, com `contar(3)`](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/recursao.html?funcao=contar&n=3&previsao=passo), e confira a sua anotação.
+
+No fim, reveja os passos que errou.
+
+::: {.notes}
+Em dupla: um aluno responde e o outro justifica antes do clique. Na volta, pergunte por que a primeira linha é "sobe 1", e não "sobe 3".
+:::
+
+## Conferindo
+
+:::: {.columns}
+::: {.column width="55%"}
+1. São 6 chamadas, com n de 5 a 0, e os 6 quadros estão na pilha na hora do caso base.
+2. A saída está ao lado.
+
+O que vem **antes** da chamada acontece na ida. O que vem **depois** acontece na volta, em ordem inversa.
+:::
+::: {.column width="45%"}
+```
+desce 3
+desce 2
+desce 1
+sobe 1
+sobe 2
+sobe 3
+```
+:::
+::::
+
+## Implementação: somar uma lista
+
+```python
+def soma(v, i=0):
+    if i == len(v):
+        return 0
+    return v[i] + soma(v, i + 1)
+```
+
+1. **Menor entrada:** não sobrou elemento, e a soma é 0.
+2. **Problema menor:** a soma a partir de `i + 1`.
+3. **O que falta:** somar `v[i]`.
+
+## No laboratório {.codigo-compacto}
+
+```python
+def imprimir_invertida(v, i=0):
+    if i == len(v):
+        return
+    imprimir_invertida(v, i + 1)
+    print(v[i])
+```
+
+1. Preveja a saída para `[7, 2, 9]`. [Confira no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20imprimir_invertida%28v%2C%20i%3D0%29%3A%0A%20%20%20%20if%20i%20%3D%3D%20len%28v%29%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20imprimir_invertida%28v%2C%20i%20%2B%201%29%0A%20%20%20%20print%28v%5Bi%5D%29%0A%0Aimprimir_invertida%28%5B7%2C%202%2C%209%5D%29&mode=display&py=311).
+2. Escreva `soma_algarismos(n)`: para 2027, a resposta é 11.
+3. Escreva `maior(v, i=0)`, sem usar `max`. Qual é o caso base?
+4. Teste `fatorial` contra `math.factorial`, de 0 a 49.
+
+::: {.notes}
+As respostas estão na seção Pratique do livro, exercícios 1 e 2. Em maior, o caso base é o trecho com um elemento.
+:::
+
+## Quanto custa `fatorial(n)`
+
+- **Tempo:** n + 1 chamadas, com trabalho constante em cada uma. O(n).
+- **Memória:** no caso base, n + 1 quadros na pilha. Também O(n).
+
+Uma repetição faria a mesma conta com uma única variável. Então, quando vale a pena usar recursão?
+
+## Resumo
+
+- Caso base: responde sem outra chamada. Passo recursivo: aproxima-se dele.
+- Cada chamada tem o seu quadro. A última a entrar é a primeira a sair.
+- Antes da chamada, trabalho na ida. Depois da chamada, trabalho na volta.
+
+**Para estudar:** [seção 2.1 do livro, Parte 1](../../livro/2-1-recursao.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

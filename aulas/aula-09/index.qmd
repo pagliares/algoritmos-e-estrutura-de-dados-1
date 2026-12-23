@@ -10,7 +10,9 @@ Custo de funções recursivas; recursão ou repetição; problemas comuns.
 ## Materiais
 
 - Livro: [seção 2.1, Recursão](../../livro/2-1-recursao.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-09-slides.pdf"}
+- [Simulador de recursão](../../simuladores/recursao.html)
+- Notebook: em breve
 
 ## Entregas
 

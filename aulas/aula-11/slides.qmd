@@ -1,0 +1,197 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 11 · Pesquisa binária"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Pesquisa binária {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 11
+:::
+
+::: {.secao-livro}
+Livro · seção 2.2
+:::
+
+## Roteiro da aula
+
+- Aproveitar a ordem dos dados
+- O intervalo de pesquisa
+- Versões iterativa e recursiva
+- Quantos passos
+- O preço de manter os dados ordenados
+
+::: {.notes}
+Sugestão de tempo: conceito, 20 min; visualização e previsão, 25 min; laboratório, 35 min; custo e comparação, 15 min; resumo da unidade, 5 min.
+:::
+
+## Adivinhe o número
+
+Pensei em um número de 1 a 100. Você dá um palpite, e eu respondo "maior" ou "menor".
+
+- Qual é o melhor primeiro palpite?
+- Quantos palpites bastam, no pior caso?
+
+::: {.notes}
+Jogue uma rodada com a turma. Bastam 7 palpites.
+:::
+
+## A ideia
+
+Com a lista **em ordem crescente**, compare o alvo com o elemento do meio:
+
+- **igual:** encontrou;
+- **meio menor que o alvo:** descarte a metade da esquerda;
+- **meio maior que o alvo:** descarte a metade da direita.
+
+Repita com a metade que sobrou.
+
+## O intervalo de pesquisa
+
+O alvo só pode estar entre `ini` e `fim`, incluídos os dois.
+
+1. `meio = (ini + fim) // 2`
+2. Compare `v[meio]` com o alvo.
+3. Se não for igual: `ini = meio + 1` ou `fim = meio - 1`.
+
+Se `ini` passar de `fim`, o alvo não está na lista.
+
+> **Invariante:** se o alvo está na lista, ele está entre `ini` e `fim`.
+
+## Visualização: procurando o 35
+
+![](../../livro/figuras/2-2-binaria.svg){fig-alt="O trecho de pesquisa diminui de 11 elementos para 5, 2 e 1, até encontrar o 35 na posição 7." width="80%" fig-align="center"}
+
+Foram 4 passos. A pesquisa sequencial faria 8 comparações.
+
+## Por que os dados precisam estar ordenados
+
+O que acontece se procurarmos o 30 em `[30, 10, 20]`?
+
+1. O meio é o 10.
+2. Como 10 < 30, a pesquisa descarta a esquerda.
+3. Era onde o 30 estava. A resposta é −1.
+
+O programa não avisa nada. Só dá a **resposta errada**.
+
+## Previsão: anote no papel
+
+Lista: `[3, 8, 12, 17, 21, 26, 30, 35, 41, 48, 52]`
+
+Anote os elementos do meio comparados em cada pesquisa:
+
+1. o alvo 8;
+2. o alvo 26;
+3. o alvo 50. Quanto valem `ini` e `fim` no final?
+4. Quantos passos bastam para um milhão de elementos? E para dois milhões?
+
+## Conferindo
+
+1. 26, 12, 3 e 8.
+2. Só o 26: é o melhor caso.
+3. 26, 41, 48 e 52. No final, `ini` = 10 e `fim` = 9.
+4. 20 e 21.
+
+Dobrar a lista acrescenta **um** passo.
+
+## Versão iterativa
+
+```python
+def pesquisa_binaria(v, alvo):
+    ini = 0
+    fim = len(v) - 1
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        if v[meio] == alvo:
+            return meio
+        if v[meio] < alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return -1
+```
+
+O que acontece com `ini = meio`, sem o `+ 1`, na lista `[10, 20]` e alvo 20?
+
+::: {.notes}
+O programa nunca termina: meio vale 0 e ini volta a ser 0.
+:::
+
+## Versão recursiva
+
+```python
+def pesquisa_binaria_rec(v, alvo, ini=0, fim=None):
+    if fim is None:
+        fim = len(v) - 1
+    if ini > fim:
+        return -1
+    meio = (ini + fim) // 2
+    if v[meio] == alvo:
+        return meio
+    if v[meio] < alvo:
+        return pesquisa_binaria_rec(v, alvo, meio + 1, fim)
+    return pesquisa_binaria_rec(v, alvo, ini, meio - 1)
+```
+
+Quais são os casos base? [Veja a pilha no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20pesquisa_binaria_rec%28v%2C%20alvo%2C%20ini%3D0%2C%20fim%3DNone%29%3A%0A%20%20%20%20if%20fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20fim%20%3D%20len%28v%29%20-%201%0A%20%20%20%20if%20ini%20%3E%20fim%3A%0A%20%20%20%20%20%20%20%20return%20-1%0A%20%20%20%20meio%20%3D%20%28ini%20%2B%20fim%29%20%2F%2F%202%0A%20%20%20%20if%20v%5Bmeio%5D%20%3D%3D%20alvo%3A%0A%20%20%20%20%20%20%20%20return%20meio%0A%20%20%20%20if%20v%5Bmeio%5D%20%3C%20alvo%3A%0A%20%20%20%20%20%20%20%20return%20pesquisa_binaria_rec%28v%2C%20alvo%2C%20meio%20%2B%201%2C%20fim%29%0A%20%20%20%20return%20pesquisa_binaria_rec%28v%2C%20alvo%2C%20ini%2C%20meio%20-%201%29%0A%0Acodigos%20%3D%20%5B3%2C%208%2C%2012%2C%2017%2C%2021%2C%2026%2C%2030%2C%2035%2C%2041%2C%2048%2C%2052%5D%0Aprint%28pesquisa_binaria_rec%28codigos%2C%2035%29%29&mode=display&py=311).
+
+::: {.notes}
+Dois casos base: trecho vazio e alvo no meio. Lembre que uma fatia como v[meio + 1:] copiaria os elementos e mudaria as posições.
+:::
+
+## No laboratório
+
+1. Implemente as duas versões.
+2. Teste todos os alvos possíveis em listas de 0 a 19 elementos, inclusive os que ficam entre dois valores.
+3. Conte os passos no pior caso para mil, um milhão e dois milhões. Dica: `range(n)` funciona como uma lista ordenada.
+4. **Desafio:** devolva a **primeira** ocorrência em uma lista com repetidos, em O(log n).
+
+## Quanto custa
+
+| n | Sequencial, pior caso | Binária, pior caso |
+|--:|--:|:-:|
+| 10 | 10 | 4 |
+| 1000 | 1000 | 10 |
+| 50 mil | 50 mil | 16 |
+| 1 milhão | 1 milhão | 20 |
+
+- Tempo: **O(log n)**.
+- Memória auxiliar: O(1) na iterativa e O(log n) na recursiva, por causa da pilha.
+
+## O preço da ordem
+
+- Ordenar custa O(n log n). Inserir em ordem custa O(n).
+- Para 50 mil produtos, ordenar equivale a cerca de 31 pesquisas sequenciais.
+
+| Situação | Melhor escolha |
+|---|---|
+| poucas pesquisas, dados fora de ordem | sequencial |
+| muitas pesquisas, dados que quase não mudam | ordenar e usar a binária |
+| muitas pesquisas e muitas inserções | tabela hash, na unidade 6 |
+
+No dia a dia, o módulo `bisect` já traz a pesquisa binária pronta.
+
+## Fim da unidade 2
+
+- **Recursão:** caso base, passo recursivo e pilha de chamadas.
+- **Custo:** total de chamadas no tempo, altura da pilha na memória.
+- **Pesquisa sequencial:** qualquer lista, O(n).
+- **Pesquisa binária:** lista ordenada, O(log n).
+
+Na próxima aula começa a unidade 3: como colocar os dados em ordem.
+
+**Para estudar:** [seção 2.2 do livro, Parte 2](../../livro/2-2-pesquisa.qmd).

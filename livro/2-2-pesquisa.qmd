@@ -3,10 +3,508 @@ title: "2.2 Pesquisa sequencial e pesquisa binária"
 subtitle: "Capítulo 2 · Recursão e pesquisa"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [10](../aulas/aula-10/index.qmd) e [11](../aulas/aula-11/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [10](../aulas/aula-10/index.qmd) e [11](../aulas/aula-11/index.qmd).
 
-## O que vem nesta seção
+No caixa do supermercado, cada bipe do leitor é uma pesquisa: dado um código de barras, o sistema precisa achar o produto entre, digamos, 50 mil cadastrados. Se o programa olhar os códigos um a um, pode fazer 50 mil comparações por bipe. Nesta seção, você vai chegar à mesma resposta com, no máximo, **16**.
 
-- Pesquisa sequencial
-- Pesquisa binária, iterativa e recursiva
-- O preço de manter os dados ordenados
+Há uma condição: os códigos precisam estar em ordem. E manter os dados em ordem também tem um preço, que vamos calcular.
+
+A seção tem duas partes, uma para cada aula. A primeira trata da **pesquisa sequencial**, que serve para qualquer lista. A segunda, da **pesquisa binária**, que aproveita a ordem.
+
+## Parte 1 · Pesquisa sequencial
+
+### 1. O conceito
+
+#### Olhar um por um
+
+A pesquisa sequencial visita os elementos desde o início e para quando encontra o alvo ou quando a lista acaba. Ela não exige nada dos dados, que podem estar em qualquer ordem.
+
+Já escrevemos uma versão dela, a função `posicao`, na [seção 1.2](1-2-analise-de-algoritmos.qmd). Aqui está a mesma ideia com `while`, para deixar à mostra tudo o que é testado a cada volta:
+
+```python
+def pesquisa_sequencial(v, alvo):
+    i = 0
+    while i < len(v):
+        if v[i] == alvo:
+            return i
+        i += 1
+    return -1
+```
+
+A função devolve a posição da primeira ocorrência, ou −1 se o alvo não estiver na lista.
+
+::: {.callout-note}
+## Por que −1, e não None?
+O −1 é uma convenção antiga, porque nenhum elemento tem índice negativo na maioria das linguagens. Em Python, tome cuidado: `v[-1]` é o último elemento. Confira o resultado antes de usá-lo como índice.
+:::
+
+#### Dois testes por volta
+
+Cada volta do `while` faz dois testes:
+
+1. a lista acabou? (`i < len(v)`)
+2. este é o alvo? (`v[i] == alvo`)
+
+O primeiro só serve para o caso em que o alvo não está na lista. E se tivéssemos certeza de que ele está?
+
+#### Sentinela
+
+Podemos criar essa certeza. Antes de começar, colocamos o próprio alvo no fim da lista. Esse elemento extra se chama **sentinela**. Agora a pesquisa sempre encontra o alvo, e o primeiro teste deixa de ser necessário.
+
+No fim, falta uma pergunta: encontramos um elemento da lista ou a sentinela? Basta comparar a posição com o tamanho original.
+
+### 2. Visualização
+
+A lista tem os códigos `[52, 17, 88, 31, 64]`, e procuramos o 40, que não está nela. A sentinela entra na posição 5:
+
+![Pesquisa do 40 com sentinela. O laço para na posição 5, que é igual ao tamanho original da lista.](figuras/2-2-sentinela.svg){fig-alt="Uma lista com 52, 17, 88, 31 e 64, seguida da sentinela 40 na posição 5. A pesquisa percorre as posições de 0 a 5 e para na sentinela." width="90%"}
+
+Compare os testes das duas versões, para alguns alvos:
+
+| Alvo | Posição | Testes sem sentinela | Testes com sentinela |
+|:-:|:-:|:-:|:-:|
+| 52 | 0 | 2 | 1 + 1 |
+| 31 | 3 | 8 | 4 + 1 |
+| 40 | −1 | 11 | 6 + 1 |
+
+: {tbl-colwidths="[16,20,32,32]"}
+
+Na versão com sentinela, o "+ 1" é a comparação final com o tamanho. No alvo 40, a versão sem sentinela faz dois testes para cada um dos 5 elementos e mais um para descobrir que a lista acabou.
+
+### 3. Previsão do próximo passo {#sec-anote-2-2a}
+
+Anote no papel. Nas perguntas 1 e 2, conte só as comparações entre um elemento e o alvo, na versão **sem** sentinela.
+
+1. Na lista `[52, 17, 88, 31, 64]`, quantas comparações são feitas para procurar o 64? E o 10?
+2. Se cada um dos cinco valores for procurado uma vez, qual é a média de comparações?
+3. A sentinela muda a notação O da pesquisa?
+4. O que `pesquisa_sequencial([4, 9, 4, 4], 4)` devolve?
+
+### 4. Implementação em Python
+
+#### Com sentinela
+
+```python
+def pesquisa_com_sentinela(v, alvo):
+    n = len(v)
+    v.append(alvo)
+    i = 0
+    while v[i] != alvo:
+        i += 1
+    v.pop()
+    if i < n:
+        return i
+    return -1
+```
+
+O `append` coloca a sentinela, e o `pop` a retira. As duas operações são no fim da lista e custam O(1) amortizado, como vimos na [seção 1.4](1-4-arrays.qmd). A função altera a lista por um momento, mas a devolve como estava.
+
+#### Encontrar todas as ocorrências
+
+Às vezes não basta a primeira. Quais vendas foram do produto 17?
+
+```python
+def pesquisar_todas(v, alvo):
+    posicoes = []
+    for i in range(len(v)):
+        if v[i] == alvo:
+            posicoes.append(i)
+    return posicoes
+
+vendas = [17, 52, 17, 88, 17]
+print(pesquisar_todas(vendas, 17))
+```
+
+```
+[0, 2, 4]
+```
+
+Aqui não há parada antecipada. É preciso ir sempre até o fim, porque o último elemento também pode ser igual ao alvo.
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+Os casos que mais importam são a lista vazia, o alvo nas pontas, o alvo ausente e o alvo repetido. O método `index` das listas serve de gabarito:
+
+```python
+import random
+
+def gabarito(v, alvo):
+    return v.index(alvo) if alvo in v else -1
+
+random.seed(42)
+for _ in range(500):
+    n = random.randint(0, 12)
+    v = [random.randrange(15) for _ in range(n)]
+    copia = v.copy()
+    for alvo in range(-1, 16):
+        assert pesquisa_sequencial(v, alvo) == gabarito(v, alvo)
+        assert pesquisa_com_sentinela(v, alvo) == gabarito(v, alvo)
+        assert v == copia
+
+print("500 listas corretas")
+```
+
+```
+500 listas corretas
+```
+
+O último `assert` confere que a sentinela foi mesmo retirada.
+
+#### Melhor caso, pior caso e caso médio
+
+| Caso | Quando acontece | Comparações com o alvo |
+|---|---|:-:|
+| Melhor | o alvo está na primeira posição | 1 |
+| Pior | o alvo está na última posição ou não está na lista | n |
+| Médio, com o alvo na lista | todas as posições são igualmente prováveis | (n + 1)/2 |
+
+: {tbl-colwidths="[28,46,26]"}
+
+A média vem da soma 1 + 2 + … + n = n(n + 1)/2, dividida pelas n posições.
+
+E quando parte das pesquisas não encontra nada? Suponha que 90% dos bipes sejam de produtos cadastrados. Com n = 50 mil, os que encontram fazem cerca de 25 mil comparações, e os outros fazem 50 mil:
+
+> 0,9 × 25 mil + 0,1 × 50 mil = 27,5 mil comparações por bipe
+
+O caso médio sempre depende de uma hipótese sobre as entradas. Diga qual é a sua.
+
+No pior caso e no caso médio, a pesquisa sequencial é **O(n)**. No melhor, é O(1).
+
+#### A sentinela vale a pena?
+
+Ela corta quase metade dos testes, mas a ordem continua O(n). Medi o pior caso com um milhão de elementos, no Python 3.13:
+
+| Versão | Tempo |
+|---|:-:|
+| `pesquisa_sequencial`, com `while` | 46 ms |
+| `pesquisa_com_sentinela` | 22 ms |
+| `posicao`, da seção 1.2, com `for` | 17 ms |
+| operador `in` do Python | 6 ms |
+
+: {tbl-colwidths="[65,35]"}
+
+Os tempos são de uma execução de exemplo, e os seus serão outros. A sentinela reduziu à metade o tempo do `while`. Só que o `for` com `range` ganhou das duas, porque nele quem controla o índice é o próprio interpretador, escrito em C. O `in` faz a pesquisa inteira em C.
+
+A ideia da sentinela é útil em linguagens como C e reaparece em outras estruturas. Em Python, no dia a dia, use `in` e `index`. Eles também são O(n): mais rápidos, mas crescem do mesmo jeito.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-2-2a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 5 comparações nos dois casos. O 64 é o último, e o 10 não está na lista.
+2. A média é (1 + 2 + 3 + 4 + 5)/5 = 3, que é (n + 1)/2 com n = 5.
+3. Não. Ela diminui a constante, mas o trabalho continua proporcional a n.
+4. Devolve 0, a posição da primeira ocorrência.
+:::
+
+## Parte 2 · Pesquisa binária
+
+### 1. O conceito
+
+#### Aproveitar a ordem
+
+Pense no jogo de adivinhar um número de 1 a 100, em que o outro só responde "maior" ou "menor". Ninguém experiente começa pelo 1. O melhor palpite é o 50, porque qualquer resposta elimina metade dos números.
+
+A **pesquisa binária** faz o mesmo com uma lista **em ordem crescente**. Ela compara o alvo com o elemento do meio:
+
+- se for igual, encontrou;
+- se o elemento do meio for menor que o alvo, o alvo só pode estar à direita;
+- se for maior, o alvo só pode estar à esquerda.
+
+A metade descartada não é mais olhada, e o processo se repete com a que sobrou.
+
+#### O intervalo de pesquisa
+
+Dois índices, `ini` e `fim`, marcam o trecho em que o alvo ainda pode estar. Os dois extremos fazem parte dele. No começo, o trecho é a lista inteira: `ini = 0` e `fim = len(v) - 1`. A cada passo:
+
+1. calcule `meio = (ini + fim) // 2`;
+2. compare `v[meio]` com o alvo;
+3. se não for igual, faça `ini = meio + 1` ou `fim = meio - 1`.
+
+O `+ 1` e o `- 1` são importantes. O elemento do meio já foi comparado e não precisa voltar.
+
+Se `ini` passar de `fim`, o trecho ficou vazio: o alvo não está na lista.
+
+Uma frase resume por que o algoritmo está correto: **se o alvo está na lista, ele está entre `ini` e `fim`**. Ela é verdadeira no começo e continua verdadeira a cada passo, porque só descartamos trechos em que o alvo não pode estar. Uma afirmação assim, que se mantém durante toda a repetição, se chama **invariante**.
+
+#### Por que os dados precisam estar ordenados
+
+O descarte só é válido por causa da ordem. Em `[30, 10, 20]`, procurar o 30 começa pelo 10, no meio. Como 10 < 30, a pesquisa descarta a esquerda, justamente onde o 30 está, e devolve −1. O programa não avisa nada. Só dá a resposta errada.
+
+### 2. Visualização
+
+Vamos procurar o 35 em uma lista de 11 elementos:
+
+![Pesquisa binária do 35. O elemento do meio está em destaque, e as posições descartadas aparecem vazias.](figuras/2-2-binaria.svg){fig-alt="Quatro linhas mostram o trecho de pesquisa diminuindo: posições de 0 a 10, de 6 a 10, de 6 a 7 e, por fim, só a posição 7, onde está o 35." width="100%"}
+
+| Passo | `ini` | `fim` | `meio` | `v[meio]` | Decisão |
+|:-:|:-:|:-:|:-:|:-:|---|
+| 1 | 0 | 10 | 5 | 26 | 26 < 35: vai para a direita |
+| 2 | 6 | 10 | 8 | 41 | 41 > 35: vai para a esquerda |
+| 3 | 6 | 7 | 6 | 30 | 30 < 35: vai para a direita |
+| 4 | 7 | 7 | 7 | 35 | encontrou na posição 7 |
+
+: {tbl-colwidths="[11,10,10,11,14,44]"}
+
+Foram 4 passos. A pesquisa sequencial faria 8 comparações.
+
+Para experimentar com outros valores, abra o [VisuAlgo, em Array ordenado](https://visualgo.net/en/array?mode=sorted-array), e use a operação de pesquisa. Antes de cada passo, diga qual será o próximo elemento do meio.
+
+### 3. Previsão do próximo passo {#sec-anote-2-2b}
+
+Use a mesma lista: `[3, 8, 12, 17, 21, 26, 30, 35, 41, 48, 52]`. Para cada alvo, anote a sequência de elementos do meio que serão comparados.
+
+1. O alvo 8.
+2. O alvo 26.
+3. O alvo 50, que não está na lista. Quais são os valores de `ini` e `fim` no final?
+4. Quantos passos, no máximo, são necessários em uma lista de um milhão de elementos? E em uma de dois milhões?
+
+### 4. Implementação em Python
+
+#### Versão iterativa
+
+```python
+def pesquisa_binaria(v, alvo):
+    ini = 0
+    fim = len(v) - 1
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        if v[meio] == alvo:
+            return meio
+        if v[meio] < alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return -1
+```
+
+#### Versão recursiva
+
+A pesquisa binária também é um problema que se resolve com um problema menor. Vamos às três perguntas da [seção 2.1](2-1-recursao.qmd):
+
+1. **Menor entrada:** o trecho vazio, em que o alvo não está. Encontrar o alvo no meio também encerra.
+2. **Problema menor:** a metade que sobrou.
+3. **O que falta fazer:** nada. A resposta da metade já é a resposta final.
+
+```python
+def pesquisa_binaria_rec(v, alvo, ini=0, fim=None):
+    if fim is None:
+        fim = len(v) - 1
+    if ini > fim:
+        return -1
+    meio = (ini + fim) // 2
+    if v[meio] == alvo:
+        return meio
+    if v[meio] < alvo:
+        return pesquisa_binaria_rec(v, alvo, meio + 1, fim)
+    return pesquisa_binaria_rec(v, alvo, ini, meio - 1)
+```
+
+Não esqueça o `return` antes das chamadas recursivas. Sem ele, a posição encontrada se perde na volta.
+
+Passamos os índices em vez de fatias como `v[meio + 1:]`. Uma fatia copia os elementos, o que custaria O(n) logo na primeira chamada, e ainda mudaria as posições.
+
+#### As duas em uso
+
+```python
+codigos = [3, 8, 12, 17, 21, 26, 30, 35, 41, 48, 52]
+print(pesquisa_binaria(codigos, 35), pesquisa_binaria_rec(codigos, 35))
+print(pesquisa_binaria(codigos, 50), pesquisa_binaria_rec(codigos, 50))
+print(pesquisa_binaria([30, 10, 20], 30))
+```
+
+```
+7 7
+-1 -1
+-1
+```
+
+A última linha é o exemplo da lista fora de ordem: o 30 está lá, mas não foi encontrado. Veja a versão recursiva, com a pilha de chamadas, [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20pesquisa_binaria_rec%28v%2C%20alvo%2C%20ini%3D0%2C%20fim%3DNone%29%3A%0A%20%20%20%20if%20fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20fim%20%3D%20len%28v%29%20-%201%0A%20%20%20%20if%20ini%20%3E%20fim%3A%0A%20%20%20%20%20%20%20%20return%20-1%0A%20%20%20%20meio%20%3D%20%28ini%20%2B%20fim%29%20%2F%2F%202%0A%20%20%20%20if%20v%5Bmeio%5D%20%3D%3D%20alvo%3A%0A%20%20%20%20%20%20%20%20return%20meio%0A%20%20%20%20if%20v%5Bmeio%5D%20%3C%20alvo%3A%0A%20%20%20%20%20%20%20%20return%20pesquisa_binaria_rec%28v%2C%20alvo%2C%20meio%20%2B%201%2C%20fim%29%0A%20%20%20%20return%20pesquisa_binaria_rec%28v%2C%20alvo%2C%20ini%2C%20meio%20-%201%29%0A%0Acodigos%20%3D%20%5B3%2C%208%2C%2012%2C%2017%2C%2021%2C%2026%2C%2030%2C%2035%2C%2041%2C%2048%2C%2052%5D%0Aprint%28pesquisa_binaria_rec%28codigos%2C%2035%29%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+A pesquisa binária é curta e fácil de errar nas bordas. Teste a lista vazia, um só elemento, tamanhos pares e ímpares, todos os alvos que existem e os que ficam entre eles:
+
+```python
+for n in range(20):
+    v = [10 * k for k in range(n)]
+    for alvo in range(-5, 10 * n + 5):
+        esperado = gabarito(v, alvo)
+        assert pesquisa_binaria(v, alvo) == esperado
+        assert pesquisa_binaria_rec(v, alvo) == esperado
+
+print("tamanhos de 0 a 19 corretos")
+```
+
+```
+tamanhos de 0 a 19 corretos
+```
+
+Com valores repetidos, as duas versões encontram uma das ocorrências, não necessariamente a primeira. O exercício 3 trata disso.
+
+#### Contar passos
+
+```python
+def passos(v, alvo):
+    ini, fim, total = 0, len(v) - 1, 0
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        total += 1
+        if v[meio] == alvo:
+            break
+        if v[meio] < alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return total
+
+for n in [10, 1000, 50_000, 1_000_000, 2_000_000]:
+    print(n, passos(range(n), n))
+```
+
+O alvo `n` é maior que todos os elementos, o que leva ao pior caso. O `range` funciona como uma lista ordenada, sem ocupar a memória de uma:
+
+| n | Sequencial, pior caso | Binária, pior caso |
+|--:|--:|:-:|
+| 10 | 10 | 4 |
+| 1000 | 1000 | 10 |
+| 50 mil | 50 mil | 16 |
+| 1 milhão | 1 milhão | 20 |
+| 2 milhões | 2 milhões | 21 |
+
+: {tbl-colwidths="[30,38,32]"}
+
+Dobrar a lista acrescenta **um** passo. O trecho de pesquisa cai pelo menos à metade a cada passo, então o número de passos no pior caso é o maior inteiro que não passa de log₂ n, mais 1. A pesquisa binária é **O(log n)**.
+
+| Versão | Melhor caso | Pior caso | Memória auxiliar |
+|---|:-:|:-:|:-:|
+| Sequencial | O(1) | O(n) | O(1) |
+| Binária iterativa | O(1) | O(log n) | O(1) |
+| Binária recursiva | O(1) | O(log n) | O(log n) |
+
+: {tbl-colwidths="[34,20,22,24]"}
+
+A versão recursiva ocupa a pilha, mas só um pouco: com um milhão de elementos, no máximo 21 quadros. O limite de 1000 chamadas não preocupa aqui.
+
+#### O preço de manter os dados ordenados
+
+A pesquisa binária não sai de graça. Alguém precisa colocar os dados em ordem e mantê-los assim:
+
+- **Ordenar** custa O(n log n) com um bom algoritmo, assunto do [capítulo 3](3-1-ordenacao-simples.qmd).
+- **Inserir** um elemento no lugar certo custa O(n). A pesquisa binária acha a posição depressa, mas os elementos seguintes precisam se deslocar, como vimos na [seção 1.4](1-4-arrays.qmd).
+
+Vale a pena ordenar? Depende de quantas pesquisas serão feitas. Vamos estimar para 50 mil produtos:
+
+- ordenar: n log₂ n ≈ 50 mil × 15,6 = 780 mil operações;
+- pesquisa sequencial: 25 mil comparações, em média, quando o produto está na lista;
+- pesquisa binária: no máximo 16.
+
+As 780 mil operações da ordenação equivalem a cerca de 31 pesquisas sequenciais. Para um punhado de pesquisas, é melhor não ordenar. Para um dia de supermercado, com milhares de bipes, a ordenação se paga nos primeiros minutos. É uma estimativa grosseira, porque as constantes ficaram de fora, mas dá a ordem de grandeza.
+
+| Situação | Melhor escolha |
+|---|---|
+| poucas pesquisas, dados fora de ordem | sequencial |
+| lista pequena | sequencial, que é mais simples |
+| muitas pesquisas, dados que quase não mudam | ordenar uma vez e usar a binária |
+| muitas pesquisas e muitas inserções | nenhuma das duas: veja o [capítulo 6](6-1-tabelas-hash.qmd) |
+
+: {tbl-colwidths="[52,48]"}
+
+#### O módulo `bisect`
+
+O Python já traz a pesquisa binária pronta. A função `bisect_left` devolve a posição em que o alvo está ou em que deveria ser inserido para manter a ordem:
+
+```python
+from bisect import bisect_left
+
+print(bisect_left(codigos, 35), bisect_left(codigos, 50))
+```
+
+```
+7 10
+```
+
+Para saber se o alvo está mesmo na lista, confira se a posição é menor que `len(v)` e se o elemento nela é igual ao alvo.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-2-2b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. 26, 12, 3 e 8. São quatro passos.
+2. Só o 26. É o melhor caso.
+3. 26, 41, 48 e 52. No final, `ini` vale 10 e `fim` vale 9: o trecho ficou vazio.
+4. São 20 passos para um milhão e 21 para dois milhões.
+:::
+
+## Pratique
+
+1. Em uma lista **ordenada**, a pesquisa sequencial pode desistir antes do fim quando o alvo não está nela. Como? O pior caso muda?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def sequencial_ordenada(v, alvo):
+    for i in range(len(v)):
+        if v[i] == alvo:
+            return i
+        if v[i] > alvo:
+            return -1
+    return -1
+```
+
+Ao passar por um elemento maior que o alvo, não adianta continuar. O pior caso ainda é O(n), quando o alvo é maior ou igual ao último elemento.
+:::
+
+2. O que acontece se, na versão iterativa, trocarmos `ini = meio + 1` por `ini = meio`? Teste no papel com a lista `[10, 20]` e o alvo 20.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O programa nunca termina. Com `ini = 0` e `fim = 1`, o meio é 0. Como 10 < 20, `ini` recebe 0, e tudo se repete. O trecho precisa diminuir a cada passo.
+:::
+
+3. Escreva `primeira(v, alvo)`, que devolve a posição da **primeira** ocorrência em uma lista ordenada com repetições, em O(log n).
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def primeira(v, alvo):
+    ini, fim, achada = 0, len(v) - 1, -1
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        if v[meio] == alvo:
+            achada = meio
+            fim = meio - 1
+        elif v[meio] < alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return achada
+
+print(primeira([2, 4, 4, 4, 9], 4))
+```
+
+Ao encontrar o alvo, a função anota a posição e continua procurando à esquerda. Voltar um a um a partir da posição encontrada também funciona, mas custa O(n) quando há muitas repetições.
+:::
+
+4. Um sistema recebe 1000 códigos novos por dia, um de cada vez, e faz 10 pesquisas por dia em uma lista de 50 mil. Você manteria a lista ordenada?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Não. Inserir em ordem desloca, em média, metade dos elementos: cerca de 25 mil por inserção, ou 25 milhões por dia. Sem ordem, cada inserção no fim é O(1) amortizado, e as 10 pesquisas sequenciais fazem no máximo cerca de 500 mil comparações.
+:::
+
+## Resumo
+
+- A pesquisa sequencial funciona em qualquer lista e custa O(n).
+- A sentinela elimina um teste por volta. Ela muda a constante, não a ordem.
+- O caso médio depende de uma hipótese sobre o que será procurado.
+- A pesquisa binária exige dados ordenados e custa O(log n): dobrar a lista acrescenta um passo.
+- Ordenar e inserir em ordem têm custo. A pesquisa binária compensa quando há muitas pesquisas e poucas mudanças.
