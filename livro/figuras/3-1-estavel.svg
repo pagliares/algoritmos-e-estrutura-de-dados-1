@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Ordenação por nota com um algoritmo estável e com um não estável</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="760" height="350" rx="10" fill="#f4faf7"/>
+<text x="30" y="34" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">antes, em ordem alfabética</text>
+<rect x="30" y="48" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="100.0" y="77.12" font-size="17" fill="#06231f" text-anchor="middle">Ana 8</text>
+<rect x="170" y="48" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="240.0" y="77.12" font-size="17" fill="#06231f" text-anchor="middle">Bia 6</text>
+<rect x="310" y="48" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="380.0" y="77.12" font-size="17" fill="#06231f" text-anchor="middle">Caio 8</text>
+<rect x="450" y="48" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="520.0" y="77.12" font-size="17" fill="#06231f" text-anchor="middle">Davi 6</text>
+<rect x="590" y="48" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="660.0" y="77.12" font-size="17" fill="#06231f" text-anchor="middle">Eva 9</text>
+<text x="30" y="138" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">por nota, algoritmo estável</text>
+<rect x="30" y="152" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="100.0" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">Bia 6</text>
+<rect x="170" y="152" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="240.0" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">Davi 6</text>
+<rect x="310" y="152" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="380.0" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">Ana 8</text>
+<rect x="450" y="152" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="520.0" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">Caio 8</text>
+<rect x="590" y="152" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="660.0" y="181.12" font-size="17" fill="#06231f" text-anchor="middle">Eva 9</text>
+<text x="30" y="242" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">por nota, algoritmo não estável</text>
+<rect x="30" y="256" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="100.0" y="285.12" font-size="17" fill="#06231f" text-anchor="middle">Bia 6</text>
+<rect x="170" y="256" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="240.0" y="285.12" font-size="17" fill="#06231f" text-anchor="middle">Davi 6</text>
+<rect x="310" y="256" width="140" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="380.0" y="285.12" font-size="17" fill="#06231f" text-anchor="middle">Caio 8</text>
+<rect x="450" y="256" width="140" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="520.0" y="285.12" font-size="17" fill="#06231f" text-anchor="middle">Ana 8</text>
+<rect x="590" y="256" width="140" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="660.0" y="285.12" font-size="17" fill="#06231f" text-anchor="middle">Eva 9</text>
+<text x="30" y="326" font-size="13" fill="#56635f" text-anchor="start">em amarelo, os empatados que saíram da ordem alfabética</text>
+</svg>

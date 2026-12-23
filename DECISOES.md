@@ -158,6 +158,14 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Os dois simuladores são independentes, e parte do código se repete. Se a coleção for adiante, vale reunir a parte comum.
 - O professor fará revisões rápidas até o livro ficar pronto e depois relerá tudo desde o início, pedindo customizações. Até lá, as seções ficam como "Em construção".
 
+## 2026-12-23 · Rascunho do capítulo 3
+
+**Em avaliação.** As seções 3.1, 3.2 e 3.4 e os slides das aulas 12 a 18 seguem o formato dos capítulos anteriores. A seção 3.3, que já existia, ganhou uma figura da partição e um trecho sobre estabilidade.
+
+- O capítulo não tem simulador novo. O de quick sort continua na seção 3.3 e aparece nos slides da aula 17.
+- As ordenações alteram o próprio vetor, como o método `sort`. No merge sort, a versão com fatias foi preferida à versão com índices, por ser mais clara e ter a mesma ordem de custo.
+- A seção 3.4 inclui três assuntos fora da ementa, por serem comuns em Ciência de Dados: nomes com acento, dados que faltam e `sort_values` do pandas.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

@@ -3,12 +3,501 @@ title: "3.1 Bubble, selection e insertion sort"
 subtitle: "Capítulo 3 · Ordenação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [12](../aulas/aula-12/index.qmd), [13](../aulas/aula-13/index.qmd) e [14](../aulas/aula-14/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [12](../aulas/aula-12/index.qmd), [13](../aulas/aula-13/index.qmd) e [14](../aulas/aula-14/index.qmd).
 
-## O que vem nesta seção
+Você abre a planilha da turma, com os alunos em ordem alfabética, e clica no topo da coluna **Nota**. Em um instante, as linhas trocam de lugar. Duas perguntas se escondem nesse clique. Como o programa coloca tudo em ordem? E os alunos com a mesma nota, continuam em ordem alfabética entre si?
 
-- O problema da ordenação e os algoritmos estáveis
-- Bubble sort
-- Selection sort
-- Insertion sort
-- Quando um algoritmo O(n²) é suficiente
+Este capítulo responde às duas. A ordenação também paga uma dívida da [seção 2.2](2-2-pesquisa.qmd): a pesquisa binária só funciona com os dados em ordem, e alguém precisa ordená-los.
+
+A seção tem três partes, uma para cada aula, com três algoritmos simples: **bubble sort**, **selection sort** e **insertion sort**. Os três custam O(n²) no pior caso, mas se comportam de formas diferentes. As seções seguintes trazem algoritmos mais rápidos, e um deles aproveita o insertion sort por dentro.
+
+## Parte 1 · Bubble sort
+
+### 1. O conceito
+
+#### O problema da ordenação
+
+Ordenar um vetor é reorganizar os seus elementos para que nenhum seja maior que o seguinte. Os valores continuam os mesmos, inclusive os repetidos. Só a posição muda.
+
+Vamos contar duas operações:
+
+- **comparações** entre dois elementos do vetor;
+- **movimentações**, que são as trocas ou os deslocamentos de elementos.
+
+#### Trocas entre vizinhos
+
+Se um vetor está fora de ordem, existe pelo menos um par de vizinhos em que o da esquerda é maior que o da direita. O bubble sort procura esses pares e os conserta.
+
+Ele percorre o vetor da esquerda para a direita, compara cada elemento com o próximo e troca os dois se estiverem fora de ordem. Uma volta completa se chama **passagem**.
+
+Na primeira passagem, quando o maior elemento é encontrado, ele ganha todas as comparações seguintes e é levado até o fim. A segunda passagem leva o segundo maior até a penúltima posição, e assim por diante. Cada passagem pode parar uma posição antes da anterior.
+
+O nome vem daí: os valores grandes sobem para o fim do vetor como bolhas (*bubbles*, em inglês).
+
+#### Parada antecipada
+
+Se uma passagem termina sem nenhuma troca, nenhum par de vizinhos está fora de ordem. O vetor está ordenado, e as passagens restantes são desnecessárias.
+
+#### Algoritmos estáveis
+
+Voltemos à planilha. Um algoritmo de ordenação é **estável** quando elementos com a mesma chave mantêm a ordem que tinham antes. Aqui, a chave é a nota:
+
+![Alunos em ordem alfabética, ordenados pela nota. Só a ordenação estável mantém a ordem alfabética entre os empatados.](figuras/3-1-estavel.svg){fig-alt="Antes: Ana 8, Bia 6, Caio 8, Davi 6 e Eva 9. Com um algoritmo estável: Bia 6, Davi 6, Ana 8, Caio 8 e Eva 9. Com um algoritmo não estável: Bia 6, Davi 6, Caio 8, Ana 8 e Eva 9." width="95%"}
+
+As duas respostas estão em ordem de nota. Na de baixo, porém, Caio passou à frente de Ana sem motivo.
+
+O bubble sort é estável. Ele só troca vizinhos quando o da esquerda é **maior**. Dois elementos iguais nunca trocam de lugar entre si.
+
+### 2. Visualização
+
+Acompanhe a primeira passagem no vetor `[7, 2, 9, 4, 1, 5]`, o mesmo que você verá em outras seções do capítulo:
+
+![Primeira passagem do bubble sort. Em amarelo, o par comparado em cada passo.](figuras/3-1-bubble.svg){fig-alt="Cinco comparações entre vizinhos: 7 e 2 trocam, 7 e 9 não trocam, 9 e 4 trocam, 9 e 1 trocam, 9 e 5 trocam. O 9 termina na última posição." width="85%"}
+
+E o vetor depois de cada passagem:
+
+| Passagem | Comparações | Trocas | Vetor no fim da passagem |
+|:-:|:-:|:-:|---|
+| 1 | 5 | 4 | `[2, 7, 4, 1, 5, 9]` |
+| 2 | 4 | 3 | `[2, 4, 1, 5, 7, 9]` |
+| 3 | 3 | 1 | `[2, 1, 4, 5, 7, 9]` |
+| 4 | 2 | 1 | `[1, 2, 4, 5, 7, 9]` |
+| 5 | 1 | 0 | `[1, 2, 4, 5, 7, 9]` |
+
+: {tbl-colwidths="[17,20,15,48]"}
+
+São 15 comparações e 9 trocas. Para ver uma animação com outros valores, abra o [VisuAlgo, em Sorting](https://visualgo.net/en/sorting), e escolha o bubble sort. Antes de cada passo, diga se haverá troca.
+
+### 3. Previsão do próximo passo {#sec-anote-3-1a}
+
+Anote no papel:
+
+1. Como fica `[6, 3, 8, 1, 9, 2, 7, 5]` depois da **primeira** passagem? Quantas trocas são feitas?
+2. Com a parada antecipada, quantas comparações são feitas para ordenar `[1, 2, 3, 4, 5, 6]`?
+3. Os vetores `[6, 1, 2, 3, 4, 5]` e `[2, 3, 4, 5, 6, 1]` têm um único elemento fora do lugar. Os dois dão o mesmo trabalho?
+
+### 4. Implementação em Python
+
+```python
+def bubble_sort(v):
+    for fim in range(len(v) - 1, 0, -1):
+        trocou = False
+        for j in range(fim):
+            if v[j] > v[j + 1]:
+                v[j], v[j + 1] = v[j + 1], v[j]
+                trocou = True
+        if not trocou:
+            return
+```
+
+A variável `fim` marca a última posição que a passagem alcança. Ela começa em n − 1 e diminui, porque o final do vetor já está pronto.
+
+A função ordena o próprio vetor e não devolve nada. Todas as ordenações do capítulo seguirão essa convenção:
+
+```python
+valores = [7, 2, 9, 4, 1, 5]
+bubble_sort(valores)
+print(valores)
+```
+
+```
+[1, 2, 4, 5, 7, 9]
+```
+
+Execute passo a passo [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20bubble_sort%28v%29%3A%0A%20%20%20%20for%20fim%20in%20range%28len%28v%29%20-%201%2C%200%2C%20-1%29%3A%0A%20%20%20%20%20%20%20%20trocou%20%3D%20False%0A%20%20%20%20%20%20%20%20for%20j%20in%20range%28fim%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20v%5Bj%5D%20%3E%20v%5Bj%20%2B%201%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20v%5Bj%5D%2C%20v%5Bj%20%2B%201%5D%20%3D%20v%5Bj%20%2B%201%5D%2C%20v%5Bj%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20trocou%20%3D%20True%0A%20%20%20%20%20%20%20%20if%20not%20trocou%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Abubble_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+Vamos escrever um teste que sirva para qualquer ordenação. Ele recebe **a função** como argumento e usa a `sorted`, do Python, como gabarito:
+
+```python
+import random
+
+def testar(ordenar):
+    casos = [[], [5], [2, 1], [4, 4, 4, 4], [1, 2, 3, 4, 5],
+             [5, 4, 3, 2, 1], [3, -1, 3, 0, -7]]
+    random.seed(42)
+    for _ in range(300):
+        n = random.randint(0, 40)
+        casos.append([random.randint(-20, 20) for _ in range(n)])
+    for caso in casos:
+        copia = caso.copy()
+        ordenar(copia)
+        assert copia == sorted(caso), caso
+    print(ordenar.__name__, "passou em", len(casos), "casos")
+
+testar(bubble_sort)
+```
+
+```
+bubble_sort passou em 307 casos
+```
+
+Os casos fixos são os que mais quebram ordenações: vetor vazio, um só elemento, todos iguais, já ordenado e invertido.
+
+#### Quanto custa
+
+No pior caso, a parada antecipada não ajuda. As passagens fazem (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 comparações. É a soma que você já viu na [seção 1.2](1-2-analise-de-algoritmos.qmd): **O(n²)**.
+
+No melhor caso, com o vetor já ordenado, basta uma passagem de n − 1 comparações: **O(n)**.
+
+E as trocas? Uma **inversão** é um par de elementos, vizinhos ou não, em que o da esquerda é maior que o da direita. Trocar dois vizinhos fora de ordem desfaz exatamente uma inversão, a do próprio par. Logo, o número de trocas é o número de inversões. Num vetor invertido, todos os n(n − 1)/2 pares são inversões. Em ordem aleatória, metade deles, em média.
+
+| Caso | Quando acontece | Comparações | Trocas |
+|---|---|:-:|:-:|
+| Melhor | já ordenado | n − 1 | 0 |
+| Médio | ordem aleatória | cerca de n²/2 | n(n − 1)/4 |
+| Pior | invertido | n(n − 1)/2 | n(n − 1)/2 |
+
+: {tbl-colwidths="[16,28,28,28]"}
+
+A memória auxiliar é O(1): só algumas variáveis, qualquer que seja o tamanho do vetor.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-3-1a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O vetor fica `[3, 6, 1, 8, 2, 7, 5, 9]`, com 5 trocas.
+2. São 5 comparações, em uma única passagem.
+3. Não. Em `[6, 1, 2, 3, 4, 5]`, o 6 vai até o fim na primeira passagem, e a segunda só confirma: 9 comparações. Em `[2, 3, 4, 5, 6, 1]`, o 1 anda uma posição por passagem e precisa de cinco: 15 comparações. Os elementos grandes vão depressa para a direita, mas os pequenos voltam devagar para a esquerda.
+:::
+
+## Parte 2 · Selection sort
+
+### 1. O conceito
+
+Você tem uma pilha de provas e quer colocá-las em ordem crescente de nota. Um jeito natural é procurar a menor de todas e colocá-la em primeiro lugar. Depois, procurar a menor entre as que sobraram e colocá-la em segundo. E assim por diante.
+
+O **selection sort** faz isso dentro do próprio vetor, que fica dividido em dois trechos:
+
+- à esquerda, os elementos já **selecionados**, em ordem e na posição definitiva;
+- à direita, os que ainda faltam.
+
+A cada rodada `i`, ele procura o menor elemento da posição `i` até o fim e o troca com `v[i]`. O trecho da esquerda ganha um elemento, e o da direita perde um.
+
+Depois de n − 1 rodadas, sobra um só elemento à direita. Ele é o maior, e já está no lugar.
+
+### 2. Visualização
+
+![Rodadas do selection sort. Em amarelo, o menor elemento selecionado, já na posição definitiva.](figuras/3-1-selection.svg){fig-alt="Início: 7, 2, 9, 4, 1, 5. O 1 troca com o 7. O 2 já está no lugar. O 4 troca com o 9. O 5 troca com o 9. O 7 já está no lugar." width="90%"}
+
+| Rodada | Trecho examinado | Menor | O que acontece | Vetor no fim da rodada |
+|:-:|:-:|:-:|---|---|
+| 0 | 0 a 5 | 1 | troca com o 7 | `[1, 2, 9, 4, 7, 5]` |
+| 1 | 1 a 5 | 2 | já está no lugar | `[1, 2, 9, 4, 7, 5]` |
+| 2 | 2 a 5 | 4 | troca com o 9 | `[1, 2, 4, 9, 7, 5]` |
+| 3 | 3 a 5 | 5 | troca com o 9 | `[1, 2, 4, 5, 7, 9]` |
+| 4 | 4 a 5 | 7 | já está no lugar | `[1, 2, 4, 5, 7, 9]` |
+
+: {tbl-colwidths="[12,16,11,25,36]"}
+
+São 15 comparações, como no bubble sort, mas apenas **3 trocas**, em vez de 9.
+
+### 3. Previsão do próximo passo {#sec-anote-3-1b}
+
+1. Como fica `[6, 3, 8, 1, 9, 2, 7, 5]` depois das **duas primeiras** rodadas?
+2. Quantas comparações e quantas trocas são feitas para ordenar `[1, 2, 3, 4, 5, 6, 7, 8]`?
+3. No máximo, quantas trocas são feitas em um vetor de 100 elementos?
+4. O selection sort é estável? Teste com as notas `8 (Ana), 6 (Bia), 8 (Caio), 6 (Davi), 9 (Eva)`.
+
+### 4. Implementação em Python
+
+```python
+def selection_sort(v):
+    n = len(v)
+    for i in range(n - 1):
+        menor = i
+        for j in range(i + 1, n):
+            if v[j] < v[menor]:
+                menor = j
+        if menor != i:
+            v[i], v[menor] = v[menor], v[i]
+```
+
+Repare que `menor` guarda a **posição** do menor elemento, e não o valor. Sem a posição, não saberíamos com quem fazer a troca.
+
+Veja as rodadas [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20selection_sort%28v%29%3A%0A%20%20%20%20n%20%3D%20len%28v%29%0A%20%20%20%20for%20i%20in%20range%28n%20-%201%29%3A%0A%20%20%20%20%20%20%20%20menor%20%3D%20i%0A%20%20%20%20%20%20%20%20for%20j%20in%20range%28i%20%2B%201%2C%20n%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20v%5Bj%5D%20%3C%20v%5Bmenor%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20menor%20%3D%20j%0A%20%20%20%20%20%20%20%20if%20menor%20%21%3D%20i%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20v%5Bi%5D%2C%20v%5Bmenor%5D%20%3D%20v%5Bmenor%5D%2C%20v%5Bi%5D%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Aselection_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+O teste da Parte 1 serve sem mudar nada:
+
+```python
+testar(selection_sort)
+```
+
+```
+selection_sort passou em 307 casos
+```
+
+#### Quanto custa
+
+Para ter certeza de que encontrou o menor, o algoritmo precisa olhar todos os elementos que faltam. A primeira rodada faz n − 1 comparações, a segunda, n − 2, e assim por diante: n(n − 1)/2 no total, **em qualquer caso**. Um vetor já ordenado não economiza nada. O tempo é O(n²) no melhor, no médio e no pior caso.
+
+As trocas são o ponto forte: no máximo uma por rodada, ou n − 1.
+
+| Vetor com 8 elementos | Bubble: comparações | Bubble: trocas | Selection: comparações | Selection: trocas |
+|---|:-:|:-:|:-:|:-:|
+| `[1, 2, 3, 4, 5, 6, 7, 8]` | 7 | 0 | 28 | 0 |
+| `[6, 3, 8, 1, 9, 2, 7, 5]` | 25 | 14 | 28 | 6 |
+| `[8, 7, 6, 5, 4, 3, 2, 1]` | 28 | 28 | 28 | 4 |
+
+: {tbl-colwidths="[36,16,16,16,16]"}
+
+Trocar pouco compensa quando mover um elemento é muito mais caro do que compará-lo. Na `list` do Python isso quase não importa, porque a troca só mexe em duas referências, por maiores que sejam os objetos (veja a [seção 1.3](1-3-memoria-e-referencias.qmd)).
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-3-1b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O vetor fica `[1, 2, 8, 6, 9, 3, 7, 5]`: o 1 troca com o 6, e depois o 2 troca com o 3.
+2. São 28 comparações e nenhuma troca.
+3. No máximo 99.
+4. Não. Bia troca com Ana, e depois Davi troca com Ana, que vai parar depois de Caio. O resultado é o exemplo não estável da Parte 1. Uma troca a distância pode fazer um elemento pular por cima de outro igual a ele.
+:::
+
+## Parte 3 · Insertion sort
+
+### 1. O conceito
+
+Quem joga baralho conhece este algoritmo. Você segura algumas cartas já em ordem e recebe mais uma. Compara a nova com as da mão, da direita para a esquerda, até achar o lugar dela, e a encaixa ali.
+
+O **insertion sort** faz o mesmo. O trecho à esquerda está sempre em ordem, e cada elemento da direita é inserido nele:
+
+1. guarde o próximo elemento em `atual`;
+2. desloque uma posição para a direita cada elemento do trecho ordenado que for maior que `atual`;
+3. coloque `atual` no espaço que se abriu.
+
+É a inserção com deslocamento da [seção 1.4](1-4-arrays.qmd), com uma diferença: a posição não é conhecida de antemão, e a comparação a descobre pelo caminho.
+
+O trecho da esquerda está em ordem, mas **não** está na posição definitiva, como no selection sort. Um elemento pequeno que apareça no fim ainda vai empurrar todos os outros.
+
+### 2. Visualização
+
+![Inserções no trecho ordenado. Em amarelo, o elemento que acabou de ser inserido; tracejados, os que ainda faltam.](figuras/3-1-insertion.svg){fig-alt="Início: 7. Insere 2: 2, 7. Insere 9: 2, 7, 9. Insere 4: 2, 4, 7, 9. Insere 1: 1, 2, 4, 7, 9. Insere 5: 1, 2, 4, 5, 7, 9." width="90%"}
+
+| `atual` | Comparado com | Deslocamentos | Vetor depois da inserção |
+|:-:|---|:-:|---|
+| 2 | 7 | 1 | `[2, 7, 9, 4, 1, 5]` |
+| 9 | 7 | 0 | `[2, 7, 9, 4, 1, 5]` |
+| 4 | 9, 7, 2 | 2 | `[2, 4, 7, 9, 1, 5]` |
+| 1 | 9, 7, 4, 2 | 4 | `[1, 2, 4, 7, 9, 5]` |
+| 5 | 9, 7, 4 | 2 | `[1, 2, 4, 5, 7, 9]` |
+
+: {tbl-colwidths="[13,25,20,42]"}
+
+São 12 comparações e 9 deslocamentos. O 9 é o mesmo número de trocas do bubble sort, e não é coincidência: cada deslocamento também desfaz uma inversão.
+
+### 3. Previsão do próximo passo {#sec-anote-3-1c}
+
+1. O vetor está em `[3, 8, 9, 5, 1]`, e os três primeiros já estão em ordem. Quantas comparações e quantos deslocamentos são feitos para inserir o 5?
+2. Quantas comparações são feitas para ordenar `[1, 2, 3, 4, 5, 6]`? E `[6, 5, 4, 3, 2, 1]`?
+3. O bubble sort faz 15 comparações para ordenar `[2, 3, 4, 5, 6, 1]`. E o insertion sort?
+
+### 4. Implementação em Python
+
+```python
+def insertion_sort(v):
+    for i in range(1, len(v)):
+        atual = v[i]
+        j = i - 1
+        while j >= 0 and v[j] > atual:
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = atual
+```
+
+O laço começa em 1, porque um trecho com um único elemento já está em ordem.
+
+Dois cuidados no `while`:
+
+- O teste `j >= 0` vem **antes**. Quando `atual` é o menor de todos, `j` chega a −1. Sem o teste, `v[-1]` seria o último elemento do vetor, e o programa continuaria com uma comparação sem sentido.
+- A condição é `v[j] > atual`, e não `>=`. Ao encontrar um elemento igual, a inserção para e coloca `atual` depois dele. Por isso o insertion sort é **estável**.
+
+Acompanhe os deslocamentos [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20insertion_sort%28v%29%3A%0A%20%20%20%20for%20i%20in%20range%281%2C%20len%28v%29%29%3A%0A%20%20%20%20%20%20%20%20atual%20%3D%20v%5Bi%5D%0A%20%20%20%20%20%20%20%20j%20%3D%20i%20-%201%0A%20%20%20%20%20%20%20%20while%20j%20%3E%3D%200%20and%20v%5Bj%5D%20%3E%20atual%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20v%5Bj%20%2B%201%5D%20%3D%20v%5Bj%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20-%3D%201%0A%20%20%20%20%20%20%20%20v%5Bj%20%2B%201%5D%20%3D%20atual%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Ainsertion_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+```python
+testar(insertion_sort)
+```
+
+```
+insertion_sort passou em 307 casos
+```
+
+#### Quanto custa
+
+- **Melhor caso.** Num vetor já ordenado, cada elemento é comparado só com o vizinho da esquerda. São n − 1 comparações e nenhum deslocamento: **O(n)**.
+- **Pior caso.** Num vetor invertido, cada elemento é comparado com todos os anteriores: n(n − 1)/2 comparações, **O(n²)**.
+- **Caso médio.** Em ordem aleatória, cada elemento anda, em média, metade do trecho ordenado. São cerca de n²/4 comparações, metade do que fazem os outros dois. Ainda é O(n²).
+
+O número de deslocamentos é o número de inversões. Se cada elemento está a poucas posições do seu lugar, há poucas inversões, e o custo fica perto de O(n). Dados **quase ordenados** são comuns: um registro de vendas em que alguns itens chegaram com atraso, ou uma lista em ordem que recebeu dois ou três elementos novos no fim.
+
+#### Os três lado a lado
+
+Para medir, é preciso um cuidado. A função `medir`, da seção 1.2, repete a execução com os mesmos dados. Como a primeira execução ordena o vetor, as seguintes receberiam dados já em ordem, e o menor tempo seria enganoso. A solução é ordenar uma cópia nova a cada vez, feita fora da contagem do tempo:
+
+```python
+import time
+
+def medir_ordenacao(ordenar, dados, repeticoes=3):
+    tempos = []
+    for _ in range(repeticoes):
+        copia = dados.copy()
+        inicio = time.perf_counter()
+        ordenar(copia)
+        tempos.append(time.perf_counter() - inicio)
+    return min(tempos)
+
+random.seed(42)
+for n in [1000, 2000, 4000]:
+    aleatorio = random.sample(range(n), n)
+    ordenado = list(range(n))
+    invertido = ordenado[::-1]
+    for ordenar in [bubble_sort, selection_sort, insertion_sort]:
+        for dados in [aleatorio, ordenado, invertido]:
+            tempo = medir_ordenacao(ordenar, dados)
+            print(n, ordenar.__name__, f"{tempo * 1000:.2f} ms")
+```
+
+Tempos em milissegundos, de uma execução de exemplo no Python 3.13. Os seus serão outros:
+
+| Algoritmo | n | Aleatório | Já ordenado | Invertido |
+|---|--:|--:|--:|--:|
+| Bubble | 1000 | 26 | 0,03 | 32 |
+| | 2000 | 110 | 0,06 | 123 |
+| | 4000 | 421 | 0,12 | 505 |
+| Selection | 1000 | 11 | 10 | 11 |
+| | 2000 | 43 | 42 | 47 |
+| | 4000 | 175 | 167 | 186 |
+| Insertion | 1000 | 13 | 0,05 | 25 |
+| | 2000 | 50 | 0,10 | 98 |
+| | 4000 | 201 | 0,21 | 394 |
+
+: {tbl-colwidths="[24,14,20,22,20]"}
+
+Três leituras da tabela:
+
+- Nos dados aleatórios, quando n dobra, o tempo dos três fica cerca de quatro vezes maior. É o teste da duplicação da seção 1.2.
+- Nos dados já ordenados, o bubble e o insertion são O(n) e quase não gastam tempo. O selection não percebe a ordem.
+- Nos aleatórios, o insertion faz metade das comparações do selection e mesmo assim não ganhou nesta medida. Cada volta do seu `while` também desloca um elemento, e isso custa tempo. Contar só as comparações não conta a história toda.
+
+#### Quando um algoritmo O(n²) é suficiente
+
+| | Bubble | Selection | Insertion |
+|---|:-:|:-:|:-:|
+| Melhor caso | O(n) | O(n²) | O(n) |
+| Caso médio | O(n²) | O(n²) | O(n²) |
+| Pior caso | O(n²) | O(n²) | O(n²) |
+| Movimentações, no pior caso | O(n²) trocas | n − 1 trocas | O(n²) deslocamentos |
+| Memória auxiliar | O(1) | O(1) | O(1) |
+| Estável | sim | não | sim |
+
+: {tbl-colwidths="[31,23,23,23]"}
+
+Para um milhão de elementos, nenhum dos três serve: pelos tempos da tabela, seriam horas. Em duas situações, porém, o insertion sort é uma boa escolha:
+
+- **vetores pequenos**, com algumas dezenas de elementos, em que a simplicidade compensa;
+- **dados quase ordenados**, em que o custo fica perto de O(n).
+
+O bubble sort tem valor didático, mas o insertion sort faz o mesmo com menos trabalho. O selection sort interessa quando mover dados é muito caro.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-3-1c).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 3 comparações, com o 9, o 8 e o 3, e 2 deslocamentos. O vetor fica `[3, 5, 8, 9, 1]`.
+2. São 5 comparações para o vetor ordenado e 15 para o invertido.
+3. São 9: uma para cada um dos quatro primeiros elementos inseridos e cinco para o 1. O elemento pequeno anda todo o caminho em uma só inserção.
+:::
+
+## Pratique
+
+1. Faça no papel o bubble, o selection e o insertion sort de `[4, 8, 2, 6, 3]`. Escreva o vetor depois de cada passagem, rodada ou inserção.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+- **Bubble:** `[4, 2, 6, 3, 8]`, `[2, 4, 3, 6, 8]`, `[2, 3, 4, 6, 8]` e uma passagem sem trocas.
+- **Selection:** `[2, 8, 4, 6, 3]`, `[2, 3, 4, 6, 8]` e duas rodadas sem trocas.
+- **Insertion:** `[4, 8, 2, 6, 3]`, `[2, 4, 8, 6, 3]`, `[2, 4, 6, 8, 3]`, `[2, 3, 4, 6, 8]`.
+:::
+
+2. Alguém trocou `v[j] > v[j + 1]` por `v[j] >= v[j + 1]` no bubble sort. O que acontece com `[4, 4]`? E com a parada antecipada?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Os dois elementos iguais trocam de lugar, e o algoritmo deixa de ser estável. A parada antecipada também piora: enquanto houver iguais vizinhos no trecho percorrido, haverá trocas, mesmo com o vetor em ordem. O resultado continua ordenado, porque o número de passagens é limitado.
+:::
+
+3. Escreva `esta_ordenado(v)`, que devolve `True` se o vetor está em ordem crescente. Qual é o custo no melhor e no pior caso?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def esta_ordenado(v):
+    for i in range(1, len(v)):
+        if v[i - 1] > v[i]:
+            return False
+    return True
+```
+
+O melhor caso é O(1), quando os dois primeiros estão fora de ordem. O pior é O(n), quando o vetor está ordenado.
+:::
+
+4. Uma lista ordenada de 50 mil códigos recebe 3 códigos novos no fim. Compare o custo aproximado de chamar o `insertion_sort` e o `selection_sort`.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O insertion sort faz cerca de 50 mil comparações para confirmar os que já estão em ordem e, no máximo, cerca de 50 mil para cada código novo: até 200 mil no total. O selection sort faz n(n − 1)/2, cerca de 1,25 bilhão, de qualquer forma.
+:::
+
+5. Escreva `insertion_sort_por(v, chave)`, que ordena pelo valor de `chave(elemento)`. Use-a para ordenar os alunos da Parte 1 pela nota.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def insertion_sort_por(v, chave):
+    for i in range(1, len(v)):
+        atual = v[i]
+        j = i - 1
+        while j >= 0 and chave(v[j]) > chave(atual):
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = atual
+
+def nota(aluno):
+    return aluno[1]
+
+alunos = [("Ana", 8), ("Bia", 6), ("Caio", 8), ("Davi", 6), ("Eva", 9)]
+insertion_sort_por(alunos, nota)
+print(alunos)
+```
+
+```
+[('Bia', 6), ('Davi', 6), ('Ana', 8), ('Caio', 8), ('Eva', 9)]
+```
+
+Só a comparação muda. Como o algoritmo é estável, os empatados continuam em ordem alfabética. A `sorted` do Python funciona assim, como veremos na [seção 3.4](3-4-ordenacao-na-pratica.qmd).
+:::
+
+## Resumo
+
+- Ordenar é reorganizar os elementos para que nenhum seja maior que o seguinte.
+- Um algoritmo estável mantém a ordem original dos elementos com a mesma chave.
+- O bubble sort troca vizinhos fora de ordem e para quando uma passagem não faz trocas.
+- O selection sort seleciona o menor dos que faltam. Faz sempre n(n − 1)/2 comparações, mas no máximo n − 1 trocas.
+- O insertion sort insere cada elemento no trecho já ordenado. Com dados quase ordenados, custa perto de O(n).
+- Os três são O(n²) no pior caso. Servem para vetores pequenos, e as próximas seções mostram como fazer melhor.

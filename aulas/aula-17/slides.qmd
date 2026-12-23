@@ -1,0 +1,178 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 17 · Quick sort"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Quick sort {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 17
+:::
+
+::: {.secao-livro}
+Livro · seção 3.3
+:::
+
+## Roteiro da aula
+
+- Trabalhar antes de dividir
+- Pivô e partição
+- Previsão no simulador
+- Caso médio e pior caso
+- Escolher melhor o pivô
+
+::: {.notes}
+Sugestão de tempo: conceito, 20 min; visualização e simulador, 30 min; laboratório, 30 min; custo e escolha do pivô, 15 min; resumo, 5 min.
+:::
+
+## Trabalhar antes de dividir
+
+- O **merge sort** divide sem olhar os valores e trabalha na volta. Precisa de um vetor auxiliar.
+- O **quick sort** compara e troca **antes** de dividir. Na volta, não há nada para juntar.
+
+Tudo acontece dentro do próprio vetor.
+
+## Pivô e partição
+
+Escolha um elemento, o **pivô**, e reorganize os outros em volta dele:
+
+- à esquerda, os menores ou iguais;
+- à direita, os maiores.
+
+| | |
+|---|---|
+| Antes | `[7, 2, 9, 4, 1, 5]` |
+| Depois | `[2, 4, 1, 5, 9, 7]` |
+
+Os lados ainda estão desordenados, mas o 5 já está na posição **definitiva**.
+
+## Visualização: a partição
+
+![](../../livro/figuras/3-3-particao.svg){fig-alt="Partição de 7, 2, 9, 4, 1, 5 com pivô 5, passo a passo. O pivô termina na posição 3." width="66%" fig-align="center"}
+
+## Dois índices
+
+- `j` visita os elementos, um a um.
+- `i` marca o lugar do próximo elemento menor ou igual ao pivô.
+
+Se `v[j]` é menor ou igual ao pivô, troca com `v[i]`, e `i` avança. No fim, o pivô troca com `v[i]`.
+
+[Acompanhe a ordenação completa no simulador](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/quick-sort.html?vetor=7,2,9,4,1,5&previsao=nao).
+
+## Previsão: anote no papel
+
+Com o último elemento como pivô:
+
+1. Quantas comparações para ordenar `[1, 2, 3, 4, 5, 6, 7, 8]`?
+2. E `[6, 3, 8, 1, 9, 2, 7, 5]`: mais, menos ou a mesma quantidade?
+3. Se um vetor **já ordenado** dobra de tamanho, por quanto se multiplicam as comparações?
+
+## Previsão: no simulador
+
+1. [Abra o exercício com perguntas](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/quick-sort.html?vetor=6,3,8,1,9,2,7,5&previsao=passo). O simulador só avança depois da resposta.
+2. Se errar, leia a explicação antes de continuar.
+3. No fim, reveja os passos que errou e anote o total de comparações.
+
+::: {.notes}
+Em duplas: um responde e o outro explica por quê. Troquem os papéis na metade.
+:::
+
+## Implementação {.codigo-compacto}
+
+```python
+def particionar(v, ini, fim):
+    pivo = v[fim]
+    i = ini
+    for j in range(ini, fim):
+        if v[j] <= pivo:
+            v[i], v[j] = v[j], v[i]
+            i += 1
+    v[i], v[fim] = v[fim], v[i]
+    return i
+
+def quick_sort(v, ini=0, fim=None):
+    if fim is None:
+        fim = len(v) - 1
+    if ini < fim:
+        p = particionar(v, ini, fim)
+        quick_sort(v, ini, p - 1)
+        quick_sort(v, p + 1, fim)
+```
+
+Onde está o caso base? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20particionar%28v%2C%20ini%2C%20fim%29%3A%0A%20%20%20%20pivo%20%3D%20v%5Bfim%5D%0A%20%20%20%20i%20%3D%20ini%0A%20%20%20%20for%20j%20in%20range%28ini%2C%20fim%29%3A%0A%20%20%20%20%20%20%20%20if%20v%5Bj%5D%20%3C%3D%20pivo%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20v%5Bi%5D%2C%20v%5Bj%5D%20%3D%20v%5Bj%5D%2C%20v%5Bi%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%2B%3D%201%0A%20%20%20%20v%5Bi%5D%2C%20v%5Bfim%5D%20%3D%20v%5Bfim%5D%2C%20v%5Bi%5D%0A%20%20%20%20return%20i%0A%0Adef%20quick_sort%28v%2C%20ini%3D0%2C%20fim%3DNone%29%3A%0A%20%20%20%20if%20fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20fim%20%3D%20len%28v%29%20-%201%0A%20%20%20%20if%20ini%20%3C%20fim%3A%0A%20%20%20%20%20%20%20%20p%20%3D%20particionar%28v%2C%20ini%2C%20fim%29%0A%20%20%20%20%20%20%20%20quick_sort%28v%2C%20ini%2C%20p%20-%201%29%0A%20%20%20%20%20%20%20%20quick_sort%28v%2C%20p%20%2B%201%2C%20fim%29%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Aquick_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+::: {.notes}
+O caso base é ini >= fim: a função termina sem fazer nada.
+:::
+
+## No laboratório
+
+1. Implemente o quick sort e use o `testar` da aula 12.
+2. Conte as comparações para vetores embaralhados e já ordenados, com n = 100, 200, 400 e 800.
+3. Execute `quick_sort(list(range(2000)))`. O que acontece?
+4. Sorteie o pivô e repita os itens 2 e 3.
+
+::: {.notes}
+Item 3: RecursionError. No pior caso há uma chamada pendente por elemento.
+:::
+
+## Conferindo
+
+| n | Embaralhado (média) | Já ordenado |
+|:-:|:-:|:-:|
+| 100 | 635 | 4950 |
+| 200 | 1581 | 19900 |
+| 400 | 3725 | 79800 |
+| 800 | 8390 | 319600 |
+
+As respostas: 28 comparações, 15 comparações e cerca de **quatro** vezes mais.
+
+O vetor que já estava em ordem deu mais trabalho!
+
+## O pivô decide o custo
+
+| Caso | Quando acontece | Tempo | Pilha |
+|---|---|:-:|:-:|
+| Melhor | o pivô divide ao meio | O(n log n) | O(log n) |
+| Médio | ordem aleatória | O(n log n) | O(log n) |
+| Pior | o pivô é sempre o maior ou o menor | O(n²) | O(n) |
+
+No pior caso, a partição deixa n − 1 elementos de um lado e nenhum do outro.
+
+## Escolher melhor o pivô
+
+```python
+def particionar_sorteado(v, ini, fim):
+    k = random.randint(ini, fim)
+    v[k], v[fim] = v[fim], v[k]
+    return particionar(v, ini, fim)
+```
+
+- O pior caso deixa de depender da **ordem** dos dados.
+- Muitos valores **repetidos** ainda levam a O(n²).
+- As trocas a distância fazem o quick sort **não ser estável**.
+
+## Resumo
+
+- A partição coloca o pivô na posição definitiva.
+- O custo médio é O(n log n), e o pior caso, O(n²).
+- Sortear o pivô evita o pior caso com dados já ordenados.
+- Não usa vetor auxiliar, só a pilha.
+
+Na próxima aula: qual ordenação usar na prática?
+
+**Para estudar:** [seção 3.3 do livro](../../livro/3-3-quick-sort.qmd).

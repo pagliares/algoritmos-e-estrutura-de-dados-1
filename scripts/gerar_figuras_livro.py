@@ -1,4 +1,4 @@
-"""Gera as figuras dos capítulos 1 e 2 do livro, usadas também nos slides.
+"""Gera as figuras dos capítulos 1 a 3 do livro, usadas também nos slides.
 
 Uso:  python3 scripts/gerar_figuras_livro.py
 Saída: livro/figuras/*.svg
@@ -311,9 +311,233 @@ def pesquisa_binaria():
     f.salvar("2-2-binaria.svg")
 
 
+def rotulo_passo(f, y, texto):
+    f.texto(30, y + 29, texto, 15, ancora="start")
+
+
+def bubble():
+    f = Figura(720, 442, "Primeira passagem do bubble sort: o 9 é levado até a última posição")
+    v, lado, x0 = [7, 2, 9, 4, 1, 5], 66, 150
+    for i in range(len(v)):
+        f.texto(x0 + lado * i + lado / 2, 30, i, 14, SUAVE)
+    for j in range(len(v) - 1):
+        y = 44 + 62 * j
+        rotulo_passo(f, y, f"j = {j}")
+        for i, valor in enumerate(v):
+            f.celula(x0 + lado * i, y, valor, largura=lado, fundo=DESTAQUE if i in (j, j + 1) else CELULA)
+        troca = v[j] > v[j + 1]
+        f.texto(x0 + lado * len(v) + 18, y + 29, "troca" if troca else "não troca", 15,
+                ancora="start", negrito=troca)
+        if troca:
+            v[j], v[j + 1] = v[j + 1], v[j]
+    y = 44 + 62 * (len(v) - 1)
+    rotulo_passo(f, y, "fim")
+    for i, valor in enumerate(v):
+        f.celula(x0 + lado * i, y, valor, largura=lado)
+    f.texto(x0 + lado * len(v) + 18, y + 29, "9 no lugar", 15, SUAVE, "start")
+    f.texto(x0, y + 72, "em amarelo, o par comparado, antes da troca", 13, SUAVE, "start")
+    f.salvar("3-1-bubble.svg")
+
+
+def selection():
+    f = Figura(760, 442, "Rodadas do selection sort: o menor dos que faltam vai para a próxima posição")
+    v, lado, x0 = [7, 2, 9, 4, 1, 5], 66, 150
+    for i in range(len(v)):
+        f.texto(x0 + lado * i + lado / 2, 30, i, 14, SUAVE)
+    rotulo_passo(f, 44, "início")
+    for i, valor in enumerate(v):
+        f.celula(x0 + lado * i, 44, valor, largura=lado)
+    for k in range(len(v) - 1):
+        y = 44 + 62 * (k + 1)
+        menor = v.index(min(v[k:]))
+        rotulo_passo(f, y, f"i = {k}")
+        nota = f"{v[menor]} troca com {v[k]}" if menor != k else f"{v[k]} já no lugar"
+        v[k], v[menor] = v[menor], v[k]
+        for i, valor in enumerate(v):
+            f.celula(x0 + lado * i, y, valor, largura=lado, fundo=DESTAQUE if i == k else CELULA)
+        f.linha(x0 + lado * (k + 1), y - 6, x0 + lado * (k + 1), y + 52, VERDE, 4, seta=False)
+        f.texto(x0 + lado * len(v) + 18, y + 29, nota, 15, ancora="start", negrito=menor != k)
+    f.texto(x0, y + 72, "à esquerda do traço verde, a posição já é definitiva", 13, SUAVE, "start")
+    f.salvar("3-1-selection.svg")
+
+
+def insertion():
+    f = Figura(760, 442, "Inserções sucessivas no trecho ordenado do insertion sort")
+    v, lado, x0 = [7, 2, 9, 4, 1, 5], 66, 150
+    for i in range(len(v)):
+        f.texto(x0 + lado * i + lado / 2, 30, i, 14, SUAVE)
+    for k in range(len(v)):
+        y = 44 + 62 * k
+        atual = v.pop(k)
+        lugar = sum(valor <= atual for valor in v[:k])
+        v.insert(lugar, atual)
+        rotulo_passo(f, y, f"insere {atual}" if k else "início")
+        for i, valor in enumerate(v):
+            fundo = VAZIA if i > k else DESTAQUE if k and i == lugar else CELULA
+            f.celula(x0 + lado * i, y, valor, largura=lado, fundo=fundo)
+        andam = k - lugar
+        if k:
+            nota = "ninguém anda" if not andam else f"{andam} anda" if andam == 1 else f"{andam} andam"
+            f.texto(x0 + lado * len(v) + 18, y + 29, nota, 15, ancora="start")
+    f.texto(x0, y + 72, "em verde e amarelo, o trecho ordenado", 13, SUAVE, "start")
+    f.salvar("3-1-insertion.svg")
+
+
+def estavel():
+    f = Figura(760, 350, "Ordenação por nota com um algoritmo estável e com um não estável")
+    lado = 140
+    grupos = [
+        ("antes, em ordem alfabética", ["Ana 8", "Bia 6", "Caio 8", "Davi 6", "Eva 9"], ()),
+        ("por nota, algoritmo estável", ["Bia 6", "Davi 6", "Ana 8", "Caio 8", "Eva 9"], ()),
+        ("por nota, algoritmo não estável", ["Bia 6", "Davi 6", "Caio 8", "Ana 8", "Eva 9"], (2, 3)),
+    ]
+    for k, (rotulo, valores, destaque) in enumerate(grupos):
+        y = 48 + 104 * k
+        f.texto(30, y - 14, rotulo, 15, ancora="start", negrito=True)
+        for i, valor in enumerate(valores):
+            f.celula(30 + lado * i, y, valor, largura=lado, tamanho=17,
+                     fundo=DESTAQUE if i in destaque else CELULA)
+    f.texto(30, 326, "em amarelo, os empatados que saíram da ordem alfabética", 13, SUAVE, "start")
+    f.salvar("3-1-estavel.svg")
+
+
+def intercalacao():
+    f = Figura(860, 440, "Quatro momentos da intercalação de 2, 7, 11, 15 com 3, 5, 7, 20")
+    a, b, lado = [2, 7, 11, 15], [3, 5, 7, 20], 44
+    f.texto(96 + 2 * lado, 30, "a", 16, negrito=True)
+    f.texto(290 + 2 * lado, 30, "b", 16, negrito=True)
+    f.texto(490 + 4 * lado, 30, "resultado", 16, negrito=True)
+    for k, copiados in enumerate((0, 2, 4, 7)):
+        y = 46 + 92 * k
+        i = j = 0
+        resultado = []
+        while len(resultado) < copiados:
+            if a[i] <= b[j]:
+                resultado.append(a[i])
+                i += 1
+            else:
+                resultado.append(b[j])
+                j += 1
+        for x0, lista, indice in ((96, a, i), (290, b, j)):
+            for p, valor in enumerate(lista):
+                fundo = VAZIA if p < indice else DESTAQUE if p == indice else CELULA
+                f.celula(x0 + lado * p, y, "" if p < indice else valor, largura=lado, fundo=fundo, tamanho=17)
+            if indice < len(lista):
+                f.texto(x0 + lado * indice + lado / 2, y + 66, "i" if lista is a else "j", 15, VERDE, negrito=True)
+        for p in range(8):
+            cheio = p < len(resultado)
+            f.celula(490 + lado * p, y, resultado[p] if cheio else "", largura=lado,
+                     fundo=CELULA if cheio else VAZIA, tamanho=17)
+        f.texto(24, y + 29, ("início", "2 cópias", "4 cópias", "7 cópias")[k], 13, SUAVE, "start")
+    f.texto(96, 420, "no último momento, a acabou: o resto de b é copiado sem comparação", 13, SUAVE, "start")
+    f.salvar("3-2-intercalar.svg")
+
+
+def arvore_merge():
+    f = Figura(860, 520, "Merge sort de 6, 3, 8, 1, 9, 2, 7, 5: divisão até um elemento e intercalação de volta")
+    v, lado, altura, passo = [6, 3, 8, 1, 9, 2, 7, 5], 64, 42, 68
+    # Largura disponível igual em todos os níveis; os blocos ficam centrados na sua fatia.
+    x0, largura = 150, 690
+
+    def nivel(y, tamanho, ordenar, fundo):
+        blocos = len(v) // tamanho
+        fatia = largura / blocos
+        for k in range(blocos):
+            valores = v[tamanho * k:tamanho * (k + 1)]
+            if ordenar:
+                valores = sorted(valores)
+            inicio = x0 + fatia * k + (fatia - lado * tamanho) / 2
+            for p, valor in enumerate(valores):
+                f.celula(inicio + lado * p, y, valor, largura=lado, altura=altura, fundo=fundo, tamanho=17)
+
+    def ligacoes(y, blocos, dividir):
+        """Liga cada bloco de um nível às suas duas metades no nível seguinte (ou o contrário)."""
+        fatia = largura / blocos
+        for k in range(blocos):
+            pai = x0 + fatia * (k + 0.5)
+            for lado_filho in (-1, 1):
+                filho = pai + lado_filho * fatia / 4
+                if dividir:
+                    f.linha(pai, y, filho, y + passo - altura - 1, espessura=1.5)
+                else:
+                    f.linha(filho, y, pai, y + passo - altura - 1, espessura=1.5)
+
+    y = 18
+    for tamanho in (8, 4, 2):
+        nivel(y, tamanho, False, CELULA)
+        ligacoes(y + altura, 8 // tamanho, True)
+        y += passo
+    nivel(y, 1, False, CELULA)
+    f.texto(24, 40, "divide", 16, ancora="start", negrito=True)
+    for tamanho in (2, 4, 8):
+        ligacoes(y + altura, 8 // tamanho, False)
+        y += passo
+        nivel(y, tamanho, True, DESTAQUE)
+    f.texto(24, y + 27, "intercala", 16, ancora="start", negrito=True)
+    f.texto(x0, y + 74, "em amarelo, os trechos já ordenados", 13, SUAVE, "start")
+    f.salvar("3-2-arvore.svg")
+
+
+def particao():
+    f = Figura(780, 460, "Partição de 7, 2, 9, 4, 1, 5 com o pivô 5")
+    v, lado, x0 = [7, 2, 9, 4, 1, 5], 66, 130
+    pivo, i = v[-1], 0
+    for p in range(len(v)):
+        f.texto(x0 + lado * p + lado / 2, 26, p, 14, SUAVE)
+
+    def linha(y, rotulo, menores, vistos, nota):
+        f.texto(30, y + 29, rotulo, 15, ancora="start")
+        for p, valor in enumerate(v):
+            fundo = CELULA if p < menores else "#f9d9c7" if p < vistos else VAZIA
+            if valor == pivo:
+                fundo = DESTAQUE
+            f.celula(x0 + lado * p, y, valor, largura=lado, fundo=fundo)
+        f.texto(x0 + lado * len(v) + 18, y + 29, nota, 15, ancora="start")
+
+    for j in range(len(v) - 1):
+        if v[j] <= pivo:
+            nota = f"{v[j]} ≤ 5: troca com {v[i]}"
+            v[i], v[j] = v[j], v[i]
+            i += 1
+        else:
+            nota = f"{v[j]} > 5: fica"
+        linha(40 + 62 * j, f"j = {j}", i, j + 1, nota)
+    nota = f"pivô troca com {v[i]}"
+    v[i], v[-1] = v[-1], v[i]
+    linha(40 + 62 * (len(v) - 1), "fim", i, len(v), nota)
+    y = 424
+    for x, cor, rotulo in ((130, CELULA, "menores ou iguais"), (330, "#f9d9c7", "maiores"), (460, DESTAQUE, "pivô")):
+        f.celula(x, y, largura=20, altura=20, fundo=cor)
+        f.texto(x + 28, y + 15, rotulo, 13, SUAVE, "start")
+    f.salvar("3-3-particao.svg")
+
+
+def trechos():
+    f = Figura(860, 330, "Trechos já em ordem: o decrescente é invertido, e os três são intercalados")
+    v, lado, x0 = [2, 5, 8, 11, 9, 7, 4, 1, 3, 6, 10, 12], 66, 34
+    # O trecho do meio fica em amarelo enquanto está em ordem decrescente e logo depois de invertido.
+    linhas = [
+        ("três trechos em ordem, o do meio decrescente", v),
+        ("o trecho decrescente é invertido", v[:4] + v[7:3:-1] + v[8:]),
+        ("os trechos são intercalados", sorted(v)),
+    ]
+    for k, (rotulo, valores) in enumerate(linhas):
+        y = 48 + 98 * k
+        f.texto(x0, y - 14, rotulo, 15, ancora="start", negrito=True)
+        for i, valor in enumerate(valores):
+            f.celula(x0 + lado * i, y, valor, largura=lado, fundo=DESTAQUE if k < 2 and 4 <= i < 8 else CELULA)
+        if k < 2:
+            for corte in (4, 8):
+                f.linha(x0 + lado * corte, y - 5, x0 + lado * corte, y + 51, VERDE, 4, seta=False)
+    f.texto(x0, 314, "o traço verde separa os trechos", 13, SUAVE, "start")
+    f.salvar("3-4-trechos.svg")
+
+
 if __name__ == "__main__":
     for desenhar in (portaria, crescimento, referencias, copia_rasa,
                      memoria_contigua, insercao, array_dinamico, lista_python,
-                     pilha_fatorial, arvore_fibonacci, sentinela, pesquisa_binaria):
+                     pilha_fatorial, arvore_fibonacci, sentinela, pesquisa_binaria,
+                     bubble, selection, insertion, estavel, intercalacao,
+                     arvore_merge, particao, trechos):
         desenhar()
     print("Figuras em", SAIDA)

@@ -3,10 +3,425 @@ title: "3.2 Merge sort"
 subtitle: "Capítulo 3 · Ordenação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
 
-## O que vem nesta seção
+Duas lojas da mesma rede mandam as vendas do dia, cada uma já em ordem de horário. Você precisa de um único relatório, também em ordem. Dá para juntar tudo e ordenar de novo. Mas isso joga fora um trabalho que já estava feito: com as duas listas em ordem, basta percorrê-las lado a lado, **uma única vez**.
 
-- Dividir para conquistar
-- Intercalar duas sequências ordenadas
-- Implementação, custo e memória auxiliar
+Essa operação se chama **intercalação**. Combinada com a recursão, ela dá origem ao **merge sort**, o primeiro algoritmo do livro que ordena em O(n log n). Para um milhão de elementos, são cerca de 20 milhões de comparações, em vez de centenas de bilhões.
+
+A seção tem duas partes, uma para cada aula. A primeira trata da ideia de dividir e da intercalação. A segunda monta o algoritmo e calcula o custo.
+
+## Parte 1 · Dividir e intercalar
+
+### 1. O conceito
+
+#### Dividir para conquistar
+
+Na [seção 3.1](3-1-ordenacao-simples.qmd), um vetor duas vezes maior dava quatro vezes mais trabalho. Vire a frase ao contrário: um vetor com **metade** do tamanho dá só **um quarto** do trabalho. Ordenar duas metades custa, então, cerca de metade do que custa ordenar o vetor inteiro.
+
+Falta juntar as duas metades ordenadas. Se isso for barato, já saímos ganhando. E se dividir uma vez compensa, por que não dividir cada metade de novo?
+
+Essa estratégia se chama **dividir para conquistar** e tem três passos:
+
+1. **Dividir** o problema em partes menores do mesmo tipo.
+2. **Resolver** cada parte, em geral com recursão.
+3. **Combinar** as respostas das partes na resposta do problema inteiro.
+
+No merge sort, dividir é cortar o vetor ao meio. Combinar é intercalar. É aí que está o trabalho.
+
+#### Intercalar duas sequências ordenadas
+
+Temos duas sequências em ordem, `a` e `b`. O menor elemento de todos só pode ser o primeiro de `a` ou o primeiro de `b`, porque cada sequência começa pelo seu menor. Uma comparação resolve.
+
+Depois de retirar esse elemento, a situação se repete: o menor dos que sobraram está de novo no início de uma das duas. Usamos dois índices:
+
+- `i` marca o próximo elemento de `a`;
+- `j` marca o próximo elemento de `b`.
+
+A cada passo, comparamos `a[i]` com `b[j]`, copiamos o menor para o resultado e avançamos só o índice de onde ele saiu. Quando uma das sequências acaba, o resto da outra é copiado sem nenhuma comparação, porque já está em ordem.
+
+#### E se houver empate?
+
+Se `a[i]` é igual a `b[j]`, copiamos primeiro o de `a`, a sequência da esquerda. Assim, os elementos iguais ficam na ordem em que estavam, e a intercalação é **estável**.
+
+### 2. Visualização
+
+Os horários são minutos desde a abertura das lojas. A primeira tem vendas em `[2, 7, 11, 15]` e a segunda, em `[3, 5, 7, 20]`:
+
+![Quatro momentos da intercalação. Em amarelo, os dois elementos comparados; tracejados, os que já foram copiados.](figuras/3-2-intercalar.svg){fig-alt="No primeiro momento, 2 é comparado com 3 e nada foi copiado. No segundo, 7 é comparado com 5, e o resultado tem 2 e 3. No terceiro, 11 é comparado com 7, e o resultado tem 2, 3, 5 e 7. No último, a primeira sequência acabou, e o 20 é copiado sem comparação." width="95%"}
+
+| Passo | Comparação | Copiado | Resultado até aqui |
+|:-:|:-:|:-:|---|
+| 1 | 2 ≤ 3? Sim | 2, de `a` | `[2]` |
+| 2 | 7 ≤ 3? Não | 3, de `b` | `[2, 3]` |
+| 3 | 7 ≤ 5? Não | 5, de `b` | `[2, 3, 5]` |
+| 4 | 7 ≤ 7? Sim | 7, de `a` | `[2, 3, 5, 7]` |
+| 5 | 11 ≤ 7? Não | 7, de `b` | `[2, 3, 5, 7, 7]` |
+| 6 | 11 ≤ 20? Sim | 11, de `a` | `[2, 3, 5, 7, 7, 11]` |
+| 7 | 15 ≤ 20? Sim | 15, de `a` | `[2, 3, 5, 7, 7, 11, 15]` |
+| fim | | 20, de `b` | `[2, 3, 5, 7, 7, 11, 15, 20]` |
+
+: {tbl-colwidths="[11,23,19,47]"}
+
+Foram 7 comparações para 8 elementos. No empate do passo 4, saiu primeiro o 7 de `a`.
+
+### 3. Previsão do próximo passo {#sec-anote-3-2a}
+
+Anote no papel:
+
+1. Quantas comparações são feitas para intercalar `[1, 4, 9]` com `[2, 3, 10, 12]`? Quais elementos são copiados sem comparação?
+2. E para intercalar `[1, 2, 3]` com `[7, 8, 9]`?
+3. Com quatro elementos em cada sequência, qual é o menor e qual é o maior número possível de comparações?
+4. O que acontece se uma das sequências não estiver em ordem? Teste com `[5, 1]` e `[2, 3]`.
+
+### 4. Implementação em Python
+
+```python
+def intercalar(a, b):
+    resultado = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            resultado.append(a[i])
+            i += 1
+        else:
+            resultado.append(b[j])
+            j += 1
+    resultado.extend(a[i:])
+    resultado.extend(b[j:])
+    return resultado
+
+print(intercalar([2, 7, 11, 15], [3, 5, 7, 20]))
+```
+
+```
+[2, 3, 5, 7, 7, 11, 15, 20]
+```
+
+Quando o laço termina, pelo menos uma das sequências acabou, e a fatia dela é vazia. Por isso as duas linhas com `extend` podem ficar sem nenhum `if`.
+
+Veja os dois índices avançando [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20intercalar%28a%2C%20b%29%3A%0A%20%20%20%20resultado%20%3D%20%5B%5D%0A%20%20%20%20i%20%3D%20j%20%3D%200%0A%20%20%20%20while%20i%20%3C%20len%28a%29%20and%20j%20%3C%20len%28b%29%3A%0A%20%20%20%20%20%20%20%20if%20a%5Bi%5D%20%3C%3D%20b%5Bj%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28a%5Bi%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%2B%3D%201%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28b%5Bj%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20%2B%3D%201%0A%20%20%20%20resultado.extend%28a%5Bi%3A%5D%29%0A%20%20%20%20resultado.extend%28b%5Bj%3A%5D%29%0A%20%20%20%20return%20resultado%0A%0Aprint%28intercalar%28%5B2%2C%207%2C%2011%2C%2015%5D%2C%20%5B3%2C%205%2C%207%2C%2020%5D%29%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+Os casos que mais importam são as sequências vazias e as de tamanhos diferentes. Para montar entradas válidas, ordenamos valores sorteados:
+
+```python
+import random
+
+random.seed(42)
+for _ in range(500):
+    a = sorted(random.randint(0, 20) for _ in range(random.randint(0, 10)))
+    b = sorted(random.randint(0, 20) for _ in range(random.randint(0, 10)))
+    assert intercalar(a, b) == sorted(a + b)
+
+print("500 pares corretos")
+```
+
+```
+500 pares corretos
+```
+
+#### Quanto custa
+
+Seja n o total de elementos, somando as duas sequências. Cada um é copiado uma vez. Cada comparação resulta em uma cópia, e o último elemento nunca precisa ser comparado. São, no máximo, **n − 1 comparações**.
+
+- Tempo: **O(n)**.
+- Memória auxiliar: **O(n)**, para o resultado.
+
+É muito menos do que ordenar tudo de novo com um algoritmo O(n²), que ignoraria a ordem já existente.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-3-2a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 5 comparações: 1 com 2, 4 com 2, 4 com 3, 4 com 10 e 9 com 10. O 10 e o 12 são copiados sem comparação.
+2. São 3 comparações. O 1, o 2 e o 3 são comparados com o 7, e a segunda sequência é copiada inteira.
+3. No mínimo 4, quando todos os elementos de uma vêm antes dos da outra. No máximo 7, que é n − 1.
+4. O resultado é `[2, 3, 5, 1]`, fora de ordem. O programa não avisa nada. Como na pesquisa binária, a condição de entrada é responsabilidade de quem chama a função.
+:::
+
+## Parte 2 · Implementação e custo
+
+### 1. O conceito
+
+A intercalação precisa de duas metades **ordenadas**. Quem as ordena? O próprio merge sort. São as três perguntas da [seção 2.1](2-1-recursao.qmd):
+
+1. **Menor entrada:** um vetor com zero ou um elemento já está em ordem. Não há nada a fazer.
+2. **Problema menor:** cada uma das duas metades.
+3. **O que falta fazer:** intercalar as metades, já ordenadas.
+
+Confie na chamada menor. Se cada metade volta em ordem, e a intercalação está correta, o vetor inteiro fica em ordem.
+
+O trabalho pesado acontece todo na **volta**. Na ida, o algoritmo só divide, sem comparar nada, até chegar aos vetores de um elemento.
+
+### 2. Visualização
+
+O vetor é `[6, 3, 8, 1, 9, 2, 7, 5]`. Na metade de cima da figura, a ida. Na de baixo, a volta:
+
+![Merge sort de oito elementos: três níveis de divisão e três de intercalação.](figuras/3-2-arvore.svg){fig-alt="O vetor é dividido em 6, 3, 8, 1 e 9, 2, 7, 5, depois em pares e depois em elementos isolados. As intercalações formam 3, 6; 1, 8; 2, 9; 5, 7; depois 1, 3, 6, 8 e 2, 5, 7, 9; e por fim o vetor ordenado de 1 a 9, sem o 4." width="100%"}
+
+A figura junta todas as chamadas de um mesmo tamanho em uma linha. O computador não as executa nessa ordem: ele termina a metade da esquerda inteira antes de começar a da direita. As intercalações acontecem assim:
+
+| Ordem | Intercala | Resultado | Comparações |
+|:-:|---|---|:-:|
+| 1 | `[6]` e `[3]` | `[3, 6]` | 1 |
+| 2 | `[8]` e `[1]` | `[1, 8]` | 1 |
+| 3 | `[3, 6]` e `[1, 8]` | `[1, 3, 6, 8]` | 3 |
+| 4 | `[9]` e `[2]` | `[2, 9]` | 1 |
+| 5 | `[7]` e `[5]` | `[5, 7]` | 1 |
+| 6 | `[2, 9]` e `[5, 7]` | `[2, 5, 7, 9]` | 3 |
+| 7 | `[1, 3, 6, 8]` e `[2, 5, 7, 9]` | `[1, 2, 3, 5, 6, 7, 8, 9]` | 7 |
+
+: {tbl-colwidths="[11,36,35,18]"}
+
+O total é de 17 comparações. Para o mesmo vetor, o insertion sort faz 19 e o selection sort, 28. Com oito elementos, a vantagem é pequena. Ela cresce com n.
+
+O [VisuAlgo, em Sorting](https://visualgo.net/en/sorting), tem a animação do merge sort. Antes de cada intercalação, diga qual será o resultado.
+
+### 3. Previsão do próximo passo {#sec-anote-3-2b}
+
+1. Para ordenar 8 elementos, quantas vezes `merge_sort` é chamado, contando a primeira? Qual é o maior número de quadros na pilha ao mesmo tempo?
+2. Quantas comparações o merge sort faz para ordenar `[1, 2, 3, 4, 5, 6, 7, 8]`? Mais, menos ou as mesmas 17?
+3. Se um vetor dobra de tamanho, por quanto se multiplica o número de comparações: 2, um pouco mais que 2 ou 4?
+4. Um vetor de 2000 elementos já ordenado causa `RecursionError`?
+
+### 4. Implementação em Python
+
+```python
+def merge_sort(v):
+    if len(v) <= 1:
+        return
+    meio = len(v) // 2
+    esquerda = v[:meio]
+    direita = v[meio:]
+    merge_sort(esquerda)
+    merge_sort(direita)
+    v[:] = intercalar(esquerda, direita)
+
+valores = [6, 3, 8, 1, 9, 2, 7, 5]
+merge_sort(valores)
+print(valores)
+```
+
+```
+[1, 2, 3, 5, 6, 7, 8, 9]
+```
+
+A última linha da função merece atenção. `v[:] = ...` troca o **conteúdo** da lista que recebemos. Se escrevêssemos `v = ...`, o nome local passaria a apontar para outra lista, e a de quem chamou ficaria como estava. É o que vimos sobre referências na [seção 1.3](1-3-memoria-e-referencias.qmd).
+
+::: {.callout-note}
+## Fatias não eram um problema?
+Na pesquisa binária, evitamos as fatias, porque copiar O(n) elementos acabaria com a vantagem de um algoritmo O(log n). Aqui, cada chamada já vai gastar O(n) para intercalar. Copiar as metades não muda a ordem do custo e deixa o código mais claro.
+:::
+
+Acompanhe a pilha de chamadas [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20intercalar%28a%2C%20b%29%3A%0A%20%20%20%20resultado%20%3D%20%5B%5D%0A%20%20%20%20i%20%3D%20j%20%3D%200%0A%20%20%20%20while%20i%20%3C%20len%28a%29%20and%20j%20%3C%20len%28b%29%3A%0A%20%20%20%20%20%20%20%20if%20a%5Bi%5D%20%3C%3D%20b%5Bj%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28a%5Bi%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%2B%3D%201%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28b%5Bj%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20%2B%3D%201%0A%20%20%20%20resultado.extend%28a%5Bi%3A%5D%29%0A%20%20%20%20resultado.extend%28b%5Bj%3A%5D%29%0A%20%20%20%20return%20resultado%0A%0Adef%20merge_sort%28v%29%3A%0A%20%20%20%20if%20len%28v%29%20%3C%3D%201%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20meio%20%3D%20len%28v%29%20%2F%2F%202%0A%20%20%20%20esquerda%20%3D%20v%5B%3Ameio%5D%0A%20%20%20%20direita%20%3D%20v%5Bmeio%3A%5D%0A%20%20%20%20merge_sort%28esquerda%29%0A%20%20%20%20merge_sort%28direita%29%0A%20%20%20%20v%5B%3A%5D%20%3D%20intercalar%28esquerda%2C%20direita%29%0A%0Avalores%20%3D%20%5B6%2C%203%2C%208%2C%201%5D%0Amerge_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311). Use um vetor pequeno, porque são muitos passos.
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+A função `testar`, da [seção 3.1](3-1-ordenacao-simples.qmd), serve também para o merge sort:
+
+```python
+testar(merge_sort)
+```
+
+```
+merge_sort passou em 307 casos
+```
+
+#### Contar comparações
+
+A contagem segue o mesmo caminho da ordenação. A função ordena uma cópia de cada metade, conta o que elas gastaram e soma as comparações da intercalação:
+
+```python
+def comparacoes_merge(v):
+    if len(v) <= 1:
+        return 0
+    meio = len(v) // 2
+    esquerda, direita = v[:meio], v[meio:]
+    total = comparacoes_merge(esquerda) + comparacoes_merge(direita)
+    i = j = 0
+    while i < len(esquerda) and j < len(direita):
+        total += 1
+        if esquerda[i] <= direita[j]:
+            i += 1
+        else:
+            j += 1
+    v[:] = intercalar(esquerda, direita)
+    return total
+
+print(comparacoes_merge([6, 3, 8, 1, 9, 2, 7, 5]))
+
+random.seed(42)
+for n in [100, 200, 400, 800]:
+    total = 0
+    for _ in range(50):
+        total += comparacoes_merge(random.sample(range(n), n))
+    print(n, total // 50, comparacoes_merge(list(range(n))))
+```
+
+A tabela mostra o resultado ao lado das comparações do insertion sort nos mesmos vetores embaralhados:
+
+| n | Insertion, embaralhado | Merge, embaralhado | Merge, já ordenado |
+|:-:|:-:|:-:|:-:|
+| 100 | 2608 | 542 | 316 |
+| 200 | 10117 | 1280 | 732 |
+| 400 | 40472 | 2958 | 1664 |
+| 800 | 160143 | 6718 | 3728 |
+
+: {tbl-colwidths="[13,31,29,27]"}
+
+Quando n dobra, o insertion sort faz cerca de quatro vezes mais comparações. O merge sort faz cerca de 2,3 vezes mais. Com 800 elementos, a diferença já é de 24 vezes.
+
+#### De onde vem o n log n
+
+Olhe outra vez para a figura da etapa 2, linha por linha:
+
+- **Quantos níveis?** O tamanho cai pela metade a cada nível, até chegar a 1. São log₂ n níveis de intercalação. Para 8 elementos, 3.
+- **Quanto trabalho em cada nível?** Há vários vetores por nível, mas, juntos, eles têm sempre os n elementos. Intercalar todos custa no máximo n comparações e n cópias.
+
+São log₂ n níveis de O(n) cada: **O(n log n)**.
+
+A divisão não depende dos valores, então a conta vale para qualquer entrada. Um vetor já ordenado economiza comparações, mas as cópias são as mesmas. O merge sort é O(n log n) no melhor, no médio e no pior caso.
+
+#### O preço: memória auxiliar
+
+A cada momento, estão na memória só as metades das chamadas que ainda não terminaram: n elementos da primeira, n/2 da segunda, n/4 da terceira. A soma fica abaixo de 2n. Com o resultado da intercalação, a memória auxiliar é **O(n)**.
+
+A pilha de chamadas é pequena, porque o tamanho cai pela metade: O(log n). Para um milhão de elementos, no máximo 21 quadros de `merge_sort`.
+
+| | Insertion sort | Merge sort |
+|---|:-:|:-:|
+| Melhor caso | O(n) | O(n log n) |
+| Caso médio | O(n²) | O(n log n) |
+| Pior caso | O(n²) | O(n log n) |
+| Memória auxiliar | O(1) | O(n) |
+| Estável | sim | sim |
+
+: {tbl-colwidths="[36,32,32]"}
+
+É a troca de sempre: gastamos memória para ganhar tempo.
+
+#### E para vetores pequenos?
+
+O merge sort faz menos comparações, mas cada nível tem chamadas de função, fatias e listas novas. Medi o tempo médio para ordenar vetores aleatórios pequenos, em microssegundos (milionésimos de segundo), em uma execução de exemplo:
+
+| n | Insertion sort | Merge sort |
+|--:|--:|--:|
+| 10 | 1,6 | 4,1 |
+| 20 | 5,7 | 9,7 |
+| 40 | 20,6 | 22,6 |
+| 80 | 77,7 | 50,6 |
+| 160 | 294,7 | 113,5 |
+
+: {tbl-colwidths="[24,38,38]"}
+
+Até umas 40 posições, o insertion sort ganhou. A notação O descreve o que acontece quando n cresce, e não quem vence com n pequeno. Os algoritmos usados na prática aproveitam os dois: dividem como o merge sort e, quando o trecho fica pequeno, passam para o insertion sort. A `sorted` do Python é um deles, como veremos na [seção 3.4](3-4-ordenacao-na-pratica.qmd).
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-3-2b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 15 chamadas: 1 com 8 elementos, 2 com 4, 4 com 2 e 8 com 1. A pilha tem no máximo 4 quadros, um de cada tamanho.
+2. Menos: 12. Em cada intercalação, a metade da esquerda acaba primeiro, e a da direita é copiada sem comparações.
+3. Um pouco mais que 2. Os elementos dobram, e aparece mais um nível.
+4. Não. A profundidade depende só do tamanho, e não da ordem: para 2000 elementos, são no máximo 12 quadros.
+:::
+
+## Pratique
+
+1. Faça no papel o merge sort de `[5, 1, 4, 2, 8, 3]`, com a divisão em `meio = len(v) // 2`. Quantas comparações faz a última intercalação?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+As metades são `[5, 1, 4]` e `[2, 8, 3]`. A primeira se divide em `[5]` e `[1, 4]` e volta como `[1, 4, 5]`. A segunda, em `[2]` e `[8, 3]`, volta como `[2, 3, 8]`. A última intercalação faz 5 comparações, e o 8 é copiado sem comparação.
+:::
+
+2. O que muda se, em `intercalar`, a condição for `a[i] < b[j]`, em vez de `a[i] <= b[j]`?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O resultado continua ordenado, mas, nos empates, o elemento de `b` passa à frente do de `a`. O merge sort deixa de ser estável.
+:::
+
+3. Duas listas de clientes estão em ordem e sem repetição, mas alguns clientes aparecem nas duas. Escreva `unir(a, b)`, que devolve uma lista em ordem com cada cliente uma única vez, em O(n).
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def unir(a, b):
+    resultado = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] < b[j]:
+            resultado.append(a[i])
+            i += 1
+        elif a[i] > b[j]:
+            resultado.append(b[j])
+            j += 1
+        else:
+            resultado.append(a[i])
+            i += 1
+            j += 1
+    return resultado + a[i:] + b[j:]
+
+print(unir(["Ana", "Caio", "Eva"], ["Bia", "Caio", "Davi", "Eva"]))
+```
+
+```
+['Ana', 'Bia', 'Caio', 'Davi', 'Eva']
+```
+
+No empate, os dois índices avançam.
+:::
+
+4. **Desafio.** Adapte o merge sort para contar as inversões de um vetor em O(n log n). Dica: se `b[j]` é copiado antes de `a[i]`, quantos elementos de `a` são maiores que ele?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def contar_inversoes(v):
+    if len(v) <= 1:
+        return 0
+    meio = len(v) // 2
+    a, b = v[:meio], v[meio:]
+    total = contar_inversoes(a) + contar_inversoes(b)
+    i = j = k = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            v[k] = a[i]
+            i += 1
+        else:
+            v[k] = b[j]
+            j += 1
+            total += len(a) - i
+        k += 1
+    v[k:] = a[i:] + b[j:]
+    return total
+
+print(contar_inversoes([7, 2, 9, 4, 1, 5]))
+```
+
+```
+9
+```
+
+Todos os elementos de `a` a partir da posição `i` são maiores que `b[j]`, porque `a` está em ordem. A resposta, 9, é o número de trocas que o bubble sort fez na seção 3.1.
+:::
+
+## Resumo
+
+- Dividir para conquistar é dividir o problema, resolver as partes e combinar as respostas.
+- Intercalar duas sequências ordenadas custa O(n), com no máximo n − 1 comparações.
+- O merge sort divide ao meio até chegar a um elemento e faz todo o trabalho na volta, intercalando.
+- São log₂ n níveis de O(n): o custo é O(n log n) em qualquer caso.
+- O preço é a memória auxiliar, O(n). Para vetores pequenos, o insertion sort costuma ser mais rápido.
+- O merge sort é estável, desde que os empates favoreçam a metade da esquerda.

@@ -1,0 +1,148 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 13 · Selection sort"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Selection sort {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 13
+:::
+
+::: {.secao-livro}
+Livro · seção 3.1
+:::
+
+## Roteiro da aula
+
+- Selecionar o menor dos que faltam
+- Rodadas e posições definitivas
+- Contar comparações e trocas
+- Por que ele não é estável
+
+::: {.notes}
+Sugestão de tempo: revisão e conceito, 20 min; visualização e previsão, 25 min; laboratório, 35 min; custo e estabilidade, 15 min; resumo, 5 min.
+:::
+
+## Uma pilha de provas
+
+Você precisa colocar as provas em ordem crescente de nota.
+
+1. Procure a menor nota de todas e coloque a prova em primeiro lugar.
+2. Procure a menor entre as que sobraram e coloque em segundo.
+3. Continue até acabar.
+
+Quantas provas você olha em cada rodada?
+
+## A ideia do selection sort
+
+O vetor fica dividido em dois trechos:
+
+- à **esquerda**, os já selecionados, em ordem e na posição **definitiva**;
+- à **direita**, os que ainda faltam.
+
+Na rodada `i`, encontre o menor da posição `i` até o fim e troque-o com `v[i]`.
+
+## Visualização
+
+![](../../livro/figuras/3-1-selection.svg){fig-alt="Rodadas do selection sort em 7, 2, 9, 4, 1, 5, com três trocas." width="68%" fig-align="center"}
+
+## Previsão: anote no papel
+
+1. Como fica `[6, 3, 8, 1, 9, 2, 7, 5]` depois das **duas primeiras** rodadas?
+2. Quantas comparações e trocas para `[1, 2, 3, 4, 5, 6, 7, 8]`?
+3. No máximo, quantas trocas em um vetor de 100 elementos?
+4. O selection sort é estável?
+
+## Conferindo
+
+1. `[1, 2, 8, 6, 9, 3, 7, 5]`
+2. São 28 comparações e nenhuma troca.
+3. No máximo 99: uma por rodada.
+4. Não. Vamos ver por quê.
+
+## Implementação
+
+```python
+def selection_sort(v):
+    n = len(v)
+    for i in range(n - 1):
+        menor = i
+        for j in range(i + 1, n):
+            if v[j] < v[menor]:
+                menor = j
+        if menor != i:
+            v[i], v[menor] = v[menor], v[i]
+```
+
+A variável `menor` guarda a **posição** ou o **valor**? Por quê? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20selection_sort%28v%29%3A%0A%20%20%20%20n%20%3D%20len%28v%29%0A%20%20%20%20for%20i%20in%20range%28n%20-%201%29%3A%0A%20%20%20%20%20%20%20%20menor%20%3D%20i%0A%20%20%20%20%20%20%20%20for%20j%20in%20range%28i%20%2B%201%2C%20n%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20v%5Bj%5D%20%3C%20v%5Bmenor%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20menor%20%3D%20j%0A%20%20%20%20%20%20%20%20if%20menor%20%21%3D%20i%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20v%5Bi%5D%2C%20v%5Bmenor%5D%20%3D%20v%5Bmenor%5D%2C%20v%5Bi%5D%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Aselection_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+::: {.notes}
+Guarda a posição. Sem ela, não saberíamos com quem trocar.
+:::
+
+## Por que não é estável
+
+Alunos em ordem alfabética, ordenados pela nota:
+
+| Rodada | O que acontece | Vetor |
+|:-:|---|---|
+| | início | `Ana 8, Bia 6, Caio 8, Davi 6, Eva 9` |
+| 0 | Bia troca com Ana | `Bia 6, Ana 8, Caio 8, Davi 6, Eva 9` |
+| 1 | Davi troca com Ana | `Bia 6, Davi 6, Caio 8, Ana 8, Eva 9` |
+
+Ana pulou por cima de Caio. Uma troca **a distância** pode passar por cima de um elemento igual.
+
+## No laboratório
+
+1. Implemente o selection sort e use o `testar` da aula passada.
+2. Acrescente contadores de comparações e de trocas.
+3. Compare com o bubble sort em três vetores de 8 elementos: ordenado, embaralhado e invertido.
+4. **Desafio:** devolva só os 3 maiores valores de uma lista, sem ordenar tudo.
+
+::: {.notes}
+O desafio volta na seção 3.4, exercício 2: bastam três rodadas.
+:::
+
+## Comparações e trocas
+
+| Vetor | Bubble: comp. | Bubble: trocas | Selection: comp. | Selection: trocas |
+|---|:-:|:-:|:-:|:-:|
+| `[1, 2, 3, 4, 5, 6, 7, 8]` | 7 | 0 | 28 | 0 |
+| `[6, 3, 8, 1, 9, 2, 7, 5]` | 25 | 14 | 28 | 6 |
+| `[8, 7, 6, 5, 4, 3, 2, 1]` | 28 | 28 | 28 | 4 |
+
+- O selection faz **sempre** as mesmas comparações.
+- As trocas são poucas em todos os casos.
+
+## Quanto custa
+
+- Comparações: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2, **em qualquer caso**.
+- Trocas: no máximo n − 1.
+- Tempo: **O(n²)** no melhor, no médio e no pior caso. Memória auxiliar: O(1).
+
+Trocar pouco compensa quando mover um elemento é muito mais caro do que comparar. Na `list` do Python, a troca só mexe em duas referências.
+
+## Resumo
+
+- O selection sort seleciona o menor dos que faltam e o coloca na posição definitiva.
+- Ele não percebe que o vetor já está em ordem.
+- Faz no máximo n − 1 trocas, mas não é estável.
+
+Na próxima aula: o algoritmo de quem joga **baralho**.
+
+**Para estudar:** [seção 3.1 do livro, Parte 2](../../livro/3-1-ordenacao-simples.qmd).

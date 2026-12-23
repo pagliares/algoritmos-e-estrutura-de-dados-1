@@ -1,0 +1,178 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 12 · Bubble sort"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Bubble sort {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 12
+:::
+
+::: {.secao-livro}
+Livro · seção 3.1
+:::
+
+## Roteiro da aula
+
+- O problema da ordenação
+- Algoritmos estáveis
+- Trocas entre vizinhos
+- Parada antecipada
+- Quanto custa: comparações, trocas e inversões
+
+::: {.notes}
+Sugestão de tempo: problema e estabilidade, 25 min; visualização e previsão, 25 min; laboratório, 30 min; custo, 15 min; resumo, 5 min.
+:::
+
+## Um clique na planilha
+
+A turma está em ordem alfabética. Você clica no topo da coluna **Nota**.
+
+- Como o programa coloca tudo em ordem?
+- Os alunos com a mesma nota continuam em ordem alfabética entre si?
+
+E uma dívida da aula 11: a pesquisa binária precisa dos dados em ordem.
+
+## O problema da ordenação
+
+Reorganizar os elementos para que nenhum seja maior que o seguinte. Os valores continuam os mesmos, inclusive os repetidos.
+
+Vamos contar:
+
+- **comparações** entre dois elementos;
+- **movimentações**, que são trocas ou deslocamentos.
+
+## Algoritmos estáveis
+
+![](../../livro/figuras/3-1-estavel.svg){fig-alt="Alunos ordenados por nota com um algoritmo estável e com um não estável, em que Caio passa à frente de Ana." width="68%" fig-align="center"}
+
+**Estável:** elementos com a mesma chave mantêm a ordem que tinham antes.
+
+## A ideia do bubble sort
+
+Se o vetor está fora de ordem, há um par de **vizinhos** fora de ordem.
+
+1. Percorra o vetor, comparando cada elemento com o próximo.
+2. Se o da esquerda for maior, troque os dois.
+3. Repita. Cada volta é uma **passagem**.
+
+A primeira passagem leva o maior até o fim, a segunda leva o segundo maior, e assim por diante.
+
+## Visualização: a primeira passagem
+
+![](../../livro/figuras/3-1-bubble.svg){fig-alt="Primeira passagem em 7, 2, 9, 4, 1, 5: quatro trocas, e o 9 termina na última posição." width="66%" fig-align="center"}
+
+## Parada antecipada
+
+| Passagem | Comparações | Trocas | Vetor no fim |
+|:-:|:-:|:-:|---|
+| 1 | 5 | 4 | `[2, 7, 4, 1, 5, 9]` |
+| 2 | 4 | 3 | `[2, 4, 1, 5, 7, 9]` |
+| 3 | 3 | 1 | `[2, 1, 4, 5, 7, 9]` |
+| 4 | 2 | 1 | `[1, 2, 4, 5, 7, 9]` |
+| 5 | 1 | 0 | `[1, 2, 4, 5, 7, 9]` |
+
+Uma passagem **sem nenhuma troca** prova que o vetor está em ordem. Podemos parar.
+
+## Previsão: anote no papel
+
+1. Como fica `[6, 3, 8, 1, 9, 2, 7, 5]` depois da primeira passagem? Quantas trocas?
+2. Com a parada antecipada, quantas comparações para `[1, 2, 3, 4, 5, 6]`?
+3. Qual dá mais trabalho: `[6, 1, 2, 3, 4, 5]` ou `[2, 3, 4, 5, 6, 1]`?
+
+## Conferindo
+
+1. `[3, 6, 1, 8, 2, 7, 5, 9]`, com 5 trocas.
+2. São 5 comparações, em uma passagem.
+3. O segundo: 15 comparações, contra 9.
+
+O 6 vai até o fim em **uma** passagem. O 1 volta só **uma posição por passagem**.
+
+## Implementação
+
+```python
+def bubble_sort(v):
+    for fim in range(len(v) - 1, 0, -1):
+        trocou = False
+        for j in range(fim):
+            if v[j] > v[j + 1]:
+                v[j], v[j + 1] = v[j + 1], v[j]
+                trocou = True
+        if not trocou:
+            return
+```
+
+Por que `fim` diminui? O que muda se trocarmos `>` por `>=`? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20bubble_sort%28v%29%3A%0A%20%20%20%20for%20fim%20in%20range%28len%28v%29%20-%201%2C%200%2C%20-1%29%3A%0A%20%20%20%20%20%20%20%20trocou%20%3D%20False%0A%20%20%20%20%20%20%20%20for%20j%20in%20range%28fim%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20v%5Bj%5D%20%3E%20v%5Bj%20%2B%201%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20v%5Bj%5D%2C%20v%5Bj%20%2B%201%5D%20%3D%20v%5Bj%20%2B%201%5D%2C%20v%5Bj%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20trocou%20%3D%20True%0A%20%20%20%20%20%20%20%20if%20not%20trocou%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Abubble_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+::: {.notes}
+O final do vetor já está pronto. Com >=, iguais trocam de lugar: o algoritmo deixa de ser estável, e a parada antecipada piora.
+:::
+
+## Um teste para qualquer ordenação {.codigo-compacto}
+
+```python
+import random
+
+def testar(ordenar):
+    casos = [[], [5], [2, 1], [4, 4, 4, 4], [1, 2, 3, 4, 5],
+             [5, 4, 3, 2, 1], [3, -1, 3, 0, -7]]
+    random.seed(42)
+    for _ in range(300):
+        n = random.randint(0, 40)
+        casos.append([random.randint(-20, 20) for _ in range(n)])
+    for caso in casos:
+        copia = caso.copy()
+        ordenar(copia)
+        assert copia == sorted(caso), caso
+    print(ordenar.__name__, "passou em", len(casos), "casos")
+```
+
+A função recebe **outra função**: `testar(bubble_sort)`. Guarde-a, porque ela serve para o capítulo todo.
+
+## No laboratório
+
+1. Implemente o bubble sort com parada antecipada e passe no teste.
+2. Acrescente contadores e confira as previsões.
+3. Conte as trocas para um vetor invertido de 10 elementos. De onde vem o número?
+4. **Desafio:** escreva `esta_ordenado(v)`. Qual é o melhor e o pior caso?
+
+::: {.notes}
+Item 3: 45 trocas, 10 × 9 / 2. Todos os pares estão invertidos.
+:::
+
+## Quanto custa
+
+Uma **inversão** é um par em que o da esquerda é maior que o da direita. Cada troca entre vizinhos desfaz exatamente uma.
+
+| Caso | Comparações | Trocas |
+|---|:-:|:-:|
+| Melhor: já ordenado | n − 1 | 0 |
+| Médio: ordem aleatória | cerca de n²/2 | n(n − 1)/4 |
+| Pior: invertido | n(n − 1)/2 | n(n − 1)/2 |
+
+Tempo: O(n) no melhor caso e **O(n²)** no médio e no pior. Memória auxiliar: O(1).
+
+## Resumo
+
+- Ordenar é reorganizar para que nenhum elemento seja maior que o seguinte.
+- Um algoritmo estável respeita a ordem anterior dos empatados.
+- O bubble sort troca vizinhos fora de ordem e para quando não há trocas.
+
+Na próxima aula: e se fizéssemos no máximo **uma troca por rodada**?
+
+**Para estudar:** [seção 3.1 do livro, Parte 1](../../livro/3-1-ordenacao-simples.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

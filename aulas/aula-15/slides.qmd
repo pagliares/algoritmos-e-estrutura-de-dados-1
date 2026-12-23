@@ -1,0 +1,148 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 15 · Merge sort I: dividir e intercalar"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Merge sort I: dividir e intercalar {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 15
+:::
+
+::: {.secao-livro}
+Livro · seção 3.2
+:::
+
+## Roteiro da aula
+
+- Metade do tamanho, um quarto do trabalho
+- Dividir para conquistar
+- Intercalar duas sequências ordenadas
+- Laboratório: a função `intercalar`
+
+::: {.notes}
+Sugestão de tempo: motivação e conceito, 25 min; visualização e previsão, 25 min; laboratório, 35 min; custo, 10 min; resumo, 5 min.
+:::
+
+## Duas lojas, um relatório
+
+Duas lojas mandam as vendas do dia, cada uma já em ordem de horário.
+
+- Loja A: `[2, 7, 11, 15]`
+- Loja B: `[3, 5, 7, 20]`
+
+Queremos um único relatório, também em ordem. Precisamos ordenar tudo de novo?
+
+::: {.notes}
+Os números são minutos desde a abertura das lojas.
+:::
+
+## Metade do tamanho
+
+Com um algoritmo O(n²), um vetor com **metade** do tamanho dá **um quarto** do trabalho.
+
+- Ordenar o vetor inteiro: n²
+- Ordenar as duas metades: n²/4 + n²/4 = n²/2
+
+Se juntar as metades for barato, já saímos ganhando. E se dividir uma vez compensa, por que não dividir de novo?
+
+## Dividir para conquistar
+
+1. **Dividir** o problema em partes menores do mesmo tipo.
+2. **Resolver** cada parte, em geral com recursão.
+3. **Combinar** as respostas das partes.
+
+No merge sort, dividir é cortar ao meio, e combinar é **intercalar**. O trabalho está no terceiro passo.
+
+## Intercalar
+
+O menor de todos só pode ser o primeiro de `a` ou o primeiro de `b`.
+
+1. Compare `a[i]` com `b[j]`.
+2. Copie o menor para o resultado e avance só o índice dele.
+3. Quando uma das sequências acabar, copie o resto da outra.
+
+No **empate**, copie primeiro o de `a`. Assim a intercalação é estável.
+
+## Visualização
+
+![](../../livro/figuras/3-2-intercalar.svg){fig-alt="Quatro momentos da intercalação de 2, 7, 11, 15 com 3, 5, 7, 20." width="88%" fig-align="center"}
+
+## Previsão: anote no papel
+
+1. Quantas comparações para intercalar `[1, 4, 9]` com `[2, 3, 10, 12]`? Quais elementos são copiados sem comparação?
+2. E `[1, 2, 3]` com `[7, 8, 9]`?
+3. Com quatro elementos em cada uma, qual é o menor e o maior número possível de comparações?
+4. O que acontece com `[5, 1]` e `[2, 3]`?
+
+## Conferindo
+
+1. São 5. O 10 e o 12 são copiados sem comparação.
+2. São 3. A segunda sequência é copiada inteira.
+3. No mínimo 4 e no máximo 7.
+4. Sai `[2, 3, 5, 1]`, fora de ordem e **sem aviso**.
+
+Como na pesquisa binária, a entrada **precisa** estar em ordem.
+
+## Implementação {.codigo-compacto}
+
+```python
+def intercalar(a, b):
+    resultado = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            resultado.append(a[i])
+            i += 1
+        else:
+            resultado.append(b[j])
+            j += 1
+    resultado.extend(a[i:])
+    resultado.extend(b[j:])
+    return resultado
+```
+
+Por que as duas últimas linhas com `extend` não precisam de um `if`? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20intercalar%28a%2C%20b%29%3A%0A%20%20%20%20resultado%20%3D%20%5B%5D%0A%20%20%20%20i%20%3D%20j%20%3D%200%0A%20%20%20%20while%20i%20%3C%20len%28a%29%20and%20j%20%3C%20len%28b%29%3A%0A%20%20%20%20%20%20%20%20if%20a%5Bi%5D%20%3C%3D%20b%5Bj%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28a%5Bi%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%2B%3D%201%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28b%5Bj%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20%2B%3D%201%0A%20%20%20%20resultado.extend%28a%5Bi%3A%5D%29%0A%20%20%20%20resultado.extend%28b%5Bj%3A%5D%29%0A%20%20%20%20return%20resultado%0A%0Aprint%28intercalar%28%5B2%2C%207%2C%2011%2C%2015%5D%2C%20%5B3%2C%205%2C%207%2C%2020%5D%29%29&mode=display&py=311).
+
+::: {.notes}
+Quando o laço termina, pelo menos uma das sequências acabou, e a fatia dela é vazia.
+:::
+
+## No laboratório
+
+1. Implemente `intercalar` e teste com 500 pares de listas ordenadas. Gabarito: `sorted(a + b)`.
+2. Teste os extremos: uma lista vazia, as duas vazias, tamanhos bem diferentes.
+3. Conte as comparações e encontre uma entrada que dê o mínimo e uma que dê o máximo.
+4. **Desafio:** escreva `unir(a, b)`, que junta duas listas em ordem sem repetir os elementos comuns.
+
+## Quanto custa
+
+Com n elementos no total:
+
+- cada elemento é copiado **uma vez**;
+- cada comparação resulta em uma cópia, e o último não precisa ser comparado: no máximo **n − 1 comparações**.
+
+Tempo: **O(n)**. Memória auxiliar: **O(n)**, para o resultado.
+
+## Resumo
+
+- Dividir para conquistar: dividir, resolver as partes, combinar.
+- Intercalar duas sequências ordenadas custa O(n).
+
+Falta uma peça. Quem ordena as duas metades?
+
+**Para estudar:** [seção 3.2 do livro, Parte 1](../../livro/3-2-merge-sort.qmd).

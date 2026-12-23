@@ -3,10 +3,404 @@ title: "3.4 Ordenação na prática"
 subtitle: "Capítulo 3 · Ordenação"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [18](../aulas/aula-18/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [18](../aulas/aula-18/index.qmd).
 
-## O que vem nesta seção
+Você já sabe escrever cinco ordenações. No trabalho, quase nunca vai usar nenhuma delas: o Python traz uma pronta, que é mais rápida do que todas as nossas. Então para que serviu o capítulo?
 
-- Comparação dos algoritmos vistos
-- `sorted`, `sort` e ordenação por chave
-- Medir em vez de supor
+Para saber o que pedir a ela e o que esperar da resposta. Por que ordenar uma lista já em ordem é quase de graça? Como ordenar por nota e, no empate, por nome? Por que "Érica" foi parar depois de "Zeca"? As respostas estão nas ideias que você já conhece: estabilidade, intercalação e insertion sort.
+
+## 1. O conceito
+
+### Os algoritmos lado a lado
+
+| Algoritmo | Melhor | Médio | Pior | Memória auxiliar | Estável |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | sim |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | não |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | sim |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | sim |
+| Quick | O(n log n) | O(n log n) | O(n²) | pilha: O(log n) em média | não |
+| `sorted`, do Python | O(n) | O(n log n) | O(n log n) | O(n) | sim |
+
+: {tbl-colwidths="[19,15,15,15,24,12]"}
+
+::: {.callout-note}
+## Dá para fazer melhor que n log n?
+Não, se o algoritmo só puder comparar elementos. Há n! ordens possíveis para n valores distintos, e cada comparação tem só duas respostas. Na melhor hipótese, uma resposta elimina metade das ordens que restavam. São necessárias, então, pelo menos log₂ n! comparações no pior caso, um número que cresce como n log n. Para 10 elementos, são 3.628.800 ordens e pelo menos 22 comparações.
+
+Quando os valores permitem outra estratégia, o limite não vale. Notas inteiras de 0 a 10, por exemplo, podem ser contadas, como na lista de marcas da [seção 1.1](1-1-algoritmos-e-estruturas.qmd). O exercício 4 usa essa ideia.
+:::
+
+### `sorted` e `sort`
+
+O Python oferece a mesma ordenação de duas formas:
+
+- `sorted(dados)` devolve uma **lista nova** e não altera a original. Aceita qualquer coisa que se possa percorrer.
+- `lista.sort()` ordena **a própria lista** e devolve `None`.
+
+```python
+notas = [8, 6, 9]
+print(sorted(notas), notas)
+notas.sort()
+print(notas)
+```
+
+```
+[6, 8, 9] [8, 6, 9]
+[6, 8, 9]
+```
+
+Use `sort` quando não precisar mais da ordem original, porque ela evita criar outra lista. Na dúvida, use `sorted`.
+
+::: {.callout-warning}
+## Um erro muito comum
+Em `notas = notas.sort()`, a lista é ordenada, mas o nome `notas` passa a valer `None`, e os dados se perdem.
+:::
+
+As duas aceitam `reverse=True`, para a ordem decrescente, e `key`, que é o assunto principal desta seção.
+
+### Ordenar por uma chave
+
+O parâmetro `key` recebe **uma função**. O Python a chama uma vez para cada elemento e ordena pelos valores devolvidos. Os elementos em si não mudam.
+
+```python
+def nota(aluno):
+    return aluno[1]
+
+alunos = [("Ana", 8), ("Bia", 6), ("Caio", 8), ("Davi", 6), ("Eva", 9)]
+print(sorted(alunos, key=nota))
+```
+
+```
+[('Bia', 6), ('Davi', 6), ('Ana', 8), ('Caio', 8), ('Eva', 9)]
+```
+
+Repare que escrevemos `key=nota`, sem parênteses. Queremos entregar a função, e não o resultado dela.
+
+Para uma função tão curta, existe uma forma abreviada, a `lambda`. As duas linhas abaixo fazem o mesmo:
+
+```python
+sorted(alunos, key=nota)
+sorted(alunos, key=lambda aluno: aluno[1])
+```
+
+O que vem antes dos dois-pontos é o parâmetro, e o que vem depois é o valor devolvido.
+
+### Por dentro da `sorted`
+
+O algoritmo do Python se chama **Timsort**. Foi criado por Tim Peters, um dos desenvolvedores da linguagem. Ele junta duas ideias do capítulo:
+
+1. Percorre a lista procurando **trechos** que já estão em ordem. Um trecho em ordem decrescente é invertido.
+2. Se um trecho é muito curto, completa-o com um **insertion sort**, até ter algumas dezenas de elementos.
+3. **Intercala** os trechos dois a dois, como no merge sort.
+
+Se a lista já está em ordem, há um único trecho e nada para intercalar: O(n). Se está em ordem aleatória, o comportamento é o de um merge sort: O(n log n).
+
+## 2. Visualização
+
+A figura mostra a ideia dos trechos em um vetor de 12 elementos. O Timsort de verdade usaria só o insertion sort em um vetor tão pequeno, então leia a figura como um esquema:
+
+![Três trechos já em ordem. O do meio, decrescente, é invertido antes da intercalação.](figuras/3-4-trechos.svg){fig-alt="O vetor 2, 5, 8, 11, 9, 7, 4, 1, 3, 6, 10, 12 tem um trecho crescente, um decrescente e outro crescente. O segundo é invertido para 1, 4, 7, 9. Os três são intercalados." width="95%"}
+
+Agora, duas ordenações seguidas da mesma tabela. Queremos a nota em ordem **decrescente** e, no empate, o nome em ordem alfabética:
+
+| | Linhas da tabela |
+|---|---|
+| Início | `Davi 6, Caio 8, Eva 9, Ana 8, Bia 6` |
+| Depois de ordenar por nome | `Ana 8, Bia 6, Caio 8, Davi 6, Eva 9` |
+| Depois de ordenar por nota, decrescente | `Eva 9, Ana 8, Caio 8, Bia 6, Davi 6` |
+
+: {tbl-colwidths="[38,62]"}
+
+A segunda ordenação não olha os nomes. Ela só não mexe na ordem dos empatados, porque é estável. Por isso, para ordenar em etapas, comece pelo critério de **desempate** e termine pelo **principal**.
+
+## 3. Previsão do próximo passo {#sec-anote-3-4}
+
+Anote no papel o que cada linha imprime:
+
+1. `print([3, 1, 2].sort())`
+2. `print(sorted(["10", "9", "2"]))`
+3. `print(sorted(["Bruno", "Érica", "ana", "Davi"]))`
+4. `print(sorted([("Ana", 8), ("Bia", 6), ("Caio", 8)], key=lambda a: a[1], reverse=True))`
+
+E mais uma:
+
+5. Quantas comparações a `sorted` faz para ordenar 800 números que já estão em ordem? E se estiverem em ordem inversa?
+
+## 4. Implementação em Python
+
+### Mais de um critério
+
+Há duas maneiras. A primeira é a das etapas, como na tabela da visualização:
+
+```python
+alunos = [("Davi", 6), ("Caio", 8), ("Eva", 9), ("Ana", 8), ("Bia", 6)]
+
+por_nome = sorted(alunos, key=lambda aluno: aluno[0])
+print(sorted(por_nome, key=lambda aluno: aluno[1], reverse=True))
+```
+
+```
+[('Eva', 9), ('Ana', 8), ('Caio', 8), ('Bia', 6), ('Davi', 6)]
+```
+
+A segunda usa uma **tupla** como chave. O Python compara o primeiro item das tuplas e só olha o segundo quando há empate. Como queremos a nota em ordem decrescente, trocamos o sinal dela:
+
+```python
+print(sorted(alunos, key=lambda aluno: (-aluno[1], aluno[0])))
+```
+
+```
+[('Eva', 9), ('Ana', 8), ('Caio', 8), ('Bia', 6), ('Davi', 6)]
+```
+
+A tupla resolve em uma só ordenação, mas o sinal de menos só funciona com números. Para inverter um critério de texto, use as etapas.
+
+### Nomes em português
+
+O Python compara textos pelo código numérico de cada caractere. Nessa ordem, todas as maiúsculas vêm antes das minúsculas, e as letras acentuadas vêm depois do "z". Para ordenar nomes como uma pessoa ordenaria, a chave deve ignorar as duas diferenças:
+
+```python
+import unicodedata
+
+def chave_texto(texto):
+    separado = unicodedata.normalize("NFD", texto)
+    sem_acento = "".join(c for c in separado if not unicodedata.combining(c))
+    return sem_acento.casefold()
+
+nomes = ["Bruno", "Érica", "ana", "Davi"]
+print(sorted(nomes))
+print(sorted(nomes, key=chave_texto))
+```
+
+```
+['Bruno', 'Davi', 'ana', 'Érica']
+['ana', 'Bruno', 'Davi', 'Érica']
+```
+
+A forma `NFD` separa cada letra do seu acento, e a linha seguinte descarta os acentos. O `casefold` passa tudo para minúsculas. Os nomes da lista continuam com os acentos, porque a função só produz a **chave** da comparação.
+
+### Dados que faltam
+
+Tabelas reais têm buracos, e a ordenação reage mal a eles de duas formas diferentes:
+
+- **`None`** não pode ser comparado com números. A `sorted` para com um `TypeError`.
+- **`nan`**, o "não é um número" dos dados numéricos, é pior. Perguntar se ele é menor ou maior que outro valor dá sempre falso, e o resultado sai errado **sem aviso**:
+
+```python
+print(sorted([3, float("nan"), 1, 2]))
+```
+
+```
+[3, nan, 1, 2]
+```
+
+Decida antes o que fazer com os dados que faltam: retirá-los ou mandá-los para o fim. O exercício 3 faz isso com a chave.
+
+### E no pandas?
+
+Em Ciência de Dados, você vai ordenar tabelas inteiras com o método `sort_values`:
+
+```python
+import pandas as pd
+
+tabela = pd.DataFrame(alunos, columns=["nome", "nota"])
+print(tabela.sort_values(["nota", "nome"], ascending=[False, True]))
+```
+
+```
+   nome  nota
+2   Eva     9
+3   Ana     8
+1  Caio     8
+4   Bia     6
+0  Davi     6
+```
+
+As ideias são as mesmas, com uma armadilha. Ao ordenar por **uma** coluna, o pandas usa por padrão uma ordenação que não garante estabilidade. Para ordenar em etapas, peça `kind="stable"`. Os valores que faltam vão para o fim da tabela.
+
+## 5. Testes e análise de complexidade
+
+### Contar comparações da `sorted`
+
+A `sorted` não mostra o que faz por dentro, mas podemos espiar. A função `cmp_to_key`, do módulo `functools`, permite fornecer a nossa própria comparação, que devolve um número negativo, zero ou positivo. Colocamos um contador nela:
+
+```python
+import random
+from functools import cmp_to_key
+
+def comparacoes_sorted(v):
+    total = 0
+
+    def comparar(a, b):
+        nonlocal total
+        total += 1
+        return a - b
+
+    sorted(v, key=cmp_to_key(comparar))
+    return total
+
+random.seed(42)
+for n in [100, 200, 400, 800]:
+    total = 0
+    for _ in range(50):
+        total += comparacoes_sorted(random.sample(range(n), n))
+    em_ordem = comparacoes_sorted(list(range(n)))
+    invertido = comparacoes_sorted(list(range(n, 0, -1)))
+    print(n, total // 50, em_ordem, invertido)
+```
+
+O `nonlocal` diz que `total` é a variável da função de fora. A tabela junta as médias das seções anteriores, todas com os mesmos vetores embaralhados:
+
+| n | Quick, embaralhado | Merge, embaralhado | `sorted`, embaralhado | `sorted`, em ordem ou invertido |
+|:-:|:-:|:-:|:-:|:-:|
+| 100 | 635 | 542 | 537 | 99 |
+| 200 | 1581 | 1280 | 1272 | 199 |
+| 400 | 3725 | 2958 | 2940 | 399 |
+| 800 | 8390 | 6718 | 6683 | 799 |
+
+: {tbl-colwidths="[10,22,22,22,24]"}
+
+Nos embaralhados, a `sorted` faz quase as mesmas comparações do nosso merge sort. Nos outros, só n − 1: ela percorre um único trecho e termina.
+
+### Medir em vez de supor
+
+Agora o tempo, com 5000 elementos e a função `medir_ordenacao` da [seção 3.1](3-1-ordenacao-simples.qmd). No quick sort, o pivô é sorteado. Na coluna "quase ordenado", 50 pares de vizinhos foram trocados. Na última, só há dez valores diferentes. Os tempos estão em milissegundos, de uma execução de exemplo no Python 3.13:
+
+| Algoritmo | Aleatório | Já ordenado | Quase ordenado | Invertido | Repetidos |
+|---|--:|--:|--:|--:|--:|
+| Bubble | 651 | 0,14 | 0,27 | 790 | 592 |
+| Selection | 274 | 264 | 263 | 292 | 255 |
+| Insertion | 308 | 0,26 | 0,27 | 618 | 267 |
+| Merge | 5,7 | 3,7 | 3,7 | 3,8 | 5,3 |
+| Quick, pivô sorteado | 4,4 | 4,0 | 4,2 | 4,1 | 62 |
+| `sort`, do Python | 0,44 | 0,01 | 0,02 | 0,02 | 0,27 |
+
+: {tbl-colwidths="[25,15,15,16,14,15]"}
+
+O que a tabela conta:
+
+- Nos dados aleatórios, os três algoritmos O(n²) levam dezenas de vezes mais tempo que o merge e o quick.
+- Nos dados em ordem, o insertion e o bubble ganham dos algoritmos O(n log n) que escrevemos. A entrada importa tanto quanto o algoritmo.
+- O quick sort tropeça nos valores repetidos, como avisamos na [seção 3.3](3-3-quick-sort.qmd).
+- O `sort` ganha em todas as colunas. O algoritmo aproveita os trechos em ordem, e ele é escrito em C, sem o custo de interpretar cada linha.
+
+### Qual ordenação usar
+
+| Situação | Escolha |
+|---|---|
+| quase sempre, em Python | `sorted` ou `sort` |
+| tabela do pandas | `sort_values` |
+| só os k maiores ou menores | `heapq.nlargest` ou `heapq.nsmallest` |
+| só o maior ou o menor | `max` ou `min`, em O(n) |
+| juntar sequências que já estão em ordem | intercalar, ou `heapq.merge` |
+| inserir um elemento em uma lista em ordem | `bisect.insort`, em O(n) |
+
+: {tbl-colwidths="[52,48]"}
+
+Antes de tudo, pergunte se você precisa ordenar. Achar o maior valor com `sorted(v)[-1]` funciona, mas custa O(n log n) para uma resposta que sai em O(n).
+
+### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-3-4).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. `None`. O método ordena a lista e não devolve nada.
+2. `['10', '2', '9']`. São textos, comparados caractere a caractere, e "1" vem antes de "2". Para ordenar como números, use `key=int`.
+3. `['Bruno', 'Davi', 'ana', 'Érica']`: primeiro as maiúsculas, depois as minúsculas e, por fim, as letras acentuadas.
+4. `[('Ana', 8), ('Caio', 8), ('Bia', 6)]`. Ana continua antes de Caio. O `reverse=True` inverte a ordem das notas, mas mantém a ordem entre os empatados.
+5. São 799 nos dois casos. A lista inteira é um único trecho, e o decrescente só precisa ser invertido.
+:::
+
+## Pratique
+
+1. A lista `vendas = [("caneta", 3), ("caderno", 25), ("lápis", 2), ("estojo", 25)]` traz produtos e preços. Mostre-os do mais caro para o mais barato e, no empate, em ordem alfabética.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+vendas = [("caneta", 3), ("caderno", 25), ("lápis", 2), ("estojo", 25)]
+print(sorted(vendas, key=lambda venda: (-venda[1], venda[0])))
+```
+
+```
+[('caderno', 25), ('estojo', 25), ('caneta', 3), ('lápis', 2)]
+```
+:::
+
+2. Escreva `k_maiores(v, k)`, que devolve os k maiores elementos, do maior para o menor, sem ordenar tudo. Dica: use a ideia do selection sort. Quando vale mais a pena usar `sorted`?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def k_maiores(v, k):
+    copia = v.copy()
+    n = len(copia)
+    k = min(k, n)
+    for i in range(k):
+        maior = i
+        for j in range(i + 1, n):
+            if copia[j] > copia[maior]:
+                maior = j
+        copia[i], copia[maior] = copia[maior], copia[i]
+    return copia[:k]
+
+print(k_maiores([7, 2, 9, 4, 1, 5], 3))
+```
+
+```
+[9, 7, 5]
+```
+
+São k rodadas de até n comparações: O(k · n). Com k pequeno, cresce menos que O(n log n). Quando k passa de log₂ n, ordenar tudo faz menos comparações.
+:::
+
+3. Ordene `[7, None, 3, None, 5]` com os valores que faltam no fim. Dica: `False` vem antes de `True`.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+dados = [7, None, 3, None, 5]
+print(sorted(dados, key=lambda x: (x is None, x)))
+```
+
+```
+[3, 5, 7, None, None]
+```
+
+O primeiro item da tupla é `False` para os números e `True` para os `None`. Um número nunca chega a ser comparado com `None`, porque o primeiro item já decide.
+:::
+
+4. As notas de 100 mil provas são inteiros de 0 a 10. Ordene-as em O(n), sem comparar uma nota com outra.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def ordenar_notas(notas):
+    quantidade = [0] * 11
+    for nota in notas:
+        quantidade[nota] += 1
+    resultado = []
+    for nota in range(11):
+        resultado.extend([nota] * quantidade[nota])
+    return resultado
+
+print(ordenar_notas([8, 6, 10, 8, 0, 6]))
+```
+
+```
+[0, 6, 6, 8, 8, 10]
+```
+
+Essa técnica se chama **ordenação por contagem**. Com valores de 0 a m, custa O(n + m) e só compensa quando m não é muito maior que n.
+:::
+
+## Resumo
+
+- `sorted` devolve uma lista nova. `sort` altera a lista e devolve `None`.
+- O parâmetro `key` recebe uma função e define por qual valor ordenar.
+- Para vários critérios, use uma tupla como chave ou ordene em etapas, do desempate para o principal. As etapas dependem da estabilidade.
+- O Timsort aproveita trechos em ordem, completa os curtos com insertion sort e intercala. Custa entre O(n) e O(n log n).
+- Textos com acentos, `None` e `nan` pedem cuidado antes de ordenar.
+- A ordem dos dados pesa tanto quanto o algoritmo. Meça com dados parecidos com os seus.

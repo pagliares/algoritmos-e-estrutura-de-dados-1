@@ -1,0 +1,152 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 16 · Merge sort II: implementação e custo"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Merge sort II: implementação e custo {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 16
+:::
+
+::: {.secao-livro}
+Livro · seção 3.2
+:::
+
+## Roteiro da aula
+
+- Quem ordena as metades?
+- A árvore do merge sort
+- Implementação recursiva
+- De onde vem o n log n
+- O preço: memória auxiliar
+
+::: {.notes}
+Sugestão de tempo: conceito, 15 min; árvore e previsão, 25 min; laboratório, 35 min; custo, 20 min; resumo, 5 min.
+:::
+
+## Quem ordena as metades?
+
+O próprio merge sort. As três perguntas da recursão:
+
+1. **Menor entrada:** zero ou um elemento. Já está em ordem.
+2. **Problema menor:** cada metade.
+3. **O que falta fazer:** intercalar as metades ordenadas.
+
+Na **ida**, ele só divide. Todo o trabalho acontece na **volta**.
+
+## Visualização
+
+![](../../livro/figuras/3-2-arvore.svg){fig-alt="Merge sort de 6, 3, 8, 1, 9, 2, 7, 5: três níveis de divisão e três de intercalação." width="66%" fig-align="center"}
+
+O computador termina a metade da esquerda inteira antes de começar a da direita.
+
+## Previsão: anote no papel
+
+1. Para 8 elementos, quantas vezes `merge_sort` é chamado? Quantos quadros há na pilha, no máximo?
+2. Embaralhado, o vetor da figura precisou de 17 comparações. E `[1, 2, 3, 4, 5, 6, 7, 8]`?
+3. Se n dobra, as comparações se multiplicam por 2, por um pouco mais que 2 ou por 4?
+4. Um vetor de 2000 elementos já ordenado causa `RecursionError`?
+
+## Conferindo
+
+1. São 15 chamadas: 1 + 2 + 4 + 8. A pilha tem no máximo 4 quadros.
+2. São 12. A metade da esquerda sempre acaba primeiro.
+3. Um pouco mais que 2: os elementos dobram, e aparece mais um nível.
+4. Não. São no máximo 12 quadros, qualquer que seja a ordem.
+
+## Implementação
+
+```python
+def merge_sort(v):
+    if len(v) <= 1:
+        return
+    meio = len(v) // 2
+    esquerda = v[:meio]
+    direita = v[meio:]
+    merge_sort(esquerda)
+    merge_sort(direita)
+    v[:] = intercalar(esquerda, direita)
+```
+
+O que acontece se a última linha for `v = intercalar(...)`? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20intercalar%28a%2C%20b%29%3A%0A%20%20%20%20resultado%20%3D%20%5B%5D%0A%20%20%20%20i%20%3D%20j%20%3D%200%0A%20%20%20%20while%20i%20%3C%20len%28a%29%20and%20j%20%3C%20len%28b%29%3A%0A%20%20%20%20%20%20%20%20if%20a%5Bi%5D%20%3C%3D%20b%5Bj%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28a%5Bi%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%2B%3D%201%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20resultado.append%28b%5Bj%5D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20%2B%3D%201%0A%20%20%20%20resultado.extend%28a%5Bi%3A%5D%29%0A%20%20%20%20resultado.extend%28b%5Bj%3A%5D%29%0A%20%20%20%20return%20resultado%0A%0Adef%20merge_sort%28v%29%3A%0A%20%20%20%20if%20len%28v%29%20%3C%3D%201%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20meio%20%3D%20len%28v%29%20%2F%2F%202%0A%20%20%20%20esquerda%20%3D%20v%5B%3Ameio%5D%0A%20%20%20%20direita%20%3D%20v%5Bmeio%3A%5D%0A%20%20%20%20merge_sort%28esquerda%29%0A%20%20%20%20merge_sort%28direita%29%0A%20%20%20%20v%5B%3A%5D%20%3D%20intercalar%28esquerda%2C%20direita%29%0A%0Avalores%20%3D%20%5B6%2C%203%2C%208%2C%201%5D%0Amerge_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+::: {.notes}
+O nome local passa a apontar para outra lista, e a de quem chamou não muda. É a aula 5. As fatias custam O(n), mas a intercalação já custa isso.
+:::
+
+## No laboratório
+
+1. Implemente o merge sort e use o `testar` da aula 12.
+2. Conte as comparações para n = 100, 200, 400 e 800, com vetores embaralhados.
+3. Compare com as contagens do insertion sort.
+4. Meça os dois com 10, 40 e 160 elementos. Quem ganha em cada caso?
+
+## Contando comparações
+
+Média de 50 vetores:
+
+| n | Insertion, embaralhado | Merge, embaralhado | Merge, já ordenado |
+|:-:|:-:|:-:|:-:|
+| 100 | 2608 | 542 | 316 |
+| 200 | 10117 | 1280 | 732 |
+| 400 | 40472 | 2958 | 1664 |
+| 800 | 160143 | 6718 | 3728 |
+
+Quando n dobra: cerca de **4 vezes** mais no insertion e **2,3 vezes** no merge.
+
+## De onde vem o n log n
+
+- **Quantos níveis?** O tamanho cai pela metade até chegar a 1: log₂ n níveis.
+- **Quanto trabalho por nível?** Os vetores de um nível têm, juntos, os n elementos: O(n).
+
+São log₂ n níveis de O(n): **O(n log n)**.
+
+A divisão não depende dos valores. O custo é O(n log n) no melhor, no médio e no pior caso.
+
+## O preço
+
+| | Insertion sort | Merge sort |
+|---|:-:|:-:|
+| Melhor caso | O(n) | O(n log n) |
+| Médio e pior caso | O(n²) | O(n log n) |
+| Memória auxiliar | O(1) | O(n) |
+| Estável | sim | sim |
+
+Gastamos memória para ganhar tempo.
+
+## E para vetores pequenos?
+
+Tempo médio em microssegundos, em uma execução de exemplo:
+
+| n | Insertion sort | Merge sort |
+|--:|--:|--:|
+| 10 | 1,6 | 4,1 |
+| 40 | 20,6 | 22,6 |
+| 160 | 294,7 | 113,5 |
+
+A notação O descreve o que acontece quando n **cresce**, e não quem vence com n pequeno.
+
+## Resumo
+
+- O merge sort divide até um elemento e trabalha na volta, intercalando.
+- O(n log n) em qualquer caso, com O(n) de memória auxiliar.
+- É estável, desde que os empates favoreçam a esquerda.
+
+Na próxima aula: e se o trabalho fosse feito **antes** de dividir, sem vetor auxiliar?
+
+**Para estudar:** [seção 3.2 do livro, Parte 2](../../livro/3-2-merge-sort.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

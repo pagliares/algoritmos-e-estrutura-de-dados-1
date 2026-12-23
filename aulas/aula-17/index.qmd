@@ -10,7 +10,9 @@ Pivô e partição; caso médio e pior caso; escolha do pivô.
 ## Materiais
 
 - Livro: [seção 3.3, Quick sort](../../livro/3-3-quick-sort.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-17-slides.pdf"}
+- [Simulador de quick sort](../../simuladores/quick-sort.html)
+- Notebook: em breve
 
 ## Entregas
 

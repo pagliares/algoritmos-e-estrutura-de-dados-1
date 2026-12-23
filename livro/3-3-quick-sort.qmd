@@ -37,6 +37,8 @@ A partição percorre o intervalo uma única vez, com dois índices:
 
 Quando `v[j]` é menor ou igual ao pivô, ele troca de lugar com `v[i]`, e `i` avança. Quando é maior, nada muda, e só `j` avança. No fim, o pivô troca de lugar com `v[i]`.
 
+![Partição de `[7, 2, 9, 4, 1, 5]`. Cada linha mostra o vetor depois do passo.](figuras/3-3-particao.svg){fig-alt="O pivô é o 5. O 7 fica. O 2 troca com o 7. O 9 fica. O 4 troca com o 7. O 1 troca com o 9. No fim, o pivô troca com o 7 e termina na posição 3." width="90%"}
+
 Existem outras formas de fazer a partição. Esta, com o pivô no fim do intervalo, é conhecida como partição de Lomuto.
 
 ## 2. Visualização
@@ -267,6 +269,23 @@ O pior caso continua existindo, mas deixa de depender da ordem dos dados: para v
 
 Trocar o pivô não resolve um caso: muitos valores repetidos. Se todos os elementos são iguais, todos são menores ou iguais ao pivô, a partição fica desequilibrada e o custo volta a ser O(n²).
 
+### O quick sort não é estável
+
+A partição troca elementos distantes, e uma dessas trocas pode fazer um elemento pular por cima de outro igual a ele. Veja com os alunos da [seção 3.1](3-1-ordenacao-simples.qmd), que começam em ordem alfabética e são ordenados pela nota: `Ana 8, Bia 6, Caio 8, Davi 6`.
+
+O pivô é Davi, com nota 6. Bia troca de lugar com Ana. No fim, Davi troca com Ana, que vai para a última posição, depois de Caio. O vetor fica `Bia 6, Davi 6, Caio 8, Ana 8`. A próxima partição, entre Caio e Ana, não muda nada, e os dois terminam fora da ordem alfabética.
+
+| | Merge sort | Quick sort |
+|---|:-:|:-:|
+| Melhor caso e caso médio | O(n log n) | O(n log n) |
+| Pior caso | O(n log n) | O(n²) |
+| Memória auxiliar | O(n) | só a pilha |
+| Estável | sim | não |
+
+: {tbl-colwidths="[40,30,30]"}
+
+Se o merge sort tem garantias melhores, por que usar o quick sort? Porque ele dispensa o vetor auxiliar e costuma ser rápido na prática. Na [seção 3.4](3-4-ordenacao-na-pratica.qmd), vamos medir os dois.
+
 ### Confira as suas previsões
 
 Volte ao que você [anotou na etapa 3](#sec-anote) e compare com os resultados desta etapa. Para cada previsão errada, escreva em uma frase o que você tinha imaginado e o que acontece de fato.
@@ -315,3 +334,4 @@ Uma: a comparação passa a ser `v[j] >= pivo`.
 - O custo médio é O(n log n), e o pior caso, O(n²).
 - Com o último elemento como pivô, um vetor já ordenado cai no pior caso. Sortear o pivô evita essa dependência da ordem dos dados.
 - O quick sort não precisa de vetor auxiliar, mas a pilha de chamadas ocupa memória.
+- O quick sort não é estável.
