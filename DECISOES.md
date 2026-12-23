@@ -141,6 +141,14 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - O livro pode ser baixado em PDF na página do livro. O arquivo é gerado de novo a cada publicação do site, e a capa traz a data da versão.
 - No PDF, os simuladores dão lugar a tabelas e a links para o site.
 
+## 2026-12-23 · Rascunho do capítulo 1
+
+**Em avaliação.** As seções 1.1 a 1.4 e os slides das aulas 2 a 7 seguem o método em cinco etapas do piloto de quick sort, com um ciclo completo por aula. As seções que cobrem duas aulas (1.2 e 1.4) se dividem em duas partes.
+
+- Não há simulador próprio neste capítulo. A visualização usa figuras, tabelas e links para o Python Tutor e o VisuAlgo.
+- Os ponteiros aparecem com um exemplo curto em C, para comparar com as referências do Python.
+- As seções ficam como "Em construção" até a revisão do professor.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

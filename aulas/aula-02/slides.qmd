@@ -1,0 +1,203 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 02 · Algoritmos e estruturas de dados"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Algoritmos e estruturas de dados {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 02
+:::
+
+::: {.secao-livro}
+Livro · seção 1.1
+:::
+
+## Roteiro da aula
+
+- Um problema: a portaria do festival
+- O que é um algoritmo e o que é uma estrutura de dados
+- Duas formas de guardar os mesmos dados
+- Previsão, implementação e testes
+- Quanto cada solução trabalha
+
+::: {.notes}
+Sugestão de tempo: problema e conceitos, 25 min; visualização e previsão, 20 min; implementação no laboratório, 35 min; testes e custo, 20 min.
+:::
+
+## O problema
+
+Na portaria de um festival, cada ingresso tem um número. A catraca precisa responder:
+
+> Este ingresso já foi usado?
+
+**Em duplas, 3 minutos:** como vocês guardariam os ingressos usados? O que fariam quando chega uma pessoa?
+
+::: {.notes}
+Anote as ideias no quadro antes de avançar. É comum aparecerem as duas soluções da aula.
+:::
+
+## Algoritmo
+
+Sequência finita de passos bem definidos que transforma uma **entrada** em uma **saída**.
+
+- **Passos bem definidos:** "veja se parece repetido" não serve.
+- **Fim garantido:** termina para qualquer entrada válida.
+- **Resposta correta:** para todas as entradas válidas, e não só para as testadas.
+
+O algoritmo é a ideia. O programa é a ideia escrita em uma linguagem.
+
+## Estrutura de dados
+
+Forma de organizar dados na memória, **junto com as operações** que ela oferece.
+
+Duas perguntas para qualquer estrutura:
+
+1. O que ela permite fazer?
+2. Quanto custa cada operação?
+
+Operações do semestre: visita, pesquisa, inserção, eliminação e ordenação.
+
+## Duas estruturas para a portaria
+
+![](../../livro/figuras/1-1-portaria.svg){fig-alt="Uma lista com os ingressos 4, 1 e 6 e uma lista de oito marcas, com True nas posições 1, 4 e 6." width="78%" fig-align="center"}
+
+- **Lista de usados:** compara o ingresso com os anotados, um a um.
+- **Lista de marcas:** olha só a posição do ingresso.
+
+## Visualização: chegam 4, 1, 6 e 1
+
+| Chega | Lista de usados: comparações | Lista de marcas: posições olhadas | Decisão |
+|:-:|:-:|:-:|:-:|
+| 4 | 0 | 1 | libera |
+| 1 | 1 | 1 | libera |
+| 6 | 2 | 1 | libera |
+| 1 | 2 | 1 | recusa |
+
+Qual das duas colunas cresce com o público?
+
+## Previsão: anote no papel
+
+1. Agora chega o ingresso **6**. Quantas comparações na lista de usados? Quantas posições na lista de marcas?
+2. E se chegar o ingresso **3**?
+3. Entram **mil pessoas**, todas com ingressos diferentes. O total de comparações fica perto de mil, dez mil ou quinhentas mil?
+4. E se o público dobrar?
+
+::: {.notes}
+Peça que todos escrevam antes de discutir. As respostas 1 e 2 vêm no próximo slide; as outras, só depois da contagem.
+:::
+
+## Conferindo as duas primeiras
+
+A lista de usados é `[4, 1, 6]`.
+
+- **Ingresso 6:** 3 comparações, porque ele é o último.
+- **Ingresso 3:** também 3 comparações. É preciso chegar ao fim para saber que ele não está lá.
+- Na lista de marcas, 1 posição nos dois casos.
+
+As perguntas 3 e 4 ficam para o fim da aula.
+
+## Implementação: lista de usados
+
+```python
+def entrar_lista(usados, ingresso):
+    for usado in usados:
+        if usado == ingresso:
+            return False
+    usados.append(ingresso)
+    return True
+```
+
+Por que o `return True` fica **fora** da repetição?
+
+## Implementação: lista de marcas
+
+```python
+def entrar_marcas(marcas, ingresso):
+    if marcas[ingresso]:
+        return False
+    marcas[ingresso] = True
+    return True
+```
+
+Não há repetição: o número do ingresso já diz onde olhar.
+
+## No laboratório
+
+```python
+usados = []
+marcas = [False] * 8
+for ingresso in [4, 1, 6, 1]:
+    a = entrar_lista(usados, ingresso)
+    b = entrar_marcas(marcas, ingresso)
+    print(ingresso, a, b)
+```
+
+1. Digite as duas funções e rode este código.
+2. [Execute no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20entrar_lista%28usados%2C%20ingresso%29%3A%0A%20%20%20%20for%20usado%20in%20usados%3A%0A%20%20%20%20%20%20%20%20if%20usado%20%3D%3D%20ingresso%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20usados.append%28ingresso%29%0A%20%20%20%20return%20True%0A%0Adef%20entrar_marcas%28marcas%2C%20ingresso%29%3A%0A%20%20%20%20if%20marcas%5Bingresso%5D%3A%0A%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20marcas%5Bingresso%5D%20%3D%20True%0A%20%20%20%20return%20True%0A%0Ausados%20%3D%20%5B%5D%0Amarcas%20%3D%20%5BFalse%5D%20%2A%208%0Afor%20ingresso%20in%20%5B4%2C%201%2C%206%2C%201%5D%3A%0A%20%20%20%20print%28ingresso%2C%20entrar_lista%28usados%2C%20ingresso%29%2C%20entrar_marcas%28marcas%2C%20ingresso%29%29&mode=display&py=311). Antes de cada **Next**, diga qual linha vem a seguir.
+3. Troque a fila de ingressos e preveja a saída.
+
+## Testes
+
+As duas funções precisam concordar sempre:
+
+```python
+import random
+
+for _ in range(200):
+    total = random.randint(1, 30)
+    usados, marcas = [], [False] * total
+    for _ in range(50):
+        ingresso = random.randrange(total)
+        a = entrar_lista(usados, ingresso)
+        b = entrar_marcas(marcas, ingresso)
+        assert a == b
+```
+
+Isso prova que elas estão certas?
+
+::: {.notes}
+Não prova: as duas poderiam errar juntas. Por isso conferimos também um caso pequeno à mão.
+:::
+
+## Quanto cada solução trabalha
+
+| Pessoas | Lista de usados (comparações) | Lista de marcas (posições) |
+|:-:|:-:|:-:|
+| 1000 | 499500 | 1000 |
+| 2000 | 1999000 | 2000 |
+| 4000 | 7998000 | 4000 |
+
+- A primeira pessoa exige 0 comparações, a segunda 1, a última n − 1.
+- Total: 0 + 1 + 2 + … + (n − 1) = n(n − 1)/2.
+- O público dobra, e o trabalho fica cerca de **quatro vezes** maior.
+
+## O preço da solução rápida
+
+- **Memória:** uma posição para cada ingresso vendido, mesmo que quase ninguém venha.
+- **Restrição:** só funciona porque o ingresso é um número inteiro pequeno.
+
+E se o código do ingresso for `"VGA-81X"`? A resposta vem na unidade 6, com as tabelas hash.
+
+## Resumo
+
+- Algoritmo: passos finitos e bem definidos, da entrada à saída.
+- Estrutura de dados: organização na memória, com operações e custos.
+- Duas soluções corretas podem trabalhar quantidades muito diferentes.
+- Escolher uma estrutura é trocar tempo, memória e flexibilidade.
+
+**Para estudar:** [seção 1.1 do livro](../../livro/1-1-algoritmos-e-estruturas.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

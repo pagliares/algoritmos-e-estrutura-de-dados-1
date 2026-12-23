@@ -1,0 +1,223 @@
+"""Gera as figuras do capítulo 1 do livro, usadas também nos slides.
+
+Uso:  python3 scripts/gerar_figuras_livro.py
+Saída: livro/figuras/*.svg
+
+As figuras têm fundo claro próprio, para funcionarem no modo claro, no modo
+escuro e no PDF. O texto usa DejaVu Sans Mono, que já vem com o Typst do Quarto.
+Só usa a biblioteca padrão.
+"""
+from html import escape
+from math import log2
+from pathlib import Path
+
+SAIDA = Path(__file__).resolve().parent.parent / "livro" / "figuras"
+
+TINTA = "#06231f"      # texto e contornos
+SUAVE = "#56635f"      # rótulos secundários
+VERDE = "#0f6b57"      # setas e referências
+CELULA = "#dcf5ec"     # posição ocupada
+VAZIA = "#ffffff"      # posição livre
+DESTAQUE = "#ffc857"   # o que mudou
+FUNDO = "#f4faf7"
+FONTE = "'DejaVu Sans Mono', Menlo, Consolas, monospace"
+
+
+class Figura:
+    def __init__(self, largura, altura, descricao):
+        self.largura, self.altura, self.descricao = largura, altura, descricao
+        self.partes = []
+
+    def texto(self, x, y, conteudo, tamanho=16, cor=TINTA, ancora="middle", negrito=False):
+        peso = ' font-weight="bold"' if negrito else ""
+        self.partes.append(
+            f'<text x="{x}" y="{y}" font-size="{tamanho}" fill="{cor}" '
+            f'text-anchor="{ancora}"{peso}>{escape(str(conteudo))}</text>')
+
+    def celula(self, x, y, conteudo="", largura=64, altura=46, fundo=CELULA, tamanho=18):
+        tracejado = ' stroke-dasharray="4 3"' if fundo == VAZIA else ""
+        self.partes.append(
+            f'<rect x="{x}" y="{y}" width="{largura}" height="{altura}" '
+            f'fill="{fundo}" stroke="{TINTA}" stroke-width="1.5"{tracejado}/>')
+        self.texto(x + largura / 2, y + altura / 2 + tamanho * 0.36, conteudo, tamanho)
+
+    def linha(self, x1, y1, x2, y2, cor=VERDE, espessura=2, seta=True):
+        ponta = ' marker-end="url(#ponta)"' if seta else ""
+        self.partes.append(
+            f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{cor}" '
+            f'stroke-width="{espessura}"{ponta}/>')
+
+    def curva(self, caminho, cor=VERDE, espessura=2, seta=True):
+        ponta = ' marker-end="url(#ponta)"' if seta else ""
+        self.partes.append(
+            f'<path d="{caminho}" fill="none" stroke="{cor}" '
+            f'stroke-width="{espessura}" stroke-linejoin="round"{ponta}/>')
+
+    def ponto(self, x, y):
+        self.partes.append(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{VERDE}"/>')
+
+    def salvar(self, nome):
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.largura} {self.altura}" '
+            f'width="{self.largura}" height="{self.altura}" role="img" font-family="{FONTE}">\n'
+            f"<title>{escape(self.descricao)}</title>\n"
+            '<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+            f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{VERDE}"/></marker></defs>\n'
+            f'<rect width="{self.largura}" height="{self.altura}" rx="10" fill="{FUNDO}"/>\n'
+            + "\n".join(self.partes) + "\n</svg>\n")
+        SAIDA.mkdir(parents=True, exist_ok=True)
+        (SAIDA / nome).write_text(svg, encoding="utf-8")
+
+
+def portaria():
+    f = Figura(720, 250, "Os ingressos 4, 1 e 6 guardados em uma lista de usados e em uma lista de marcas")
+    f.texto(30, 36, "Lista de usados: um item por pessoa que entrou", 15, ancora="start", negrito=True)
+    for i, valor in enumerate([4, 1, 6]):
+        f.celula(30 + 72 * i, 52, valor, largura=72)
+    f.texto(30, 142, "Lista de marcas: uma posição por ingresso", 15, ancora="start", negrito=True)
+    for i in range(8):
+        usado = i in (1, 4, 6)
+        f.celula(30 + 82 * i, 158, str(usado), largura=82, tamanho=15,
+                 fundo=DESTAQUE if usado else CELULA)
+        f.texto(71 + 82 * i, 226, i, 14, SUAVE)
+    f.salvar("1-1-portaria.svg")
+
+
+def crescimento():
+    f = Figura(720, 440, "Crescimento de 1, log n, n, n log n e n ao quadrado para n de 1 a 16")
+    x0, y0, largura, altura, nmax, ymax = 70, 380, 510, 340, 16, 64
+    px = lambda n: x0 + (n - 1) / (nmax - 1) * largura
+    py = lambda y: y0 - y / ymax * altura
+    for y in range(0, ymax + 1, 16):
+        f.linha(x0, py(y), x0 + largura, py(y), "#ccd6d2", 1, seta=False)
+        f.texto(x0 - 10, py(y) + 5, y, 13, SUAVE, "end")
+    for n in (1, 4, 8, 12, 16):
+        f.texto(px(n), y0 + 22, n, 13, SUAVE)
+    f.texto(x0 + largura / 2, y0 + 46, "tamanho da entrada (n)", 14, SUAVE)
+    f.texto(x0 - 40, 24, "operações", 14, SUAVE, "start")
+    curvas = [
+        ("O(1)", lambda n: 1, 16, "#257de0"),
+        ("O(log n)", log2, 16, "#f47230"),
+        ("O(n)", lambda n: n, 16, "#00b894"),
+        ("O(n log n)", lambda n: n * log2(n), 16, "#f2a600"),
+        ("O(n²)", lambda n: n * n, 8, "#ee7fac"),
+    ]
+    for nome, funcao, fim, cor in curvas:
+        passos = [1 + (fim - 1) * k / 60 for k in range(61)]
+        caminho = "M" + " L".join(f"{px(n):.1f} {py(funcao(n)):.1f}" for n in passos)
+        f.curva(caminho, cor, 2.5, seta=False)
+        f.texto(px(fim) + 10, py(funcao(fim)) + 5, nome, 14, ancora="start")
+    f.salvar("1-2-crescimento.svg")
+
+
+def nome(f, y, texto):
+    f.celula(30, y, texto, largura=110, altura=40, fundo=VAZIA)
+
+
+def referencias():
+    f = Figura(720, 220, "Depois de b = a, os dois nomes apontam para a mesma lista; c aponta para uma cópia")
+    f.texto(85, 28, "nomes", 14, SUAVE)
+    f.texto(450, 28, "objetos", 14, SUAVE)
+    for y, texto in ((44, "a"), (96, "b"), (152, "c")):
+        nome(f, y, texto)
+    for i, valor in enumerate([7, 2, 9]):
+        f.celula(340 + 72 * i, 66, valor, largura=72)
+        f.celula(340 + 72 * i, 150, valor, largura=72)
+    f.linha(140, 64, 334, 82)
+    f.linha(140, 116, 334, 98)
+    f.linha(140, 172, 334, 172)
+    f.texto(572, 94, "a mesma lista", 13, SUAVE, "start")
+    f.texto(572, 178, "uma cópia", 13, SUAVE, "start")
+    f.salvar("1-3-referencias.svg")
+
+
+def copia_rasa():
+    f = Figura(720, 290, "Na cópia rasa, as duas listas externas apontam para as mesmas listas internas")
+    for y, texto in ((56, "turmas"), (184, "copia")):
+        nome(f, y, texto)
+        f.linha(140, y + 20, 214, y + 20)
+        for i in range(2):
+            f.celula(220 + 60 * i, y - 3, largura=60)
+            f.ponto(250 + 60 * i, y + 20)
+    for y, valores in ((36, [8, 6]), (204, [5, 9])):
+        for i, valor in enumerate(valores):
+            f.celula(500 + 72 * i, y, valor, largura=72)
+    f.curva("M250 76 C 300 20, 400 40, 494 52")
+    f.curva("M310 76 C 380 80, 420 190, 494 219")
+    f.curva("M250 204 C 300 120, 410 110, 494 67")
+    f.curva("M310 204 C 380 215, 420 235, 494 233")
+    f.texto(280, 268, "duas listas externas", 13, SUAVE)
+    f.texto(572, 276, "listas internas compartilhadas", 13, SUAVE)
+    f.salvar("1-3-copia-rasa.svg")
+
+
+def memoria_contigua():
+    f = Figura(720, 190, "Cinco inteiros de 8 bytes em posições vizinhas, a partir do endereço 1000")
+    f.texto(30, 38, "índice", 14, SUAVE, "start")
+    f.texto(30, 156, "endereço", 14, SUAVE, "start")
+    for i, valor in enumerate([18, 25, 21, 30, 27]):
+        x = 140 + 108 * i
+        f.texto(x + 54, 38, i, 15)
+        f.celula(x, 54, valor, largura=108, altura=62, fundo=DESTAQUE if i == 3 else CELULA, tamanho=20)
+        f.texto(x + 54, 156, 1000 + 8 * i, 15)
+    f.salvar("1-4-memoria-contigua.svg")
+
+
+def insercao():
+    f = Figura(720, 390, "Inserção de 25 na posição 1: os elementos 40, 30 e 20 andam uma posição para a direita")
+    etapas = [
+        ("início", [10, 20, 30, 40, ""], None, None),
+        ("40 anda", [10, 20, 30, 40, 40], 3, 4),
+        ("30 anda", [10, 20, 30, 30, 40], 2, 3),
+        ("20 anda", [10, 20, 20, 30, 40], 1, 2),
+        ("25 entra", [10, 25, 20, 30, 40], None, 1),
+    ]
+    for i in range(5):
+        f.texto(232 + 88 * i, 30, i, 14, SUAVE)
+    for k, (rotulo, valores, origem, destino) in enumerate(etapas):
+        y = 44 + 68 * k
+        f.texto(30, y + 29, rotulo, 15, ancora="start")
+        for i, valor in enumerate(valores):
+            fundo = DESTAQUE if i == destino else VAZIA if valor == "" else CELULA
+            f.celula(188 + 88 * i, y, valor, largura=88, altura=44, fundo=fundo)
+        if origem is not None:
+            x = 188 + 88 * origem + 66
+            f.linha(x, y + 22, x + 40, y + 22)
+    f.salvar("1-4-insercao.svg")
+
+
+def array_dinamico():
+    f = Figura(720, 300, "Com o array cheio, um array de capacidade 8 recebe os 4 elementos e depois o novo")
+    lado = 62
+    f.texto(30, 34, "cheio: tamanho 4, capacidade 4", 15, ancora="start", negrito=True)
+    for i, valor in enumerate([7, 2, 9, 4]):
+        f.celula(30 + lado * i, 48, valor, largura=lado)
+        f.linha(30 + lado * i + lado / 2, 98, 30 + lado * i + lado / 2, 166)
+    f.texto(300, 138, "4 cópias", 14, SUAVE, "start")
+    for i, valor in enumerate([7, 2, 9, 4, 1, "", "", ""]):
+        fundo = DESTAQUE if i == 4 else VAZIA if valor == "" else CELULA
+        f.celula(30 + lado * i, 172, valor, largura=lado, fundo=fundo)
+    f.texto(30 + 6.5 * lado, 242, "livres", 14, SUAVE)
+    f.texto(30, 276, "novo: tamanho 5, capacidade 8", 15, ancora="start", negrito=True)
+    f.salvar("1-4-array-dinamico.svg")
+
+
+def lista_python():
+    f = Figura(720, 210, "A list guarda referências em posições vizinhas; os objetos ficam em outros lugares da memória")
+    f.texto(30, 62, "list", 16, ancora="start", negrito=True)
+    objetos = [(130, "18"), (330, "'Ana'"), (530, "3.5")]
+    for i, (x, valor) in enumerate(objetos):
+        f.celula(230 + 90 * i, 34, largura=90)
+        f.ponto(275 + 90 * i, 57)
+        f.linha(275 + 90 * i, 57, x + 55, 130)
+        f.celula(x, 136, valor, largura=110, fundo=DESTAQUE)
+    f.texto(520, 62, "referências vizinhas", 13, SUAVE, "start")
+    f.texto(30, 166, "objetos", 13, SUAVE, "start")
+    f.salvar("1-4-lista-python.svg")
+
+
+if __name__ == "__main__":
+    for desenhar in (portaria, crescimento, referencias, copia_rasa,
+                     memoria_contigua, insercao, array_dinamico, lista_python):
+        desenhar()
+    print("Figuras em", SAIDA)

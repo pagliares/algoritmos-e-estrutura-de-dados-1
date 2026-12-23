@@ -1,0 +1,193 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 06 · Arrays na memória"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Arrays na memória {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 06
+:::
+
+::: {.secao-livro}
+Livro · seção 1.4
+:::
+
+## Roteiro da aula
+
+- Posições contíguas e acesso por índice
+- Tamanho e capacidade
+- Inserção e eliminação com deslocamento
+- Laboratório: implementar e testar
+- Quanto custa cada operação
+
+::: {.notes}
+Sugestão de tempo: conceito, 20 min; visualização e previsão, 25 min; laboratório, 40 min; custos, 15 min.
+:::
+
+## Três operações, três tempos
+
+Numa lista com um milhão de elementos:
+
+- `valores[900000]` é imediato;
+- `valores.append(x)` é rápido;
+- `valores.insert(0, x)` é bem mais lento.
+
+Por quê? **Em duplas, 2 minutos:** o que o computador precisa fazer em cada caso?
+
+## O array
+
+Sequência de elementos **do mesmo tamanho**, em posições **vizinhas** da memória.
+
+![](../../livro/figuras/1-4-memoria-contigua.svg){fig-alt="Cinco posições vizinhas com os valores 18, 25, 21, 30 e 27, nos endereços de 1000 a 1032." width="78%" fig-align="center"}
+
+> endereço do elemento i = base + i × t
+
+O elemento de índice 3 está em 1000 + 3 × 8 = 1024.
+
+## Consequências da fórmula
+
+- O acesso por índice é **O(1)**: uma multiplicação e uma soma.
+- O índice diz **quantos elementos pular**. Por isso o primeiro é 0.
+- Os elementos precisam continuar vizinhos: inserir exige abrir espaço, e eliminar exige fechar o buraco.
+
+Array, vetor e arranjo são nomes para a mesma estrutura.
+
+## Tamanho e capacidade
+
+- **Capacidade:** quantas posições foram reservadas.
+- **Tamanho (n):** quantas estão ocupadas, sempre de 0 a n − 1.
+
+```python
+v = [10, 20, 30, 40, None]
+n = 4
+```
+
+Hoje a lista do Python faz o papel de um array de capacidade fixa. Não vale usar `append`, `insert` nem `pop`.
+
+## Visualização: inserir 25 na posição 1
+
+![](../../livro/figuras/1-4-insercao.svg){fig-alt="O 40, o 30 e o 20 andam uma posição para a direita, nessa ordem. Depois o 25 entra na posição 1." width="78%" fig-align="center"}
+
+Os elementos se movem de trás para a frente.
+
+## Experimente outros valores
+
+Abra o [VisuAlgo, em Array](https://visualgo.net/en/array), e use a inserção e a eliminação.
+
+Antes de cada execução, responda:
+
+- quantos elementos vão se mover?
+- em que ordem?
+
+## Previsão: anote no papel
+
+1. Um array de inteiros de 4 bytes começa no endereço 2000. Onde está o elemento de índice 6?
+2. Em `[10, 25, 20, 30, 40]`, quantos elementos se movem para eliminar o 10? E o 40?
+3. O que acontece com `[10, 20, 30, 40, None]` se, na inserção de 25 na posição 1, os deslocamentos começarem pelo 20?
+
+## Conferindo
+
+1. Em 2000 + 6 × 4 = **2024**.
+2. Quatro para eliminar o 10 e nenhum para eliminar o 40.
+3. O 20 apaga o 30, depois apaga o 40. Resultado: `[10, 25, 20, 20, 20]`.
+
+Por isso a inserção começa pelo **fim**.
+
+## Visita e pesquisa
+
+```python
+def visitar(v, n):
+    for i in range(n):
+        print(v[i])
+
+def pesquisar(v, n, alvo):
+    for i in range(n):
+        if v[i] == alvo:
+            return i
+    return -1
+```
+
+Por que `range(n)` e não `range(len(v))`?
+
+::: {.notes}
+Porque as posições de n em diante estão livres e não fazem parte dos dados.
+:::
+
+## Inserção
+
+```python
+def inserir(v, n, pos, valor):
+    if n == len(v):
+        raise OverflowError("array cheio")
+    if not 0 <= pos <= n:
+        raise IndexError("posição inválida")
+    for i in range(n, pos, -1):
+        v[i] = v[i - 1]
+    v[pos] = valor
+    return n + 1
+```
+
+Por que a função devolve o novo tamanho? [Acompanhe no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20inserir%28v%2C%20n%2C%20pos%2C%20valor%29%3A%0A%20%20%20%20if%20n%20%3D%3D%20len%28v%29%3A%0A%20%20%20%20%20%20%20%20raise%20OverflowError%28%22array%20cheio%22%29%0A%20%20%20%20if%20not%200%20%3C%3D%20pos%20%3C%3D%20n%3A%0A%20%20%20%20%20%20%20%20raise%20IndexError%28%22posi%C3%A7%C3%A3o%20inv%C3%A1lida%22%29%0A%20%20%20%20for%20i%20in%20range%28n%2C%20pos%2C%20-1%29%3A%0A%20%20%20%20%20%20%20%20v%5Bi%5D%20%3D%20v%5Bi%20-%201%5D%0A%20%20%20%20v%5Bpos%5D%20%3D%20valor%0A%20%20%20%20return%20n%20%2B%201%0A%0Av%20%3D%20%5B10%2C%2020%2C%2030%2C%2040%2C%20None%5D%0An%20%3D%204%0An%20%3D%20inserir%28v%2C%20n%2C%201%2C%2025%29%0Aprint%28v%2C%20n%29&mode=display&py=311).
+
+::: {.notes}
+Ligue com a aula 5: n é um inteiro, imutável. Mudá-lo dentro da função não muda o n de quem chamou.
+:::
+
+## Eliminação
+
+```python
+def eliminar(v, n, pos):
+    if not 0 <= pos < n:
+        raise IndexError("posição inválida")
+    valor = v[pos]
+    for i in range(pos, n - 1):
+        v[i] = v[i + 1]
+    v[n - 1] = None
+    return valor, n - 1
+```
+
+Na inserção, `pos` pode ser igual a `n`. Aqui, não. Por quê?
+
+## No laboratório
+
+1. Feche os slides e escreva `inserir` e `eliminar`.
+2. Teste as pontas: posição 0, última posição, array vazio e array cheio.
+3. Compare com a `list`: a cada operação, `v[:n]` deve ser igual a uma lista em que você usou `insert` e `pop`.
+4. Escreva `eliminar_valor(v, n, alvo)`, que elimina a primeira ocorrência de um valor.
+
+## Quanto custa
+
+| Operação | Pior caso | Por quê |
+|---|:-:|---|
+| Acessar ou alterar pelo índice | O(1) | calcula o endereço |
+| Visitar todos | O(n) | passa uma vez por elemento |
+| Pesquisar um valor | O(n) | pode comparar com todos |
+| Inserir ou eliminar no fim | O(1) | nada se desloca |
+| Inserir ou eliminar no início ou no meio | O(n) | desloca os que vêm depois |
+
+- Inserir na posição `pos` desloca n − pos elementos.
+- Eliminar desloca n − 1 − pos.
+
+## Resumo
+
+- Posições vizinhas e do mesmo tamanho dão acesso O(1) pelo índice.
+- Inserir e eliminar no início ou no meio desloca elementos: O(n).
+- A inserção move de trás para a frente. A eliminação, da frente para trás.
+- Na próxima aula: o que fazer quando o array enche.
+
+**Para estudar:** [seção 1.4 do livro, Parte 1](../../livro/1-4-arrays.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

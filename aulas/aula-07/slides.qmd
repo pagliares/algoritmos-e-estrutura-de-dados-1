@@ -1,0 +1,209 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 07 · Arrays dinâmicos"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Arrays dinâmicos {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 07
+:::
+
+::: {.secao-livro}
+Livro · seção 1.4
+:::
+
+## Roteiro da aula
+
+- O que fazer quando o array enche
+- Quanto crescer: uma posição ou o dobro?
+- Laboratório: um array que cresce
+- Custo amortizado
+- A `list` do Python por dentro
+
+::: {.notes}
+Sugestão de tempo: conceito e visualização, 25 min; previsão, 10 min; laboratório, 35 min; custo amortizado e list, 25 min; resumo da unidade, 5 min.
+:::
+
+## O array encheu. E agora?
+
+```python
+v = [7, 2, 9, 4]
+n = 4
+n = inserir(v, n, 4, 1)   # OverflowError: array cheio
+```
+
+Por que não aumentar o array no mesmo lugar?
+
+A memória logo depois dele pode estar ocupada, e os elementos precisam continuar **vizinhos**.
+
+## Alocação dinâmica
+
+1. Alocamos um array novo, maior.
+2. Copiamos os elementos.
+3. Passamos a usar o novo e liberamos o antigo.
+
+![](../../livro/figuras/1-4-array-dinamico.svg){fig-alt="Um array cheio de capacidade 4 é copiado para um de capacidade 8, que recebe o quinto elemento." width="66%" fig-align="center"}
+
+## Visualização: dobrando a capacidade
+
+| Inserção | Capacidade antes | Cópias | Capacidade depois |
+|:-:|:-:|:-:|:-:|
+| 1ª | 0 | 0 | 1 |
+| 2ª | 1 | 1 | 2 |
+| 3ª | 2 | 2 | 4 |
+| 4ª | 4 | 0 | 4 |
+| 5ª | 4 | 4 | 8 |
+| 6ª | 8 | 0 | 8 |
+
+A maioria das inserções não copia nada. De vez em quando, uma delas copia tudo.
+
+## Previsão: anote no papel
+
+1. Quais são as próximas inserções que exigem cópia? Quantos elementos cada uma copia?
+2. Quantas cópias ao todo para inserir 16 elementos, dobrando a capacidade?
+3. E se a capacidade aumentar só **uma** posição por vez?
+
+## Conferindo
+
+1. A 9ª copia 8 elementos, a 17ª copia 16, a 33ª copia 32.
+2. Dobrando: 1 + 2 + 4 + 8 = **15** cópias.
+3. Uma posição por vez: 1 + 2 + 3 + … + 15 = **120** cópias.
+
+Qual será a diferença para mil elementos?
+
+## Implementação
+
+```python
+def acrescentar(v, n, valor):
+    if n == len(v):
+        novo = [None] * max(1, 2 * len(v))
+        for i in range(n):
+            novo[i] = v[i]
+        v = novo
+    v[n] = valor
+    return v, n + 1
+```
+
+- Por que o `max(1, ...)`?
+- Por que a função devolve também o `v`?
+
+::: {.notes}
+O dobro de zero é zero. E v = novo só religa o nome local, como vimos na aula 5: quem chamou precisa receber a nova referência.
+:::
+
+## No laboratório
+
+```python
+v, n = [], 0
+for valor in [7, 2, 9, 4, 1]:
+    v, n = acrescentar(v, n, valor)
+    print(n, len(v), v)
+```
+
+1. Preveja a saída, rode e confira. [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20acrescentar%28v%2C%20n%2C%20valor%29%3A%0A%20%20%20%20if%20n%20%3D%3D%20len%28v%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20%5BNone%5D%20%2A%20max%281%2C%202%20%2A%20len%28v%29%29%0A%20%20%20%20%20%20%20%20for%20i%20in%20range%28n%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20novo%5Bi%5D%20%3D%20v%5Bi%5D%0A%20%20%20%20%20%20%20%20v%20%3D%20novo%0A%20%20%20%20v%5Bn%5D%20%3D%20valor%0A%20%20%20%20return%20v%2C%20n%20%2B%201%0A%0Av%2C%20n%20%3D%20%5B%5D%2C%200%0Afor%20valor%20in%20%5B7%2C%202%2C%209%2C%204%2C%201%5D%3A%0A%20%20%20%20v%2C%20n%20%3D%20acrescentar%28v%2C%20n%2C%20valor%29%0A%20%20%20%20print%28n%2C%20len%28v%29%2C%20v%29&mode=display&py=311).
+2. Conte as cópias para 1000, 2000 e 4000 inserções.
+3. Troque o dobro por "mais uma posição" e conte de novo.
+4. Troque por "mais 100 posições". O total cresce como n ou como n²?
+
+## Contando as cópias
+
+| Inserções | Mais uma posição | Dobrando |
+|:-:|:-:|:-:|
+| 16 | 120 | 15 |
+| 1000 | 499500 | 1023 |
+| 2000 | 1999000 | 2047 |
+| 4000 | 7998000 | 4095 |
+
+- Uma posição por vez: n(n − 1)/2 cópias. É O(n²) outra vez.
+- Dobrando: 1 + 2 + 4 + 8 + …, que nunca chega a 2n.
+
+## Custo amortizado
+
+- Uma inserção isolada pode custar O(n).
+- Mas n inserções seguidas custam, juntas, O(n).
+- Dividindo por n: **O(1) amortizado** por inserção.
+
+É como um curso pago uma vez por semestre: pesa no mês em que vence, mas tem um custo mensal.
+
+O amortizado não é o caso médio: ele vale para qualquer sequência de inserções no fim.
+
+## A `list` guarda referências
+
+![](../../livro/figuras/1-4-lista-python.svg){fig-alt="Posições vizinhas da list guardam referências a um inteiro, um texto e um número decimal." width="76%" fig-align="center"}
+
+- Toda referência ocupa o mesmo espaço, então a fórmula do endereço vale.
+- Por isso a lista mistura tipos e ainda tem acesso O(1).
+
+## A capacidade da `list`
+
+```python
+import sys
+
+valores = []
+anterior = None
+for n in range(65):
+    tamanho = sys.getsizeof(valores)
+    if tamanho != anterior:
+        print(n, (tamanho - sys.getsizeof([])) // 8)
+        anterior = tamanho
+    valores.append(n)
+```
+
+No CPython 3.13, a capacidade passa por 0, 4, 8, 16, 24, 32, 40, 52 e 64.
+
+Para listas grandes, ele reserva cerca de 12,5% a mais. Continua proporcional ao tamanho, então o `append` é O(1) amortizado.
+
+## Custos da `list`
+
+| Operação | Custo | Por quê |
+|---|:-:|---|
+| `v[i]` | O(1) | calcula o endereço |
+| `v.append(x)` | O(1) amortizado | às vezes copia tudo |
+| `v.pop()` | O(1) amortizado | elimina no fim |
+| `v.insert(0, x)`, `v.pop(0)` | O(n) | desloca todos os elementos |
+| `x in v` | O(n) | pesquisa um a um |
+
+Para dados só numéricos, os arrays do NumPy guardam os próprios valores, sem referências.
+
+## Encontre o problema
+
+```python
+def invertida(valores):
+    resultado = []
+    for valor in valores:
+        resultado.insert(0, valor)
+    return resultado
+```
+
+1. Qual é a ordem do custo?
+2. Reescreva para custar O(n).
+
+::: {.notes}
+É O(n²), pois cada insert(0, ...) desloca tudo. Solução: percorrer de trás para a frente e usar append.
+:::
+
+## Fim da unidade 1
+
+- **Notação O:** como o custo cresce com n.
+- **Referências:** atribuir não copia.
+- **Array:** acesso O(1), inserção e eliminação O(n) fora do fim.
+- **Array dinâmico:** cresce em proporção ao tamanho, com `append` O(1) amortizado.
+
+Na próxima aula começa a unidade 2, com recursão.
+
+**Para estudar:** [seção 1.4 do livro, Parte 2](../../livro/1-4-arrays.qmd).

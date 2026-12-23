@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Cinco inteiros de 8 bytes em posições vizinhas, a partir do endereço 1000</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="720" height="190" rx="10" fill="#f4faf7"/>
+<text x="30" y="38" font-size="14" fill="#56635f" text-anchor="start">índice</text>
+<text x="30" y="156" font-size="14" fill="#56635f" text-anchor="start">endereço</text>
+<text x="194" y="38" font-size="15" fill="#06231f" text-anchor="middle">0</text>
+<rect x="140" y="54" width="108" height="62" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="194.0" y="92.2" font-size="20" fill="#06231f" text-anchor="middle">18</text>
+<text x="194" y="156" font-size="15" fill="#06231f" text-anchor="middle">1000</text>
+<text x="302" y="38" font-size="15" fill="#06231f" text-anchor="middle">1</text>
+<rect x="248" y="54" width="108" height="62" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="302.0" y="92.2" font-size="20" fill="#06231f" text-anchor="middle">25</text>
+<text x="302" y="156" font-size="15" fill="#06231f" text-anchor="middle">1008</text>
+<text x="410" y="38" font-size="15" fill="#06231f" text-anchor="middle">2</text>
+<rect x="356" y="54" width="108" height="62" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="410.0" y="92.2" font-size="20" fill="#06231f" text-anchor="middle">21</text>
+<text x="410" y="156" font-size="15" fill="#06231f" text-anchor="middle">1016</text>
+<text x="518" y="38" font-size="15" fill="#06231f" text-anchor="middle">3</text>
+<rect x="464" y="54" width="108" height="62" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="518.0" y="92.2" font-size="20" fill="#06231f" text-anchor="middle">30</text>
+<text x="518" y="156" font-size="15" fill="#06231f" text-anchor="middle">1024</text>
+<text x="626" y="38" font-size="15" fill="#06231f" text-anchor="middle">4</text>
+<rect x="572" y="54" width="108" height="62" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="626.0" y="92.2" font-size="20" fill="#06231f" text-anchor="middle">27</text>
+<text x="626" y="156" font-size="15" fill="#06231f" text-anchor="middle">1032</text>
+</svg>

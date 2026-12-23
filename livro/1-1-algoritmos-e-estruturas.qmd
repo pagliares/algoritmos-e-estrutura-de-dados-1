@@ -3,10 +3,263 @@ title: "1.1 Algoritmos e estruturas de dados"
 subtitle: "Capítulo 1 · Complexidade, arrays e memória"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
 
-## O que vem nesta seção
+Imagine a portaria de um festival de música. Cada ingresso tem um número, e a catraca precisa responder a uma única pergunta: **este ingresso já foi usado?** Com 50 pessoas, qualquer solução funciona. Com 50 mil na fila, uma solução ruim deixa o público do lado de fora.
 
-- O que é um algoritmo e o que é uma estrutura de dados
-- Por que a escolha da estrutura muda o custo da solução
-- Um mesmo problema resolvido com duas estruturas diferentes
+Nesta seção, você vai resolver esse problema de duas formas. As duas dão sempre a mesma resposta. O que muda é a maneira de guardar os dados, e isso basta para uma delas fazer centenas de vezes mais trabalho do que a outra.
+
+A seção tem cinco etapas: conceito, visualização, previsão, implementação e testes com análise de complexidade. O livro repete esse roteiro. Tenha papel e lápis por perto, porque na terceira etapa você vai anotar previsões e, na quinta, conferir.
+
+## 1. O conceito
+
+### Algoritmo
+
+Um **algoritmo** é uma sequência finita de passos bem definidos que transforma uma entrada em uma saída. Na portaria, a entrada é o número do ingresso, junto com o registro de quem já entrou. A saída é a decisão de liberar ou recusar.
+
+Três exigências estão nessa definição:
+
+- **Passos bem definidos.** "Veja se o ingresso parece repetido" não serve. "Compare o número com cada número já registrado" serve.
+- **Fim garantido.** Para qualquer entrada válida, o algoritmo termina.
+- **Resposta correta.** Ele resolve o problema para todas as entradas válidas, e não só para as que testamos.
+
+Algoritmo não é o mesmo que programa. O algoritmo é a ideia, e o programa é essa ideia escrita em uma linguagem. O mesmo algoritmo pode virar um programa em Python, em C ou uma instrução para uma pessoa com uma prancheta.
+
+### Estrutura de dados
+
+Uma **estrutura de dados** é uma forma de organizar dados na memória, junto com as operações que essa organização oferece. Para conhecer uma estrutura, faça sempre duas perguntas:
+
+1. O que ela permite fazer?
+2. Quanto custa cada operação?
+
+Nesta disciplina, quase todas as estruturas são **lineares**: os elementos formam uma sequência, com um primeiro, um segundo e assim por diante. As operações que vamos estudar se repetem de uma estrutura para outra:
+
+| Operação | O que faz |
+|---|---|
+| Visita | passa por todos os elementos, um a um |
+| Pesquisa | procura um elemento |
+| Inserção | acrescenta um elemento |
+| Eliminação | retira um elemento |
+| Ordenação | coloca os elementos em ordem |
+
+: {tbl-colwidths="[25,75]"}
+
+### Duas formas de guardar os ingressos usados
+
+Voltemos à portaria, com ingressos numerados a partir de 0.
+
+- **Lista de usados.** Anotamos o número de cada ingresso que entra. Quando chega alguém, comparamos o número com os anotados, um a um.
+- **Lista de marcas.** Reservamos uma posição para cada ingresso vendido, todas com `False`. Quando o ingresso 4 entra, a posição 4 passa a `True`. Quando chega alguém, olhamos só a posição do seu número.
+
+## 2. Visualização
+
+O festival de teste tem 8 ingressos, de 0 a 7. Já entraram os ingressos 4, 1 e 6, nessa ordem:
+
+![As duas estruturas depois da entrada dos ingressos 4, 1 e 6.](figuras/1-1-portaria.svg){fig-alt="Em cima, uma lista com os valores 4, 1 e 6. Embaixo, uma lista de oito posições com False, exceto nas posições 1, 4 e 6, que têm True." width="90%"}
+
+Agora alguém tenta entrar de novo com o ingresso 1. Acompanhe a chegada das quatro pessoas:
+
+| Chega | Comparações na lista de usados | Posições olhadas na lista de marcas | Decisão |
+|:-:|---|---|:-:|
+| 4 | nenhuma, a lista está vazia | 1 (posição 4) | libera |
+| 1 | 1 (com 4) | 1 (posição 1) | libera |
+| 6 | 2 (com 4 e 1) | 1 (posição 6) | libera |
+| 1 | 2 (com 4 e 1) | 1 (posição 1) | recusa |
+
+: {tbl-colwidths="[12,38,36,14]"}
+
+O trabalho da lista de usados cresce conforme as pessoas entram. O da lista de marcas é sempre o mesmo.
+
+Para ver as duas estruturas mudando na memória, [execute o código no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20entrar_lista%28usados%2C%20ingresso%29%3A%0A%20%20%20%20for%20usado%20in%20usados%3A%0A%20%20%20%20%20%20%20%20if%20usado%20%3D%3D%20ingresso%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20usados.append%28ingresso%29%0A%20%20%20%20return%20True%0A%0Adef%20entrar_marcas%28marcas%2C%20ingresso%29%3A%0A%20%20%20%20if%20marcas%5Bingresso%5D%3A%0A%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20marcas%5Bingresso%5D%20%3D%20True%0A%20%20%20%20return%20True%0A%0Ausados%20%3D%20%5B%5D%0Amarcas%20%3D%20%5BFalse%5D%20%2A%208%0Afor%20ingresso%20in%20%5B4%2C%201%2C%206%2C%201%5D%3A%0A%20%20%20%20print%28ingresso%2C%20entrar_lista%28usados%2C%20ingresso%29%2C%20entrar_marcas%28marcas%2C%20ingresso%29%29&mode=display&py=311). Antes de cada clique em **Next**, diga em voz alta qual linha será executada.
+
+## 3. Previsão do próximo passo {#sec-anote-1-1}
+
+Anote as respostas no papel, sem rodar nada. Você vai conferir na etapa 5.
+
+1. Depois das quatro chegadas da tabela, aparece o ingresso 6. Quantas comparações faz a lista de usados? E quantas posições olha a lista de marcas?
+2. E se, em vez do 6, aparecer o ingresso 3?
+3. Mil pessoas entram, todas com ingressos diferentes. Quantas comparações a lista de usados faz ao todo: perto de mil, de dez mil ou de quinhentas mil?
+4. Se o público dobra para duas mil pessoas, por quanto se multiplica esse total?
+
+## 4. Implementação em Python
+
+### Com a lista de usados
+
+```python
+def entrar_lista(usados, ingresso):
+    for usado in usados:
+        if usado == ingresso:
+            return False
+    usados.append(ingresso)
+    return True
+```
+
+O `return True` fica fora da repetição. Só podemos liberar a entrada depois de comparar com **todos** os ingressos já usados. Para recusar, basta encontrar um igual.
+
+### Com a lista de marcas
+
+```python
+def entrar_marcas(marcas, ingresso):
+    if marcas[ingresso]:
+        return False
+    marcas[ingresso] = True
+    return True
+```
+
+Aqui não há repetição. O número do ingresso já diz onde olhar.
+
+### As duas em uso
+
+```python
+usados = []
+marcas = [False] * 8
+
+for ingresso in [4, 1, 6, 1]:
+    a = entrar_lista(usados, ingresso)
+    b = entrar_marcas(marcas, ingresso)
+    print(ingresso, a, b)
+```
+
+```
+4 True True
+1 True True
+6 True True
+1 False False
+```
+
+::: {.callout-note}
+## E o operador `in`?
+Em Python, a primeira função poderia usar `if ingresso in usados`. O código fica mais curto, mas o trabalho não some: numa lista, o `in` também compara os elementos um a um. Uma linha de código pode esconder muitos passos.
+:::
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+As duas funções resolvem o mesmo problema, então precisam concordar sempre. Isso dá um bom teste: sorteamos muitas filas e comparamos as respostas.
+
+```python
+import random
+
+random.seed(42)
+for _ in range(200):
+    total = random.randint(1, 30)
+    usados = []
+    marcas = [False] * total
+    for _ in range(50):
+        ingresso = random.randrange(total)
+        assert entrar_lista(usados, ingresso) == entrar_marcas(marcas, ingresso)
+
+print("200 filas corretas")
+```
+
+```
+200 filas corretas
+```
+
+O teste não prova que as funções estão certas, porque as duas poderiam errar juntas. Por isso, vale conferir também um caso pequeno à mão, como o da etapa 2.
+
+### Contar comparações
+
+Vamos contar o trabalho da lista de usados quando todos os ingressos são diferentes:
+
+```python
+def comparacoes_lista(chegadas):
+    usados = []
+    comparacoes = 0
+    for ingresso in chegadas:
+        repetido = False
+        for usado in usados:
+            comparacoes += 1
+            if usado == ingresso:
+                repetido = True
+                break
+        if not repetido:
+            usados.append(ingresso)
+    return comparacoes
+
+for n in [1000, 2000, 4000]:
+    print(n, comparacoes_lista(range(n)))
+```
+
+| Pessoas | Lista de usados (comparações) | Lista de marcas (posições olhadas) |
+|:-:|:-:|:-:|
+| 1000 | 499500 | 1000 |
+| 2000 | 1999000 | 2000 |
+| 4000 | 7998000 | 4000 |
+
+A primeira pessoa não exige comparação, a segunda exige uma, a terceira exige duas, e a última exige n − 1. O total é 0 + 1 + 2 + … + (n − 1) = n(n − 1)/2. Quando o público dobra, o trabalho fica cerca de quatro vezes maior. Na lista de marcas, ele só dobra.
+
+### O que a lista de marcas cobra em troca
+
+A solução rápida tem um preço:
+
+- **Memória.** Ela reserva uma posição para cada ingresso vendido, mesmo que quase ninguém apareça.
+- **Restrição.** Ela só funciona porque os ingressos são números inteiros pequenos, que servem de índice. Se o código fosse `"VGA-81X"`, não haveria uma posição `"VGA-81X"` para olhar.
+
+Essa troca entre tempo, memória e flexibilidade aparece no livro inteiro. No [capítulo 6](6-1-tabelas-hash.qmd), as tabelas hash resolvem a segunda limitação: transformam qualquer código em uma posição.
+
+### Confira as suas previsões
+
+Volte ao que você [anotou na etapa 3](#sec-anote-1-1). Para cada previsão errada, escreva em uma frase o que você tinha imaginado e o que acontece de fato.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. A lista de usados é `[4, 1, 6]`. Ela faz 3 comparações, porque o 6 é o último. A lista de marcas olha 1 posição.
+2. São 3 comparações também, porque é preciso chegar ao fim para saber que o 3 não está lá. A lista de marcas olha 1 posição.
+3. Perto de quinhentas mil: 499500.
+4. Por cerca de quatro.
+:::
+
+## Pratique
+
+1. O festival termina e a organização quer saber quantas pessoas entraram. Como obter essa resposta em cada estrutura? Qual delas exige menos trabalho?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Na lista de usados, basta `len(usados)`. Na lista de marcas, é preciso visitar todas as posições e contar as que têm `True`. A estrutura melhor para uma operação pode ser pior para outra.
+:::
+
+2. Escreva `sair_marcas(marcas, ingresso)`, que registra a saída de uma pessoa para que ela possa voltar depois. A função devolve `False` se o ingresso não estava lá dentro.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def sair_marcas(marcas, ingresso):
+    if not marcas[ingresso]:
+        return False
+    marcas[ingresso] = False
+    return True
+```
+:::
+
+3. Um colega escreveu a versão abaixo. Ela erra em qual situação?
+
+```python
+def entrar_errada(usados, ingresso):
+    for usado in usados:
+        if usado == ingresso:
+            return False
+        else:
+            usados.append(ingresso)
+            return True
+```
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Ela decide depois de olhar só o primeiro elemento. Com `usados = [4, 1]`, o ingresso 1 é aceito de novo. Além disso, com a lista vazia a repetição não executa nenhuma vez e a função devolve `None`.
+:::
+
+4. Dê um exemplo, fora da computação, em que a mesma informação organizada de duas formas muda o esforço para encontrá-la.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Há muitas respostas possíveis. Uma delas: livros de uma biblioteca na ordem em que foram comprados ou na ordem do código da estante.
+:::
+
+## Resumo
+
+- Um algoritmo é uma sequência finita de passos bem definidos que transforma uma entrada em uma saída.
+- Uma estrutura de dados organiza os dados na memória e oferece operações, cada uma com um custo.
+- Duas soluções corretas podem fazer quantidades de trabalho muito diferentes.
+- A escolha da estrutura é uma troca: a lista de marcas economiza tempo, mas gasta memória e só aceita números pequenos.

@@ -3,11 +3,427 @@ title: "1.2 Análise de algoritmos"
 subtitle: "Capítulo 1 · Complexidade, arrays e memória"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [3](../aulas/aula-03/index.qmd) e [4](../aulas/aula-04/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [3](../aulas/aula-03/index.qmd) e [4](../aulas/aula-04/index.qmd).
 
-## O que vem nesta seção
+Na [seção 1.1](1-1-algoritmos-e-estruturas.qmd), contamos comparações para mostrar que uma solução trabalhava mais do que a outra. Agora vamos transformar essa contagem em método. A pergunta é sempre a mesma: **o que acontece com o custo quando os dados crescem?**
 
-- Medir o tempo e contar operações
-- Melhor caso, pior caso e caso médio
-- Notação O: O(1), O(log n), O(n), O(n log n) e O(n²)
-- Custo de memória
+Para quem trabalha com dados, a pergunta é prática. Um código testado com mil linhas pode levar um segundo. Com um milhão de linhas, ele pode levar dezessete minutos ou onze dias, dependendo de como o custo cresce.
+
+A seção tem duas partes, uma para cada aula. A primeira mede e conta. A segunda resume a contagem com a notação O.
+
+## Parte 1 · Medir e contar
+
+### 1. O conceito
+
+#### Medir o tempo
+
+A ideia mais direta é usar um cronômetro. Em Python, `time.perf_counter()` devolve um instante em segundos, e a diferença entre dois instantes é a duração:
+
+```python
+import time
+
+def soma(valores):
+    total = 0
+    for valor in valores:
+        total += valor
+    return total
+
+dados = list(range(1_000_000))
+inicio = time.perf_counter()
+soma(dados)
+fim = time.perf_counter()
+print(f"{(fim - inicio) * 1000:.1f} ms")
+```
+
+Rode duas ou três vezes: o número muda. O tempo depende do computador, da versão do Python e do que mais está aberto na máquina. Medir é útil, mas uma medida sozinha não diz se o algoritmo é bom.
+
+#### Contar operações
+
+A alternativa é contar quantas vezes o algoritmo executa a sua **operação principal**, aquela que mais se repete. Numa pesquisa, costuma ser a comparação. Numa soma, a adição. A contagem é a mesma em qualquer computador.
+
+Ela depende do **tamanho da entrada**, que chamamos de **n**. Numa lista, n é o número de elementos. A função `soma` faz n adições.
+
+#### Melhor caso, pior caso e caso médio
+
+Às vezes, o tamanho não basta. Esta função devolve a posição de um valor na lista, ou -1 se ele não estiver lá:
+
+```python
+def posicao(valores, alvo):
+    for i in range(len(valores)):
+        if valores[i] == alvo:
+            return i
+    return -1
+```
+
+Com a mesma lista, o trabalho muda conforme o valor procurado:
+
+- **Melhor caso:** o alvo está na primeira posição. É feita 1 comparação.
+- **Pior caso:** o alvo está na última posição ou não está na lista. São n comparações.
+- **Caso médio:** a média entre as entradas possíveis. Se o alvo está na lista e todas as posições são igualmente prováveis, são (n + 1)/2 comparações.
+
+Quando não digo qual é o caso, estou falando do **pior**. Ele dá uma garantia: o algoritmo nunca faz mais do que isso.
+
+### 2. Visualização
+
+Acompanhe `posicao([12, 7, 30, 4, 19], 4)`:
+
+| `i` | `valores[i]` | É igual a 4? | O que acontece |
+|:-:|:-:|:-:|---|
+| 0 | 12 | não | continua |
+| 1 | 7 | não | continua |
+| 2 | 30 | não | continua |
+| 3 | 4 | sim | devolve 3 |
+
+: {tbl-colwidths="[15,25,25,35]"}
+
+Foram 4 comparações, e o 19 nem foi visitado. Veja a mesma execução e uma pesquisa sem sucesso [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20posicao%28valores%2C%20alvo%29%3A%0A%20%20%20%20for%20i%20in%20range%28len%28valores%29%29%3A%0A%20%20%20%20%20%20%20%20if%20valores%5Bi%5D%20%3D%3D%20alvo%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20i%0A%20%20%20%20return%20-1%0A%0Aprint%28posicao%28%5B12%2C%207%2C%2030%2C%204%2C%2019%5D%2C%204%29%29%0Aprint%28posicao%28%5B12%2C%207%2C%2030%2C%204%2C%2019%5D%2C%2050%29%29&mode=display&py=311).
+
+### 3. Previsão do próximo passo {#sec-anote-1-2a}
+
+Ainda com a lista `[12, 7, 30, 4, 19]`, anote no papel:
+
+1. Quantas comparações são feitas para procurar 12? E 19? E 50?
+2. E para procurar 50 em uma lista vazia?
+3. A função abaixo compara todos os pares de uma lista. Quantas comparações ela faz para uma lista de 5 valores diferentes? E para uma de 10?
+
+```python
+def tem_repetido(valores):
+    n = len(valores)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if valores[i] == valores[j]:
+                return True
+    return False
+```
+
+### 4. Implementação em Python
+
+Para contar, basta acrescentar um contador e devolvê-lo no lugar da resposta:
+
+```python
+def contar_posicao(valores, alvo):
+    comparacoes = 0
+    for valor in valores:
+        comparacoes += 1
+        if valor == alvo:
+            break
+    return comparacoes
+
+def contar_tem_repetido(valores):
+    comparacoes = 0
+    n = len(valores)
+    for i in range(n):
+        for j in range(i + 1, n):
+            comparacoes += 1
+            if valores[i] == valores[j]:
+                return comparacoes
+    return comparacoes
+```
+
+Para medir o tempo, repetimos a execução e ficamos com o menor valor, que sofre menos interferência dos outros programas:
+
+```python
+def medir(funcao, dados, repeticoes=3):
+    tempos = []
+    for _ in range(repeticoes):
+        inicio = time.perf_counter()
+        funcao(dados)
+        tempos.append(time.perf_counter() - inicio)
+    return min(tempos)
+```
+
+### 5. Testes e análise de complexidade
+
+Primeiro, confira as contagens da etapa 3:
+
+```python
+lista = [12, 7, 30, 4, 19]
+print([contar_posicao(lista, alvo) for alvo in (12, 19, 50)])
+print(contar_posicao([], 50))
+print(contar_tem_repetido(range(5)), contar_tem_repetido(range(10)))
+```
+
+```
+[1, 5, 5]
+0
+10 45
+```
+
+Agora compare tempo e contagem. As listas não têm repetição, que é o pior caso de `tem_repetido`:
+
+```python
+for n in [1000, 2000, 4000]:
+    dados = list(range(n))
+    print(n, contar_tem_repetido(dados))
+    print(medir(soma, dados), medir(tem_repetido, dados))
+```
+
+| n | Pares comparados | `soma` | `tem_repetido` |
+|:-:|:-:|:-:|:-:|
+| 1000 | 499500 | 0,015 ms | 10,1 ms |
+| 2000 | 1999000 | 0,028 ms | 40,8 ms |
+| 4000 | 7998000 | 0,058 ms | 163,6 ms |
+
+As duas últimas colunas são tempos. Eles são de uma execução de exemplo, e os seus serão outros. O padrão, porém, deve se repetir: quando n dobra, o tempo de `soma` mais ou menos dobra, e o de `tem_repetido` fica perto de quatro vezes maior, como a contagem.
+
+O primeiro valor é comparado com os outros n − 1, o segundo com n − 2, e assim por diante. O total é (n − 1) + (n − 2) + … + 1 = n(n − 1)/2, o mesmo da portaria.
+
+Volte às [suas anotações](#sec-anote-1-2a) e compare. Se você respondeu 25 e 100 na terceira pergunta, contou cada par duas vezes e ainda comparou cada elemento com ele mesmo.
+
+## Parte 2 · Notação O
+
+### 1. O conceito
+
+A função `tem_repetido` faz n(n − 1)/2 comparações, ou n²/2 − n/2. Para n = 1000, o primeiro termo vale 500 mil e o segundo, só 500. Conforme n cresce, o termo n² domina, e o resto deixa de fazer diferença.
+
+A **notação O** guarda só esse termo dominante. Para chegar a ela:
+
+1. fique com o termo que cresce mais rápido;
+2. descarte a constante que o multiplica.
+
+| Contagem | Notação O |
+|---|:-:|
+| 7 | O(1) |
+| 3n + 5 | O(n) |
+| n²/2 − n/2 | O(n²) |
+| n² + 100n | O(n²) |
+
+: {tbl-colwidths="[50,50]"}
+
+Descartamos as constantes porque elas dependem da máquina e da linguagem. Um computador duas vezes mais rápido divide o tempo por dois, mas não muda a forma como ele cresce.
+
+::: {.callout-note}
+## A definição formal
+Dizemos que f(n) é O(g(n)) quando existem constantes positivas c e n₀ tais que f(n) ≤ c · g(n) para todo n ≥ n₀.
+
+Por exemplo, 3n + 5 é O(n): com c = 4 e n₀ = 5, temos 3n + 5 ≤ 4n para todo n ≥ 5.
+
+A notação O é um **limite superior**. A rigor, 3n + 5 também é O(n²). Na prática, damos sempre o menor limite que conhecemos.
+:::
+
+Não confunda a notação O com o pior caso. O caso diz **qual entrada** estamos analisando. A notação O diz **como o custo cresce** nesse caso. A função `posicao` é O(1) no melhor caso e O(n) no pior.
+
+### 2. Visualização
+
+Cinco ordens de crescimento aparecem o tempo todo:
+
+![Crescimento das cinco ordens mais comuns, para n de 1 a 16.](figuras/1-2-crescimento.svg){fig-alt="Gráfico de linhas. O(1) fica constante, O(log n) quase não sobe, O(n) sobe em linha reta até 16, O(n log n) chega a 64 em n igual a 16 e O(n²) chega a 64 já em n igual a 8." width="90%"}
+
+No gráfico, n vai só até 16. A tabela mostra o número aproximado de operações para entradas maiores:
+
+| Ordem | Nome | n = 10 | n = 1000 | n = 1 milhão |
+|---|---|--:|--:|--:|
+| O(1) | constante | 1 | 1 | 1 |
+| O(log n) | logarítmica | 3 | 10 | 20 |
+| O(n) | linear | 10 | 1000 | 1 milhão |
+| O(n log n) | linear-logarítmica | 33 | 10 mil | 20 milhões |
+| O(n²) | quadrática | 100 | 1 milhão | 1 trilhão |
+
+: {tbl-colwidths="[18,26,16,18,22]"}
+
+Suponha um computador que faz um bilhão dessas operações por segundo. Com um milhão de elementos, 20 milhões de operações levam 0,02 segundo. Um trilhão leva cerca de 17 minutos.
+
+#### De onde vem o logaritmo
+
+O **logaritmo na base 2** de n é o número de vezes que podemos dividir n por 2 até chegar a 1. Para 16, são quatro divisões: 16, 8, 4, 2, 1. Portanto, log₂ 16 = 4.
+
+Sempre que um algoritmo descarta metade dos dados a cada passo, o seu custo é O(log n). Dobrar a entrada acrescenta um único passo. É o caso da pesquisa binária, na [seção 2.2](2-2-pesquisa.qmd).
+
+### 3. Previsão do próximo passo {#sec-anote-1-2b}
+
+Anote a ordem de crescimento de cada trecho, no pior caso. Aqui, `valores` é uma lista com n elementos.
+
+#### Trecho A
+
+```python
+primeiro = valores[0]
+ultimo = valores[-1]
+```
+
+#### Trecho B
+
+```python
+for valor in valores:
+    print(valor)
+for valor in valores:
+    print(valor * 2)
+```
+
+#### Trecho C
+
+```python
+passos = 0
+n = len(valores)
+while n > 1:
+    n = n // 2
+    passos += 1
+```
+
+#### Trecho D
+
+```python
+unicos = []
+for valor in valores:
+    if valor not in unicos:
+        unicos.append(valor)
+```
+
+### 4. Implementação em Python
+
+#### Do código à notação O
+
+Três regras resolvem a maioria dos casos:
+
+- **Em sequência, soma.** Um trecho O(n) seguido de outro O(n²) custa O(n + n²), que é O(n²). Vence o maior.
+- **Um dentro do outro, multiplica.** Um trabalho O(n) repetido n vezes custa O(n²).
+- **Chamadas também contam.** Antes de analisar uma repetição, descubra o custo de cada função e operador usado dentro dela.
+
+#### O mesmo problema com três custos
+
+Vamos voltar à pergunta "há valores repetidos?". A primeira resposta, `tem_repetido`, compara todos os pares e é O(n²). A segunda ordena antes, para que valores iguais fiquem vizinhos:
+
+```python
+def tem_repetido_ordenando(valores):
+    ordenados = sorted(valores)
+    for i in range(1, len(ordenados)):
+        if ordenados[i] == ordenados[i - 1]:
+            return True
+    return False
+```
+
+A função `sorted` custa O(n log n), como veremos na [seção 3.4](3-4-ordenacao-na-pratica.qmd), e a repetição custa O(n). A soma é O(n log n).
+
+Se os valores forem inteiros de 0 a m − 1, a terceira resposta é a lista de marcas da portaria:
+
+```python
+def tem_repetido_marcas(valores, m):
+    marcas = [False] * m
+    for valor in valores:
+        if marcas[valor]:
+            return True
+        marcas[valor] = True
+    return False
+```
+
+Criar a lista custa O(m) e percorrer os valores custa O(n). O total é O(n + m). Quando a entrada tem dois tamanhos, os dois aparecem na notação.
+
+#### Custo de memória
+
+A notação O serve também para a memória. Contamos a **memória auxiliar**, a que o algoritmo usa além da entrada. Os tempos da tabela são do pior caso:
+
+| Função | Tempo | Memória auxiliar |
+|---|:-:|:-:|
+| `tem_repetido` | O(n²) | O(1) |
+| `tem_repetido_ordenando` | O(n log n) | O(n) |
+| `tem_repetido_marcas` | O(n + m) | O(m) |
+
+: {tbl-colwidths="[44,30,26]"}
+
+A mais lenta é a que menos gasta memória. É a mesma troca que apareceu na portaria.
+
+### 5. Testes e análise de complexidade
+
+As três funções precisam concordar:
+
+```python
+import random
+
+random.seed(42)
+for _ in range(300):
+    n = random.randint(0, 12)
+    valores = [random.randrange(40) for _ in range(n)]
+    resposta = tem_repetido(valores)
+    assert tem_repetido_ordenando(valores) == resposta
+    assert tem_repetido_marcas(valores, 40) == resposta
+
+print("300 listas corretas")
+```
+
+```
+300 listas corretas
+```
+
+#### O teste da duplicação
+
+Você nem sempre consegue ler o código de uma função. Nesse caso, dobre a entrada e observe o que acontece com o custo:
+
+| Quando n dobra, o custo | Ordem provável |
+|---|:-:|
+| não muda | O(1) |
+| aumenta uma quantidade fixa | O(log n) |
+| dobra | O(n) |
+| um pouco mais que dobra | O(n log n) |
+| fica quatro vezes maior | O(n²) |
+
+: {tbl-colwidths="[60,40]"}
+
+É uma pista, não uma prova. Use entradas grandes o bastante para o tempo não se perder no ruído da medida.
+
+#### Quando a notação O não decide
+
+Duas funções O(n) podem ter tempos bem diferentes, porque a constante foi descartada. E, para entradas pequenas, uma função O(n²) simples pode ser mais rápida do que uma O(n log n). A notação O compara o comportamento quando n cresce. Para escolher entre duas soluções de mesma ordem, meça.
+
+#### Confira as suas previsões
+
+Compare com o que você [anotou](#sec-anote-1-2b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+- **A:** O(1). São dois acessos, qualquer que seja o tamanho da lista.
+- **B:** O(n). São duas repetições em sequência: n + n = 2n.
+- **C:** O(log n). O valor de `n` cai pela metade a cada volta.
+- **D:** O(n²). O `not in` percorre a lista `unicos`, que pode chegar a n elementos, e está dentro de uma repetição. É a portaria outra vez.
+:::
+
+## Pratique
+
+1. Simplifique com a notação O: 5n + 20; n²/4 + 1000n; 42; n + log n.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O(n); O(n²); O(1); O(n).
+:::
+
+2. Qual é a ordem do trecho abaixo? E quantas vezes, exatamente, o `print` é executado para uma lista de n elementos?
+
+```python
+for valor in valores:
+    for k in range(10):
+        print(valor, k)
+```
+
+::: {.callout-tip collapse="true"}
+## Resposta
+São 10n execuções, então o trecho é O(n). Duas repetições, uma dentro da outra, não significam sempre O(n²): a de dentro tem um número fixo de voltas.
+:::
+
+3. Escreva `maior(valores)`, que devolve o maior elemento de uma lista não vazia, sem usar `max`. Quantas comparações ela faz? O melhor caso é diferente do pior?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def maior(valores):
+    candidato = valores[0]
+    for i in range(1, len(valores)):
+        if valores[i] > candidato:
+            candidato = valores[i]
+    return candidato
+```
+
+São n − 1 comparações em qualquer caso, porque é preciso olhar todos os elementos. A função é O(n) no melhor e no pior caso.
+:::
+
+4. Uma função leva 2 segundos para 10 mil linhas. Estime o tempo para 1 milhão de linhas se ela for O(n) e se ela for O(n²).
+
+::: {.callout-tip collapse="true"}
+## Resposta
+A entrada fica 100 vezes maior. Se a função for O(n), o tempo fica cerca de 100 vezes maior: 200 segundos, pouco mais de 3 minutos. Se for O(n²), fica cerca de 10 mil vezes maior: 20 mil segundos, mais de 5 horas e meia.
+:::
+
+## Resumo
+
+- O tempo medido depende da máquina. A contagem de operações depende só do algoritmo e da entrada.
+- O tamanho da entrada é n. Com o mesmo n, pode haver melhor caso, pior caso e caso médio.
+- A notação O guarda o termo que cresce mais rápido, sem a constante.
+- Em sequência, os custos se somam. Um dentro do outro, eles se multiplicam.
+- Tempo e memória são custos diferentes, e muitas vezes um é trocado pelo outro.
