@@ -117,8 +117,18 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 - Os exercícios não valem nota. Ficam no fim dos capítulos do livro e no Estudo da semana.
 
+## 2026-12-23 · Programa de ensino, Prova Especial e recuperação
+
+**Decidido.** O programa de ensino segue o modelo do Sistema Acadêmico, usado em Introdução à Ciência de Dados.
+
+- Código da disciplina: ainda não foi criado. Aparece como "A definir".
+- Carga horária: 30 h teóricas e 30 h práticas.
+- Prova Especial: 15/12/2027. Instrumento de Recuperação de Aprendizagem: 16/12/2027, na aula 36, junto com a retrospectiva.
+- Recuperação para quem não obtiver nota mínima 6,0, sobre todo o conteúdo. A nota final é a maior entre a nota do semestre e a média simples entre ela e a nota da recuperação.
+- O PDF do site não leva os logos da UNIFAL-MG, que não entram no repositório público.
+
 ## 2026-12-23 · Pendências
 
-- Prova Especial e recuperação.
+- Código da disciplina, quando for criado: atualizar o programa de ensino.
 - Enunciado do projeto final e semanas de preparação, que não podem ficar só na semana 17, a da Prova 2.
-- Programa de ensino em PDF e mapa de progresso, que existem no site de Introdução à Ciência de Dados e dependem dos itens acima.
+- Mapa de progresso, que existe no site de Introdução à Ciência de Dados e depende do item acima.

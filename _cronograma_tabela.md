@@ -39,6 +39,6 @@
 | 33 | Seg 13/12 · 21h | [Prova 2](aulas/aula-33/index.qmd) | Avaliação | Conteúdo das aulas 21 a 31 | Prova 2 |
 | 34 | Ter 14/12 · 19h | [Projeto final: apresentações I](aulas/aula-34/index.qmd) | Projeto final | Apresentação dos projetos | — |
 | 35 | Qua 15/12 · 21h\* | [Projeto final: apresentações II](aulas/aula-35/index.qmd) | Projeto final | Apresentação dos projetos | — |
-| 36 | Qui 16/12 · 19h\* | [Retrospectiva](aulas/aula-36/index.qmd) | Encerramento | Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso | — |
+| 36 | Qui 16/12 · 19h\* | [Retrospectiva](aulas/aula-36/index.qmd) | Encerramento | Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso; Instrumento de Recuperação de Aprendizagem | — |
 
 \* Reposição prevista no calendário acadêmico: 08/12 e 15/12 (quartas) repõem segundas e 16/12 (quinta) repõe uma terça. Haverá aula em 08/12, mesmo sendo feriado municipal em Varginha.
