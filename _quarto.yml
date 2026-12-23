@@ -9,6 +9,8 @@ project:
     - "!DECISOES.md"
 
   resources:
+    # leva o endereço antigo da página "Professor" ao site pessoal
+    - professor.html
     - programa-de-ensino.pdf
     - simuladores/
 
@@ -48,7 +50,7 @@ website:
       - text: "Referências"
         href: referencias.qmd
       - text: "Professor"
-        href: professor.qmd
+        href: https://pagliares.github.io/
     right:
       - text: "Ambiente"
         href: ambiente.qmd
@@ -98,7 +100,7 @@ website:
     # (disciplina; professor, instituto e semestre). Tamanho, forma e arranjo
     # vão no próprio atributo style, para não depender de um site.css antigo
     # guardado no cache do navegador.
-    center: '[![](/recursos/capa/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,200,87,0.55)" fig-alt="Foto do professor Rodrigo Martins Pagliares"} [[Algoritmos e Estruturas de Dados I]{style="display:block"} [Prof. Rodrigo Martins Pagliares](/professor.qmd) · ICSA/UNIFAL-MG · 2027/02]{style="display:block;line-height:1.45"}]{.rodape-professor style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
+    center: '[![](/recursos/capa/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,200,87,0.55)" fig-alt="Foto do professor Rodrigo Martins Pagliares"} [[Algoritmos e Estruturas de Dados I]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · ICSA/UNIFAL-MG · 2027/02]{style="display:block;line-height:1.45"}]{.rodape-professor style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 
 format:
   html:

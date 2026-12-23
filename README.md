@@ -26,7 +26,7 @@ avaliacao.qmd             critérios de avaliação
 programa-de-ensino.pdf    programa de ensino, em versão sem os logos da UNIFAL-MG
 ambiente.qmd              como usar o Colab ou o ambiente local
 referencias.qmd           bibliografia da ementa
-professor.qmd             apresentação do professor
+professor.html            redireciona o endereço antigo da página "Professor" ao site pessoal
 aulas/aula-NN/
   index.qmd               página da aula: conteúdo, materiais, entregas, estudo da semana
   slides.qmd              slides em Quarto (reveal.js), quando houver
