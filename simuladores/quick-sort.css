@@ -1,0 +1,141 @@
+/* Simulador de quick sort. Todas as classes começam com "sim-", para não
+   interferir no estilo do site. O modo escuro acompanha o do Quarto. */
+.sim-quick-sort {
+  --sim-fundo: #f7fbf9; --sim-borda: #c9dcd5; --sim-tinta: #17302a; --sim-suave: #52665f;
+  --sim-papel: #ffffff; --sim-acao: #0f6b57; --sim-acao-tinta: #ffffff;
+  --sim-menor: #d3efe5; --sim-menor-borda: #3f9d84;
+  --sim-maior: #ffe9bf; --sim-maior-borda: #c98a12;
+  --sim-pivo: #06231f; --sim-pivo-tinta: #ffffff; --sim-pivo-borda: #ffc857;
+  --sim-definitivo: #0f6b57; --sim-definitivo-tinta: #ffffff;
+  --sim-errada: #fbe3df; --sim-errada-borda: #c0432f;
+  --sim-destaque: #ffefc9;
+
+  container-type: inline-size;
+  margin: 1.5rem 0; padding: 1.1rem 1.2rem 1.2rem;
+  color: var(--sim-tinta); background: var(--sim-fundo);
+  border: 1px solid var(--sim-borda); border-radius: 10px;
+  font-size: 0.95rem; line-height: 1.45;
+}
+body.quarto-dark .sim-quick-sort {
+  --sim-fundo: #0e2b26; --sim-borda: #2b5449; --sim-tinta: #e3f1ec; --sim-suave: #a9c6bd;
+  --sim-papel: #0a211d; --sim-acao: #7fdcc0; --sim-acao-tinta: #06231f;
+  --sim-menor: #17513f; --sim-menor-borda: #5cc3a5;
+  --sim-maior: #54400f; --sim-maior-borda: #e0a93a;
+  --sim-pivo: #f2fbf8; --sim-pivo-tinta: #06231f; --sim-pivo-borda: #ffc857;
+  --sim-definitivo: #7fdcc0; --sim-definitivo-tinta: #06231f;
+  --sim-errada: #552820; --sim-errada-borda: #ef8d7a;
+  --sim-destaque: #4a3c14;
+}
+.sim-quick-sort p, .sim-quick-sort ul, .sim-quick-sort ol { margin: 0; }
+.sim-quick-sort [hidden] { display: none; }
+.sim-quick-sort :focus-visible { outline: 3px solid #ffc857; outline-offset: 2px; }
+
+/* Ajustes */
+.sim-ajustes { display: flex; flex-wrap: wrap; align-items: start; gap: 0.7rem 1rem; }
+.sim-ajustes label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; font-size: 0.82rem; color: var(--sim-suave); }
+.sim-ajustes select, .sim-ajustes input {
+  height: 2.3rem; padding: 0 0.55rem; font: inherit; font-size: 0.95rem;
+  color: var(--sim-tinta); background: var(--sim-papel);
+  border: 1px solid var(--sim-borda); border-radius: 6px;
+}
+@container (max-width: 599px) { .sim-ajustes > label { flex: 1 1 8rem; min-width: 0; } }
+.sim-vetor { flex: 1 1 20rem; display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+.sim-vetor label { flex: 1 1 13rem; }
+.sim-vetor input { width: 100%; font-variant-numeric: tabular-nums; }
+.sim-exemplos { flex-basis: 100%; font-size: 0.85rem; color: var(--sim-suave); }
+.sim-exemplo {
+  padding: 0.15rem 0.3rem; font: inherit; color: var(--sim-tinta);
+  background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.sim-erro { flex-basis: 100%; color: var(--sim-errada-borda); font-weight: 600; }
+.sim-erro:empty { display: none; }
+
+/* Vetor: cada célula fica na posição --sim-k e desliza quando ela muda */
+.sim-palco { max-width: calc(var(--sim-n) * 4.4rem); margin: 1.3rem auto 0; }
+.sim-trilho { position: relative; height: 4.2rem; }
+.sim-celula {
+  position: absolute; top: 0; left: calc(var(--sim-k) * 100% / var(--sim-n));
+  width: calc(100% / var(--sim-n) - 0.35rem); margin: 0 0.175rem; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--sim-tinta); background: var(--sim-papel);
+  border: 2px solid var(--sim-borda); border-radius: 7px;
+  transition: left 0.5s ease, background-color 0.3s, border-color 0.3s, color 0.3s, opacity 0.3s;
+}
+.sim-marca { height: 1.1rem; font-size: 0.8rem; line-height: 1.1rem; }
+.sim-valor { font-size: min(1.4rem, calc((100cqw / var(--sim-n) - 10px) / (0.64 * var(--sim-c)))); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sim-novo { border-style: dashed; border-color: var(--sim-suave); }
+.sim-menor { background: var(--sim-menor); border-color: var(--sim-menor-borda); }
+.sim-maior { background: var(--sim-maior); border-color: var(--sim-maior-borda); }
+.sim-pivo { color: var(--sim-pivo-tinta); background: var(--sim-pivo); border-color: var(--sim-pivo-borda); }
+.sim-definitivo { color: var(--sim-definitivo-tinta); background: var(--sim-definitivo); border-color: var(--sim-definitivo); }
+.sim-fora { opacity: 0.4; }
+.sim-em-jogo { box-shadow: 0 0 0 3px var(--sim-tinta); }
+.sim-indices { display: grid; grid-template-columns: repeat(var(--sim-n), 1fr); margin-top: 0.35rem; text-align: center; }
+.sim-indices > div { display: grid; }
+.sim-indice { font-size: 0.8rem; color: var(--sim-suave); }
+.sim-ponteiro { height: 1.4rem; font-family: var(--bs-font-monospace, monospace); font-weight: 700; }
+
+.sim-quick-sort .sim-legenda {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1rem;
+  padding: 0; list-style: none; font-size: 0.82rem; color: var(--sim-suave);
+}
+.sim-legenda li { display: flex; align-items: center; gap: 0.35rem; margin: 0; }
+.sim-chave {
+  display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem;
+  color: var(--sim-tinta); border: 2px solid var(--sim-borda); border-radius: 4px; font-size: 0.75rem;
+}
+.sim-chave.sim-novo { border-style: dashed; border-color: var(--sim-suave); }
+.sim-chave.sim-menor { border-color: var(--sim-menor-borda); }
+.sim-chave.sim-maior { border-color: var(--sim-maior-borda); }
+.sim-chave.sim-pivo { color: var(--sim-pivo-tinta); border-color: var(--sim-pivo-borda); }
+.sim-chave.sim-definitivo { color: var(--sim-definitivo-tinta); border-color: var(--sim-definitivo); }
+
+/* Texto do passo e navegação. A altura mínima evita que os botões pulem. */
+.sim-quick-sort .sim-texto { min-height: 4.4em; margin-top: 1rem; font-size: 1.02rem; }
+@container (min-width: 600px) { .sim-quick-sort .sim-texto { min-height: 3em; } }
+.sim-navegacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+.sim-passo { margin-left: auto; font-size: 0.85rem; color: var(--sim-suave); font-variant-numeric: tabular-nums; }
+.sim-botao {
+  min-height: 2.3rem; padding: 0.3rem 0.85rem; font: inherit; color: var(--sim-tinta);
+  background: var(--sim-papel); border: 1px solid var(--sim-suave); border-radius: 6px; cursor: pointer;
+}
+.sim-botao:hover:not(:disabled) { border-color: var(--sim-acao); }
+.sim-principal { color: var(--sim-acao-tinta); background: var(--sim-acao); border-color: var(--sim-acao); font-weight: 600; }
+.sim-botao:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Previsão */
+.sim-painel { min-height: 14.5rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--sim-borda); }
+.sim-titulo { font-size: 0.82rem; font-weight: 600; color: var(--sim-suave); }
+.sim-enunciado { font-size: 1.05rem; font-weight: 600; }
+.sim-opcoes { display: grid; gap: 0.45rem; margin: 0.6rem 0; }
+.sim-opcao {
+  min-height: 2.5rem; padding: 0.35rem 0.8rem; text-align: left; font: inherit;
+  color: var(--sim-tinta); background: var(--sim-papel);
+  border: 1px solid var(--sim-suave); border-radius: 6px; cursor: pointer;
+}
+.sim-opcao:hover:not(:disabled) { background: var(--sim-menor); }
+.sim-opcao:disabled { cursor: default; border-color: var(--sim-borda); }
+.sim-opcao.sim-certa { background: var(--sim-menor); border-color: var(--sim-menor-borda); font-weight: 600; }
+.sim-opcao.sim-errada { background: var(--sim-errada); border-color: var(--sim-errada-borda); }
+.sim-rever { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem !important; }
+
+/* Código, pilha de chamadas e contagem */
+.sim-bastidores { display: grid; gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--sim-borda); }
+.sim-bastidores > div { min-width: 0; }
+@container (min-width: 600px) { .sim-bastidores { grid-template-columns: 1.45fr 1fr; } }
+.sim-quick-sort .sim-codigo {
+  margin: 0.3rem 0 0; padding: 0.5rem 0; overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+  color: var(--sim-tinta); background: var(--sim-papel); border: 1px solid var(--sim-borda); border-radius: 6px;
+}
+.sim-linha { display: block; width: max-content; min-width: 100%; padding: 0 0.7rem; }
+.sim-ativa { background: var(--sim-destaque); font-weight: 700; }
+.sim-quick-sort .sim-pilha { margin-top: 0.3rem; padding: 0; list-style: none; display: flex; flex-direction: column-reverse; gap: 0.25rem; }
+.sim-pilha li {
+  margin: 0; padding: 0.2rem 0.6rem; font-family: var(--bs-font-monospace, monospace); font-size: 0.82rem;
+  background: var(--sim-papel); border: 1px solid var(--sim-borda); border-radius: 5px;
+}
+.sim-pilha .sim-topo { border-color: var(--sim-acao); font-weight: 700; }
+.sim-pilha .sim-vazia { border-style: dashed; color: var(--sim-suave); font-family: inherit; }
+.sim-quick-sort .sim-contas { margin-top: 0.7rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .sim-celula { transition: none; } }

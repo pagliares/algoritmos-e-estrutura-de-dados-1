@@ -1,12 +1,279 @@
 ---
 title: "9. Quick sort"
 subtitle: "Unidade 3 · Ordenação"
+css: ../simuladores/quick-sort.css
 ---
 
-[Em breve]{.selo .selo-breve} Este capítulo acompanha a aula [17](../aulas/aula-17/index.qmd).
+[Em construção]{.selo .selo-construcao} Este capítulo acompanha a aula [17](../aulas/aula-17/index.qmd).
 
-## O que vem neste capítulo
+O merge sort do [capítulo 8](08-merge-sort.qmd) divide o vetor ao meio sem olhar os valores e faz o trabalho pesado na volta, ao intercalar. Para isso, ele precisa de um vetor auxiliar. O quick sort inverte a ordem: compara e troca os elementos **antes** de dividir e, quando as chamadas recursivas terminam, não há nada para juntar. Tudo acontece dentro do próprio vetor.
 
-- Pivô e partição
-- Implementação recursiva
-- Caso médio, pior caso e escolha do pivô
+O capítulo tem cinco etapas: conceito, visualização, previsão, implementação e testes com análise de complexidade. Tenha papel e lápis por perto, porque na terceira etapa você vai anotar previsões e, na quinta, conferir.
+
+## 1. O conceito
+
+O quick sort escolhe um elemento do vetor, o **pivô**, e reorganiza os outros em volta dele:
+
+- à esquerda do pivô ficam os elementos menores ou iguais a ele;
+- à direita ficam os maiores.
+
+Essa reorganização se chama **partição**. Veja o que ela faz com o vetor abaixo, quando o pivô é o último elemento, 5:
+
+| | |
+|---|---|
+| Antes | `[7, 2, 9, 4, 1, 5]` |
+| Depois | `[2, 4, 1, 5, 9, 7]` |
+
+: {tbl-colwidths="[20,80]"}
+
+Os dois lados continuam desordenados, mas o 5 já está na posição definitiva: como ninguém à esquerda é maior e ninguém à direita é menor, ele não precisa mais sair dali. Falta ordenar cada lado, e para isso basta repetir a ideia. Um lado com zero ou um elemento já está ordenado, e esse é o caso base da recursão.
+
+### Como a partição funciona
+
+A partição percorre o intervalo uma única vez, com dois índices:
+
+- `j` visita os elementos, um a um;
+- `i` marca onde começa a parte dos maiores, que é também o lugar do próximo elemento menor ou igual ao pivô.
+
+Quando `v[j]` é menor ou igual ao pivô, ele troca de lugar com `v[i]`, e `i` avança. Quando é maior, nada muda, e só `j` avança. No fim, o pivô troca de lugar com `v[i]`.
+
+Existem outras formas de fazer a partição. Esta, com o pivô no fim do intervalo, é conhecida como partição de Lomuto.
+
+## 2. Visualização
+
+Acompanhe a ordenação do mesmo vetor. Use **Avançar** para ir passo a passo ou **Reproduzir** para ver a sequência. Repare em dois momentos: quando `i` avança e quando o pivô chega à posição definitiva.
+
+```{=html}
+<div class="sim-quick-sort" data-vetor="7, 2, 9, 4, 1, 5" data-previsao="nao">
+  <noscript>O simulador precisa de JavaScript. Ative-o no navegador e recarregue a página.</noscript>
+</div>
+```
+
+O simulador não mostra as chamadas para intervalos com zero ou um elemento, porque elas terminam sem fazer nada.
+
+## 3. Previsão do próximo passo
+
+### Primeiro, no papel {#sec-anote}
+
+Anote as suas respostas antes de usar o próximo simulador. Você vai conferir na etapa 5.
+
+1. Quantas comparações o quick sort faz para ordenar `[1, 2, 3, 4, 5, 6, 7, 8]`, com o último elemento como pivô?
+2. E para ordenar `[6, 3, 8, 1, 9, 2, 7, 5]`: mais, menos ou a mesma quantidade?
+3. Se um vetor já ordenado dobra de tamanho, por quanto se multiplica o número de comparações?
+
+### Depois, no simulador
+
+Agora o simulador só avança depois que você responder. São três tipos de pergunta: qual é a próxima operação, como fica o vetor e qual intervalo vem a seguir. Se errar, leia a explicação antes de continuar. No fim, você pode rever os passos que errou.
+
+```{=html}
+<div class="sim-quick-sort" data-vetor="6, 3, 8, 1, 9, 2, 7, 5" data-previsao="passo">
+  <noscript>O simulador precisa de JavaScript. Ative-o no navegador e recarregue a página.</noscript>
+</div>
+<script src="../simuladores/quick-sort.js"></script>
+```
+
+## 4. Implementação em Python
+
+A função `particionar` segue os passos do simulador e devolve a posição final do pivô:
+
+```python
+def particionar(v, ini, fim):
+    pivo = v[fim]
+    i = ini
+    for j in range(ini, fim):
+        if v[j] <= pivo:
+            v[i], v[j] = v[j], v[i]
+            i += 1
+    v[i], v[fim] = v[fim], v[i]
+    return i
+```
+
+Com ela pronta, o quick sort fica curto:
+
+```python
+def quick_sort(v, ini=0, fim=None):
+    if fim is None:
+        fim = len(v) - 1
+    if ini < fim:
+        p = particionar(v, ini, fim)
+        quick_sort(v, ini, p - 1)
+        quick_sort(v, p + 1, fim)
+```
+
+Os valores padrão permitem chamar `quick_sort(valores)` sem informar os índices. A função ordena o próprio vetor e não devolve nada, como o método `sort` das listas:
+
+```python
+valores = [7, 2, 9, 4, 1, 5]
+quick_sort(valores)
+print(valores)
+```
+
+```
+[1, 2, 4, 5, 7, 9]
+```
+
+Para ver a pilha de chamadas crescer e diminuir, [execute este código no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20particionar%28v%2C%20ini%2C%20fim%29%3A%0A%20%20%20%20pivo%20%3D%20v%5Bfim%5D%0A%20%20%20%20i%20%3D%20ini%0A%20%20%20%20for%20j%20in%20range%28ini%2C%20fim%29%3A%0A%20%20%20%20%20%20%20%20if%20v%5Bj%5D%20%3C%3D%20pivo%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20v%5Bi%5D%2C%20v%5Bj%5D%20%3D%20v%5Bj%5D%2C%20v%5Bi%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%2B%3D%201%0A%20%20%20%20v%5Bi%5D%2C%20v%5Bfim%5D%20%3D%20v%5Bfim%5D%2C%20v%5Bi%5D%0A%20%20%20%20return%20i%0A%0Adef%20quick_sort%28v%2C%20ini%3D0%2C%20fim%3DNone%29%3A%0A%20%20%20%20if%20fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20fim%20%3D%20len%28v%29%20-%201%0A%20%20%20%20if%20ini%20%3C%20fim%3A%0A%20%20%20%20%20%20%20%20p%20%3D%20particionar%28v%2C%20ini%2C%20fim%29%0A%20%20%20%20%20%20%20%20quick_sort%28v%2C%20ini%2C%20p%20-%201%29%0A%20%20%20%20%20%20%20%20quick_sort%28v%2C%20p%20%2B%201%2C%20fim%29%0A%0Avalores%20%3D%20%5B7%2C%202%2C%209%2C%204%2C%201%2C%205%5D%0Aquick_sort%28valores%29%0Aprint%28valores%29&mode=display&py=311).
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+Um bom conjunto de testes inclui os casos que costumam quebrar uma ordenação: vetor vazio, um só elemento, valores repetidos, vetor já ordenado e vetor invertido. A função `sorted`, do Python, serve de gabarito:
+
+```python
+import random
+
+casos = [
+    [],
+    [5],
+    [2, 1],
+    [4, 4, 4, 4],
+    [1, 2, 3, 4, 5],
+    [5, 4, 3, 2, 1],
+    [3, -1, 3, 0, -7],
+]
+
+random.seed(42)
+for _ in range(100):
+    n = random.randint(0, 50)
+    casos.append([random.randint(-20, 20) for _ in range(n)])
+
+for caso in casos:
+    copia = caso.copy()
+    quick_sort(copia)
+    assert copia == sorted(caso), caso
+
+print(len(casos), "casos corretos")
+```
+
+```
+107 casos corretos
+```
+
+### Contar comparações
+
+O tempo do quick sort acompanha o número de comparações entre um elemento e o pivô. Para contá-las, basta notar que particionar um intervalo de `ini` a `fim` faz `fim - ini` comparações:
+
+```python
+def comparacoes(v, ini, fim):
+    if ini >= fim:
+        return 0
+    p = particionar(v, ini, fim)
+    return (fim - ini) + comparacoes(v, ini, p - 1) + comparacoes(v, p + 1, fim)
+
+print(comparacoes([1, 2, 3, 4, 5, 6, 7, 8], 0, 7))
+print(comparacoes([6, 3, 8, 1, 9, 2, 7, 5], 0, 7))
+```
+
+```
+28
+15
+```
+
+O vetor que já estava ordenado deu mais trabalho. Veja como a diferença cresce com o tamanho, usando para os embaralhados a média de 50 vetores:
+
+```python
+random.seed(42)
+for n in [100, 200, 400, 800]:
+    ordenado = list(range(n))
+    total = 0
+    for _ in range(50):
+        embaralhado = random.sample(range(n), n)
+        total += comparacoes(embaralhado, 0, n - 1)
+    print(n, total // 50, comparacoes(ordenado, 0, n - 1))
+```
+
+| n | Embaralhado (média) | Já ordenado |
+|:-:|:-:|:-:|
+| 100 | 635 | 4950 |
+| 200 | 1581 | 19900 |
+| 400 | 3725 | 79800 |
+| 800 | 8390 | 319600 |
+
+Quando `n` dobra, o número de comparações do vetor ordenado fica cerca de quatro vezes maior. Nos embaralhados, ele se multiplica por cerca de 2,2 a 2,5.
+
+### Por que o pivô decide o custo
+
+- **Pior caso.** Num vetor ordenado, o último elemento é o maior de todos. A partição deixa `n - 1` elementos de um lado e nenhum do outro, e isso se repete em todas as chamadas. O total é (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 comparações, ou seja, O(n²).
+- **Melhor caso.** Se o pivô sempre cai perto do meio, o intervalo se divide em duas metades, como no merge sort. São cerca de log₂ n níveis, com no máximo n comparações em cada um: O(n log n).
+- **Caso médio.** Num vetor em ordem aleatória, as divisões não são perfeitas, mas raramente são todas ruins. O custo médio também é O(n log n).
+
+| Caso | Quando acontece | Tempo | Pilha de chamadas |
+|---|---|:-:|:-:|
+| Melhor | o pivô divide o intervalo ao meio | O(n log n) | O(log n) |
+| Médio | ordem aleatória | O(n log n) | O(log n) |
+| Pior | o pivô é sempre o maior ou o menor | O(n²) | O(n) |
+
+O quick sort não usa vetor auxiliar, mas a recursão ocupa memória. No pior caso há uma chamada pendente para cada elemento, e o Python interrompe o programa:
+
+```python
+quick_sort(list(range(2000)))
+```
+
+```
+RecursionError: maximum recursion depth exceeded
+```
+
+### Escolher melhor o pivô
+
+Dados já ordenados são comuns na prática, então usar sempre o último elemento é arriscado. Uma saída é sortear o pivô e levá-lo para o fim do intervalo. O resto da partição não muda:
+
+```python
+def particionar_sorteado(v, ini, fim):
+    k = random.randint(ini, fim)
+    v[k], v[fim] = v[fim], v[k]
+    return particionar(v, ini, fim)
+```
+
+O pior caso continua existindo, mas deixa de depender da ordem dos dados: para valores distintos, ele só acontece com um sorteio muito azarado. Outra saída é usar o elemento do meio, opção que você pode testar no simulador, em **Pivô**.
+
+Trocar o pivô não resolve um caso: muitos valores repetidos. Se todos os elementos são iguais, todos são menores ou iguais ao pivô, a partição fica desequilibrada e o custo volta a ser O(n²).
+
+### Confira as suas previsões
+
+Volte ao que você [anotou na etapa 3](#sec-anote) e compare com os resultados desta etapa. Para cada previsão errada, escreva em uma frase o que você tinha imaginado e o que acontece de fato.
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 28 comparações: 7 + 6 + 5 + 4 + 3 + 2 + 1.
+2. Menos: 15 comparações, porque as partições ficam mais equilibradas.
+3. Por cerca de quatro, porque o custo do pior caso é proporcional a n².
+:::
+
+## Pratique
+
+1. Faça no papel a primeira partição de `[4, 8, 2, 6, 3]`, com o último elemento como pivô. Depois digite o vetor no simulador e confira.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O vetor fica `[2, 3, 4, 6, 8]`, e o pivô 3 termina na posição 1.
+:::
+
+2. No simulador, use o exemplo **já ordenado** e compare o total de comparações com o pivô no último elemento e no elemento do meio.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+São 28 comparações com o último elemento e 13 com o elemento do meio, que divide o intervalo quase ao meio em todas as chamadas.
+:::
+
+3. O que muda no resultado se a condição da partição for `v[j] < pivo`, em vez de `v[j] <= pivo`? O vetor ainda fica ordenado?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O vetor ainda fica ordenado. A diferença é que os elementos iguais ao pivô passam para o lado direito.
+:::
+
+4. Altere `particionar` para ordenar em ordem decrescente. Quantas linhas precisam mudar?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Uma: a comparação passa a ser `v[j] >= pivo`.
+:::
+
+## Resumo
+
+- A partição coloca o pivô na posição definitiva, com os menores ou iguais à esquerda e os maiores à direita.
+- O quick sort trabalha na ida: depois das chamadas recursivas não há nada para juntar.
+- O custo médio é O(n log n), e o pior caso, O(n²).
+- Com o último elemento como pivô, um vetor já ordenado cai no pior caso. Sortear o pivô evita essa dependência da ordem dos dados.
+- O quick sort não precisa de vetor auxiliar, mas a pilha de chamadas ocupa memória.
