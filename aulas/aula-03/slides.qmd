@@ -1,0 +1,217 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 03 · Quanto custa um algoritmo?"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Quanto custa um algoritmo? {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 03
+:::
+
+::: {.secao-livro}
+Livro · seção 1.2
+:::
+
+## Roteiro da aula
+
+- Medir o tempo e os seus limites
+- Contar operações
+- Tamanho da entrada
+- Melhor caso, pior caso e caso médio
+- Laboratório: tempo e contagem lado a lado
+
+::: {.notes}
+Sugestão de tempo: medir e contar, 25 min; casos, visualização e previsão, 25 min; laboratório, 35 min; análise, 15 min.
+:::
+
+## Da aula passada
+
+Duas soluções corretas para a portaria:
+
+- a lista de usados fez 499500 comparações para mil pessoas;
+- a lista de marcas olhou 1000 posições.
+
+A pergunta de hoje, para qualquer algoritmo:
+
+> O que acontece com o custo quando os dados crescem?
+
+## Medir o tempo
+
+```python
+import time
+
+def soma(valores):
+    total = 0
+    for valor in valores:
+        total += valor
+    return total
+
+dados = list(range(1_000_000))
+inicio = time.perf_counter()
+soma(dados)
+fim = time.perf_counter()
+print(f"{(fim - inicio) * 1000:.1f} ms")
+```
+
+Rode três vezes e compare com o colega ao lado.
+
+::: {.notes}
+Os números vão variar entre execuções e entre máquinas. Anote alguns no quadro: eles motivam a contagem.
+:::
+
+## O que o cronômetro não diz
+
+O tempo depende:
+
+- do computador;
+- da versão do Python;
+- do que mais está aberto na máquina.
+
+Uma medida sozinha não diz se o algoritmo é bom.
+
+## Contar operações
+
+Contamos quantas vezes se repete a **operação principal**:
+
+- numa pesquisa, a comparação;
+- numa soma, a adição.
+
+A contagem é a mesma em qualquer computador. Ela depende do **tamanho da entrada**, que chamamos de **n**.
+
+A função `soma` faz n adições.
+
+## Pesquisar um valor
+
+```python
+def posicao(valores, alvo):
+    for i in range(len(valores)):
+        if valores[i] == alvo:
+            return i
+    return -1
+```
+
+Com a mesma lista, o número de comparações é sempre o mesmo?
+
+## Visualização: procurar o 4
+
+`posicao([12, 7, 30, 4, 19], 4)`
+
+| `i` | `valores[i]` | É igual a 4? | O que acontece |
+|:-:|:-:|:-:|---|
+| 0 | 12 | não | continua |
+| 1 | 7 | não | continua |
+| 2 | 30 | não | continua |
+| 3 | 4 | sim | devolve 3 |
+
+Foram 4 comparações. [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20posicao%28valores%2C%20alvo%29%3A%0A%20%20%20%20for%20i%20in%20range%28len%28valores%29%29%3A%0A%20%20%20%20%20%20%20%20if%20valores%5Bi%5D%20%3D%3D%20alvo%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20i%0A%20%20%20%20return%20-1%0A%0Aprint%28posicao%28%5B12%2C%207%2C%2030%2C%204%2C%2019%5D%2C%204%29%29%0Aprint%28posicao%28%5B12%2C%207%2C%2030%2C%204%2C%2019%5D%2C%2050%29%29&mode=display&py=311), prevendo cada passo.
+
+## Três casos
+
+| Caso | Quando acontece em `posicao` | Comparações |
+|---|---|:-:|
+| Melhor | o alvo é o primeiro | 1 |
+| Pior | o alvo é o último ou não está na lista | n |
+| Médio | o alvo está na lista, em qualquer posição com a mesma chance | (n + 1)/2 |
+
+Quando não digo o caso, falo do **pior**: é uma garantia.
+
+## Previsão: anote no papel
+
+Na lista `[12, 7, 30, 4, 19]`:
+
+1. Quantas comparações para procurar 12? E 19? E 50?
+2. E para procurar 50 em uma lista vazia?
+
+## Previsão: todos os pares
+
+```python
+def tem_repetido(valores):
+    n = len(valores)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if valores[i] == valores[j]:
+                return True
+    return False
+```
+
+3. Quantas comparações para 5 valores diferentes? E para 10?
+
+## Conferindo
+
+1. Uma para o 12, cinco para o 19 e cinco para o 50.
+2. Nenhuma.
+3. Para 5 valores, 4 + 3 + 2 + 1 = **10**. Para 10 valores, **45**.
+
+Em geral: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2.
+
+É a mesma conta da portaria.
+
+## No laboratório: contar
+
+```python
+def contar_tem_repetido(valores):
+    comparacoes = 0
+    n = len(valores)
+    for i in range(n):
+        for j in range(i + 1, n):
+            comparacoes += 1
+            if valores[i] == valores[j]:
+                return comparacoes
+    return comparacoes
+```
+
+1. Confira as respostas do slide anterior.
+2. Faça o mesmo com `posicao`.
+
+## No laboratório: medir
+
+```python
+def medir(funcao, dados, repeticoes=3):
+    tempos = []
+    for _ in range(repeticoes):
+        inicio = time.perf_counter()
+        funcao(dados)
+        tempos.append(time.perf_counter() - inicio)
+    return min(tempos)
+
+for n in [1000, 2000, 4000]:
+    dados = list(range(n))
+    print(n, medir(soma, dados), medir(tem_repetido, dados))
+```
+
+Por quanto cada tempo se multiplica quando n dobra?
+
+## Tempo e contagem lado a lado
+
+| n | Comparações de `tem_repetido` | Tempo de `soma` | Tempo de `tem_repetido` |
+|:-:|:-:|:-:|:-:|
+| 1000 | 499500 | 0,015 ms | 10,1 ms |
+| 2000 | 1999000 | 0,028 ms | 40,8 ms |
+| 4000 | 7998000 | 0,058 ms | 163,6 ms |
+
+- Os tempos são de uma execução de exemplo. Os seus serão outros.
+- O padrão deve se repetir: um dobra, o outro fica quatro vezes maior.
+
+## Resumo
+
+- O tempo medido depende da máquina. A contagem depende do algoritmo e da entrada.
+- O tamanho da entrada é n.
+- Com o mesmo n, há melhor caso, pior caso e caso médio.
+- Na próxima aula: como resumir a contagem com a notação O.
+
+**Para estudar:** [seção 1.2 do livro, Parte 1](../../livro/1-2-analise-de-algoritmos.qmd).

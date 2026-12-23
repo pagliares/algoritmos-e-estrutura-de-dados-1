@@ -10,7 +10,8 @@ O que é um algoritmo; o que é uma estrutura de dados; a mesma tarefa com estru
 ## Materiais
 
 - Livro: [seção 1.1, Algoritmos e estruturas de dados](../../livro/1-1-algoritmos-e-estruturas.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-02-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

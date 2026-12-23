@@ -23,10 +23,10 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 
 | Seção | Aulas | Situação |
 |---|:-:|:-:|
-| [1.1 Algoritmos e estruturas de dados](1-1-algoritmos-e-estruturas.qmd) | 2 | [Em breve]{.selo .selo-breve} |
-| [1.2 Análise de algoritmos](1-2-analise-de-algoritmos.qmd) | 3⁠–⁠4 | [Em breve]{.selo .selo-breve} |
-| [1.3 Memória, referências e ponteiros](1-3-memoria-e-referencias.qmd) | 5 | [Em breve]{.selo .selo-breve} |
-| [1.4 Arrays](1-4-arrays.qmd) | 6⁠–⁠7 | [Em breve]{.selo .selo-breve} |
+| [1.1 Algoritmos e estruturas de dados](1-1-algoritmos-e-estruturas.qmd) | 2 | [Em construção]{.selo .selo-construcao} |
+| [1.2 Análise de algoritmos](1-2-analise-de-algoritmos.qmd) | 3⁠–⁠4 | [Em construção]{.selo .selo-construcao} |
+| [1.3 Memória, referências e ponteiros](1-3-memoria-e-referencias.qmd) | 5 | [Em construção]{.selo .selo-construcao} |
+| [1.4 Arrays](1-4-arrays.qmd) | 6⁠–⁠7 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -86,5 +86,6 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 | 23/12/2026 | Primeira versão do sumário |
 | 23/12/2026 | Rascunho da seção 3.3, Quick sort, com simulador |
 | 23/12/2026 | Livro em seis capítulos, divididos em seções, e versão em PDF |
+| 23/12/2026 | Rascunho do capítulo 1: complexidade, arrays e memória |
 
 : {tbl-colwidths="[22,78]"}

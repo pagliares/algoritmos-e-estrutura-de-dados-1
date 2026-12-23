@@ -10,7 +10,8 @@ Crescimento de funções; O(1), O(log n), O(n), O(n²); custo de tempo e de mem�
 ## Materiais
 
 - Livro: [seção 1.2, Análise de algoritmos](../../livro/1-2-analise-de-algoritmos.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-04-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

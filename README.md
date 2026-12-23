@@ -17,6 +17,7 @@ livro/
   index.qmd               apresentação, sumário com a situação das seções, registro de mudanças
   C-S-nome.qmd            um arquivo por seção (C é o capítulo, S é a seção)
   _modelo-secao.qmd       modelo para escrever uma seção (não é publicado)
+  figuras/                figuras em SVG, usadas no livro e nos slides
 simuladores/              simuladores interativos usados no livro (HTML, CSS e JavaScript, sem dependências)
 cronograma.qmd            cronograma do semestre
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
@@ -33,7 +34,7 @@ aulas/aula-NN/
 exercicios/               página dos exercícios (sem nota)
 projeto/                  enunciado do projeto final
 recursos/                 estilos do site e dos slides, capa e fundos
-scripts/                  geração da capa, dos fundos, dos slides em PDF e do livro em PDF
+scripts/                  geração da capa, dos fundos, das figuras do livro, dos slides em PDF e do livro em PDF
 DECISOES.md               registro das decisões de planejamento da disciplina
 .github/workflows/        publicação automática do site
 ```
@@ -58,6 +59,14 @@ O livro tem seis capítulos, um por unidade da disciplina, divididos em seções
 Para criar uma seção nova, inclua o arquivo também no `sidebar` do `_quarto.yml`. O PDF do livro segue a ordem desse menu.
 
 O site mostra o código das seções sem executá-lo. Escreva a saída num bloco à parte quando ela for importante.
+
+### Figuras do livro
+
+As figuras do capítulo 1 são geradas por um script. Para mudar um valor ou uma cor, edite `scripts/gerar_figuras_livro.py` e rode:
+
+```
+python3 scripts/gerar_figuras_livro.py
+```
 
 ### Livro em PDF
 

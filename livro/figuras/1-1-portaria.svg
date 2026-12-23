@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Os ingressos 4, 1 e 6 guardados em uma lista de usados e em uma lista de marcas</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="720" height="250" rx="10" fill="#f4faf7"/>
+<text x="30" y="36" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">Lista de usados: um item por pessoa que entrou</text>
+<rect x="30" y="52" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="66.0" y="81.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<rect x="102" y="52" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="138.0" y="81.48" font-size="18" fill="#06231f" text-anchor="middle">1</text>
+<rect x="174" y="52" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="210.0" y="81.48" font-size="18" fill="#06231f" text-anchor="middle">6</text>
+<text x="30" y="142" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">Lista de marcas: uma posição por ingresso</text>
+<rect x="30" y="158" width="82" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="71.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">False</text>
+<text x="71" y="226" font-size="14" fill="#56635f" text-anchor="middle">0</text>
+<rect x="112" y="158" width="82" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="153.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">True</text>
+<text x="153" y="226" font-size="14" fill="#56635f" text-anchor="middle">1</text>
+<rect x="194" y="158" width="82" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="235.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">False</text>
+<text x="235" y="226" font-size="14" fill="#56635f" text-anchor="middle">2</text>
+<rect x="276" y="158" width="82" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="317.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">False</text>
+<text x="317" y="226" font-size="14" fill="#56635f" text-anchor="middle">3</text>
+<rect x="358" y="158" width="82" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="399.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">True</text>
+<text x="399" y="226" font-size="14" fill="#56635f" text-anchor="middle">4</text>
+<rect x="440" y="158" width="82" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="481.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">False</text>
+<text x="481" y="226" font-size="14" fill="#56635f" text-anchor="middle">5</text>
+<rect x="522" y="158" width="82" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="563.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">True</text>
+<text x="563" y="226" font-size="14" fill="#56635f" text-anchor="middle">6</text>
+<rect x="604" y="158" width="82" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="645.0" y="186.4" font-size="15" fill="#06231f" text-anchor="middle">False</text>
+<text x="645" y="226" font-size="14" fill="#56635f" text-anchor="middle">7</text>
+</svg>

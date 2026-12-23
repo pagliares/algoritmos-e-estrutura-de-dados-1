@@ -3,11 +3,467 @@ title: "1.4 Arrays"
 subtitle: "Capítulo 1 · Complexidade, arrays e memória"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [6](../aulas/aula-06/index.qmd) e [7](../aulas/aula-07/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [6](../aulas/aula-06/index.qmd) e [7](../aulas/aula-07/index.qmd).
 
-## O que vem nesta seção
+Numa lista do Python, `valores[0]` e `valores[900000]` levam praticamente o mesmo tempo. Já `valores.insert(0, x)` fica mais lento conforme a lista cresce, enquanto `valores.append(x)` continua rápido. As três operações parecem parecidas. Por que se comportam de formas tão diferentes?
 
-- Posições contíguas e acesso por índice
-- Visita, pesquisa, inserção e eliminação
-- Alocação dinâmica: como um array cresce
-- A `list` do Python por dentro
+A resposta está em como os elementos ficam na memória. A estrutura por trás da `list` é o **array**, a mais simples e a mais usada de todas.
+
+A seção tem duas partes, uma para cada aula. Na primeira, o array tem tamanho fixo. Na segunda, ele aprende a crescer.
+
+::: {.callout-note}
+## Array ou vetor?
+Em português, o array também é chamado de **vetor** ou **arranjo**. Neste livro, os três nomes querem dizer a mesma coisa.
+:::
+
+## Parte 1 · Arrays na memória
+
+### 1. O conceito
+
+Um **array** é uma sequência de elementos do mesmo tamanho, guardados em **posições vizinhas** da memória. Não há espaço entre um elemento e o próximo. Dizemos que as posições são **contíguas**.
+
+Isso permite calcular onde está qualquer elemento. Se o array começa no endereço `base` e cada elemento ocupa `t` bytes:
+
+> endereço do elemento i = base + i × t
+
+![Temperaturas de cinco dias em um array de inteiros de 8 bytes que começa no endereço 1000.](figuras/1-4-memoria-contigua.svg){fig-alt="Cinco posições vizinhas com os valores 18, 25, 21, 30 e 27, nos endereços 1000, 1008, 1016, 1024 e 1032. A posição 3 está destacada." width="90%"}
+
+O elemento de índice 3 está em 1000 + 3 × 8 = 1024. É uma multiplicação e uma soma, para qualquer índice e para qualquer tamanho de array. O acesso por índice é **O(1)**.
+
+A fórmula também explica por que os índices começam em 0. O índice diz **quantos elementos pular** a partir do início, e para chegar ao primeiro não se pula nenhum.
+
+A vizinhança que torna o acesso rápido tem um preço. Para inserir um elemento no meio, é preciso abrir espaço, deslocando os que vêm depois. Para eliminar um, é preciso fechar o buraco.
+
+#### Tamanho e capacidade
+
+Ao criar um array, reservamos um número fixo de posições. Essa é a **capacidade**. O número de posições ocupadas é o **tamanho**, que chamaremos de `n`. Os elementos ficam sempre nas posições 0 a n − 1, sem buracos.
+
+Nesta parte, usaremos uma lista do Python como se fosse um array de capacidade fixa: `None` marca as posições livres, e não vamos usar `append`, `insert` nem `pop`.
+
+### 2. Visualização
+
+Vamos inserir 25 na posição 1 de um array com `n = 4` e capacidade 5. Os elementos se movem **de trás para a frente**:
+
+![Inserção de 25 na posição 1.](figuras/1-4-insercao.svg){fig-alt="Cinco linhas mostram o array. O 40 é copiado para a posição 4, o 30 para a posição 3 e o 20 para a posição 2. Por fim, o 25 entra na posição 1." width="85%"}
+
+Foram três deslocamentos e uma escrita. Na linha em que o 40 anda, ele aparece duas vezes. Isso é normal: mover, em um array, é copiar para a posição seguinte e depois escrever por cima.
+
+Para experimentar com outros valores, abra o [VisuAlgo, em Array](https://visualgo.net/en/array), e use as operações de inserção e de eliminação. Antes de cada execução, diga quantos elementos vão se mover.
+
+### 3. Previsão do próximo passo {#sec-anote-1-4a}
+
+Anote no papel:
+
+1. Um array de inteiros de 4 bytes começa no endereço 2000. Em que endereço está o elemento de índice 6?
+2. No array `[10, 25, 20, 30, 40]`, quantos elementos se movem para eliminar o 10? E para eliminar o 40?
+3. O que acontece com `[10, 20, 30, 40, None]` se, na inserção de 25 na posição 1, os deslocamentos forem feitos **da frente para trás**, começando pelo 20?
+
+### 4. Implementação em Python
+
+#### Visita e pesquisa
+
+A visita vai de 0 a n − 1. As posições livres não entram:
+
+```python
+def visitar(v, n):
+    for i in range(n):
+        print(v[i])
+
+def pesquisar(v, n, alvo):
+    for i in range(n):
+        if v[i] == alvo:
+            return i
+    return -1
+```
+
+#### Inserção
+
+```python
+def inserir(v, n, pos, valor):
+    if n == len(v):
+        raise OverflowError("array cheio")
+    if not 0 <= pos <= n:
+        raise IndexError("posição inválida")
+    for i in range(n, pos, -1):
+        v[i] = v[i - 1]
+    v[pos] = valor
+    return n + 1
+```
+
+A repetição começa em `n`, a primeira posição livre, e desce até `pos + 1`. Cada posição recebe o valor da anterior. A função devolve o novo tamanho, porque `n` é um inteiro: mudá-lo dentro da função não mudaria o `n` de quem chamou, como vimos na [seção 1.3](1-3-memoria-e-referencias.qmd).
+
+#### Eliminação
+
+```python
+def eliminar(v, n, pos):
+    if not 0 <= pos < n:
+        raise IndexError("posição inválida")
+    valor = v[pos]
+    for i in range(pos, n - 1):
+        v[i] = v[i + 1]
+    v[n - 1] = None
+    return valor, n - 1
+```
+
+Agora o sentido é o contrário: a repetição vai da posição eliminada até o fim, e cada posição recebe o valor da seguinte. A última linha antes do `return` limpa a posição que sobrou.
+
+Compare as condições. Na inserção, `pos` pode ser igual a `n`, que significa inserir no fim. Na eliminação, não pode, porque não há elemento nessa posição.
+
+#### As duas em uso
+
+```python
+v = [10, 20, 30, 40, None]
+n = 4
+
+n = inserir(v, n, 1, 25)
+print(v, n)
+
+valor, n = eliminar(v, n, 0)
+print(valor, v, n)
+```
+
+```
+[10, 25, 20, 30, 40] 5
+10 [25, 20, 30, 40, None] 4
+```
+
+Acompanhe os deslocamentos da inserção [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20inserir%28v%2C%20n%2C%20pos%2C%20valor%29%3A%0A%20%20%20%20if%20n%20%3D%3D%20len%28v%29%3A%0A%20%20%20%20%20%20%20%20raise%20OverflowError%28%22array%20cheio%22%29%0A%20%20%20%20if%20not%200%20%3C%3D%20pos%20%3C%3D%20n%3A%0A%20%20%20%20%20%20%20%20raise%20IndexError%28%22posi%C3%A7%C3%A3o%20inv%C3%A1lida%22%29%0A%20%20%20%20for%20i%20in%20range%28n%2C%20pos%2C%20-1%29%3A%0A%20%20%20%20%20%20%20%20v%5Bi%5D%20%3D%20v%5Bi%20-%201%5D%0A%20%20%20%20v%5Bpos%5D%20%3D%20valor%0A%20%20%20%20return%20n%20%2B%201%0A%0Av%20%3D%20%5B10%2C%2020%2C%2030%2C%2040%2C%20None%5D%0An%20%3D%204%0An%20%3D%20inserir%28v%2C%20n%2C%201%2C%2025%29%0Aprint%28v%2C%20n%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+Os casos que mais quebram um array são as pontas: posição 0, última posição, array vazio e array cheio. A própria `list` serve de gabarito:
+
+```python
+import random
+
+random.seed(42)
+capacidade = 8
+for _ in range(200):
+    v, n, gabarito = [None] * capacidade, 0, []
+    for _ in range(40):
+        if n < capacidade and random.random() < 0.6:
+            pos = random.randint(0, n)
+            valor = random.randrange(100)
+            n = inserir(v, n, pos, valor)
+            gabarito.insert(pos, valor)
+        elif n > 0:
+            pos = random.randrange(n)
+            valor, n = eliminar(v, n, pos)
+            assert valor == gabarito.pop(pos)
+        assert v[:n] == gabarito and len(gabarito) == n
+        assert v[n:] == [None] * (capacidade - n)
+
+print("200 sequências corretas")
+```
+
+```
+200 sequências corretas
+```
+
+Falta testar os erros. A inserção num array cheio deve ser recusada:
+
+```python
+inserir([1, 2, 3], 3, 0, 9)
+```
+
+```
+OverflowError: array cheio
+```
+
+#### Quanto custa
+
+Inserir na posição `pos` desloca n − pos elementos. Eliminar desloca n − 1 − pos. O pior caso das duas é a posição 0, em que todos os outros se movem:
+
+| Operação | Pior caso | Por quê |
+|---|:-:|---|
+| Acessar ou alterar pelo índice | O(1) | calcula o endereço |
+| Visitar todos | O(n) | passa uma vez por elemento |
+| Pesquisar um valor | O(n) | pode comparar com todos |
+| Inserir ou eliminar no fim | O(1) | nada se desloca |
+| Inserir ou eliminar no início ou no meio | O(n) | desloca os que vêm depois |
+
+: {tbl-colwidths="[42,16,42]"}
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-1-4a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Em 2000 + 6 × 4 = 2024.
+2. Para eliminar o 10, os quatro outros se movem. Para eliminar o 40, nenhum.
+3. O 20 é copiado para a posição 2 e apaga o 30. Depois, o 20 é copiado para a posição 3 e apaga o 40, e assim por diante. O resultado, depois de inserir o 25, é `[10, 25, 20, 20, 20]`. Por isso a inserção começa pelo fim.
+:::
+
+## Parte 2 · Arrays dinâmicos
+
+### 1. O conceito
+
+O array da Parte 1 tem um limite: quando enche, a inserção falha. Por que não aumentar a capacidade? Porque a memória logo depois do array pode estar ocupada por outros dados, e os elementos precisam continuar vizinhos.
+
+A saída é a **alocação dinâmica**. Quando o array está cheio:
+
+1. alocamos um array novo, maior;
+2. copiamos os elementos para ele;
+3. passamos a usar o novo e liberamos o antigo.
+
+Um array que faz isso sozinho se chama **array dinâmico**. A `list` do Python é um deles.
+
+A cópia custa O(n), então não queremos copiar a toda hora. A decisão importante é **quanto** crescer. Vamos comparar duas estratégias: aumentar uma posição por vez ou dobrar a capacidade.
+
+### 2. Visualização
+
+![Inserção do quinto elemento quando a capacidade dobra.](figuras/1-4-array-dinamico.svg){fig-alt="Um array cheio com 7, 2, 9 e 4 é copiado para um array de oito posições, que recebe também o valor 1 e fica com três posições livres." width="85%"}
+
+Acompanhe seis inserções no fim, a partir de um array vazio, com a capacidade dobrando:
+
+| Inserção | Capacidade antes | Cópias | Capacidade depois |
+|:-:|:-:|:-:|:-:|
+| 1ª | 0 | 0 | 1 |
+| 2ª | 1 | 1 | 2 |
+| 3ª | 2 | 2 | 4 |
+| 4ª | 4 | 0 | 4 |
+| 5ª | 4 | 4 | 8 |
+| 6ª | 8 | 0 | 8 |
+
+A maioria das inserções não copia nada. De vez em quando, uma delas copia tudo.
+
+### 3. Previsão do próximo passo {#sec-anote-1-4b}
+
+Continue a tabela no papel:
+
+1. Quais são as próximas inserções que vão exigir cópia? Quantos elementos cada uma copia?
+2. Quantas cópias são feitas ao todo para inserir 16 elementos, dobrando a capacidade?
+3. E se a capacidade aumentar só uma posição por vez, quantas cópias são feitas para os mesmos 16 elementos?
+
+### 4. Implementação em Python
+
+A função insere no fim e, se for preciso, troca o array por um maior. Ela devolve o array, porque ele pode ser outro, e o novo tamanho:
+
+```python
+def acrescentar(v, n, valor):
+    if n == len(v):
+        novo = [None] * max(1, 2 * len(v))
+        for i in range(n):
+            novo[i] = v[i]
+        v = novo
+    v[n] = valor
+    return v, n + 1
+```
+
+O `max(1, ...)` cuida do array vazio, pois o dobro de zero é zero. Depois de `v = novo`, ninguém dentro da função se refere mais ao array antigo. Quando quem chamou também trocar a sua referência, o Python libera a memória dele.
+
+```python
+v, n = [], 0
+for valor in [7, 2, 9, 4, 1]:
+    v, n = acrescentar(v, n, valor)
+    print(n, len(v), v)
+```
+
+```
+1 1 [7]
+2 2 [7, 2]
+3 4 [7, 2, 9, None]
+4 4 [7, 2, 9, 4]
+5 8 [7, 2, 9, 4, 1, None, None, None]
+```
+
+Veja o momento da troca [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20acrescentar%28v%2C%20n%2C%20valor%29%3A%0A%20%20%20%20if%20n%20%3D%3D%20len%28v%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20%5BNone%5D%20%2A%20max%281%2C%202%20%2A%20len%28v%29%29%0A%20%20%20%20%20%20%20%20for%20i%20in%20range%28n%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20novo%5Bi%5D%20%3D%20v%5Bi%5D%0A%20%20%20%20%20%20%20%20v%20%3D%20novo%0A%20%20%20%20v%5Bn%5D%20%3D%20valor%0A%20%20%20%20return%20v%2C%20n%20%2B%201%0A%0Av%2C%20n%20%3D%20%5B%5D%2C%200%0Afor%20valor%20in%20%5B7%2C%202%2C%209%2C%204%2C%201%5D%3A%0A%20%20%20%20v%2C%20n%20%3D%20acrescentar%28v%2C%20n%2C%20valor%29%0A%20%20%20%20print%28n%2C%20len%28v%29%2C%20v%29&mode=display&py=311).
+
+É incômodo carregar `v` e `n` de um lado para o outro. No [capítulo 4](4-1-classes-objetos-e-nos.qmd), vamos reunir os dois em um objeto.
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+```python
+for total in [0, 1, 2, 3, 4, 5, 100, 1000]:
+    v, n = [], 0
+    for valor in range(total):
+        v, n = acrescentar(v, n, valor)
+    assert n == total
+    assert v[:n] == list(range(total))
+    assert n <= len(v) <= max(1, 2 * n)
+
+print("tamanhos corretos")
+```
+
+```
+tamanhos corretos
+```
+
+O último `assert` confere o gasto de memória: a capacidade nunca passa do dobro do tamanho.
+
+#### Contar cópias
+
+```python
+def copias(total, crescer):
+    capacidade = feitas = 0
+    for n in range(total):
+        if n == capacidade:
+            feitas += n
+            capacidade = crescer(capacidade)
+    return feitas
+
+def mais_um(capacidade):
+    return capacidade + 1
+
+def dobro(capacidade):
+    return max(1, 2 * capacidade)
+
+for total in [16, 1000, 2000, 4000]:
+    print(total, copias(total, mais_um), copias(total, dobro))
+```
+
+| Inserções | Cópias, mais uma posição | Cópias, dobrando |
+|:-:|:-:|:-:|
+| 16 | 120 | 15 |
+| 1000 | 499500 | 1023 |
+| 2000 | 1999000 | 2047 |
+| 4000 | 7998000 | 4095 |
+
+Crescendo uma posição por vez, toda inserção copia tudo, e o total é n(n − 1)/2. É o mesmo O(n²) da portaria. Dobrando, o total é 1 + 2 + 4 + 8 + …, uma soma que nunca chega a 2n.
+
+#### Custo amortizado
+
+Uma inserção isolada pode custar O(n), quando há cópia. Mas n inserções seguidas custam, juntas, menos de 2n cópias e n escritas. Dividindo o total por n, cada inserção sai por um valor constante. Dizemos que a inserção no fim custa **O(1) amortizado**.
+
+Pense em um curso cobrado uma vez por semestre. O pagamento pesa no mês em que vence, mas podemos dividi-lo pelos meses e falar em custo mensal. As inserções baratas "pagam" pela cara que virá depois.
+
+O custo amortizado não é o caso médio. O caso médio depende de quais entradas são mais prováveis. O amortizado é uma garantia sobre a sequência inteira de operações, qualquer que seja a entrada.
+
+#### A `list` do Python por dentro
+
+A `list` é um array dinâmico **de referências**. As posições vizinhas não guardam os objetos, e sim onde cada um está:
+
+![Uma lista com um inteiro, um texto e um número decimal.](figuras/1-4-lista-python.svg){fig-alt="Três posições vizinhas da list guardam referências. Cada uma aponta para um objeto em outro lugar da memória: 18, Ana e 3.5." width="85%"}
+
+Como toda referência ocupa o mesmo espaço, a fórmula do endereço funciona mesmo com elementos de tipos diferentes. É assim que uma lista mistura números e textos e ainda tem acesso O(1).
+
+Podemos ver a capacidade mudar com `sys.getsizeof`, que informa os bytes ocupados pela lista, sem contar os objetos:
+
+```python
+import sys
+
+valores = []
+anterior = None
+for n in range(65):
+    tamanho = sys.getsizeof(valores)
+    if tamanho != anterior:
+        capacidade = (tamanho - sys.getsizeof([])) // 8
+        print(n, capacidade)
+        anterior = tamanho
+    valores.append(n)
+```
+
+| Elementos na lista | Capacidade |
+|:-:|:-:|
+| 0 | 0 |
+| 1 | 4 |
+| 5 | 8 |
+| 9 | 16 |
+| 17 | 24 |
+| 25 | 32 |
+| 33 | 40 |
+| 41 | 52 |
+| 53 | 64 |
+
+Os números são do CPython 3.13 em um computador de 64 bits, em que cada referência ocupa 8 bytes. Outras versões podem crescer de outra forma. Para listas grandes, o CPython não dobra: ele reserva cerca de 12,5% a mais. Isso gasta menos memória e, como o aumento continua proporcional ao tamanho, o `append` ainda é O(1) amortizado.
+
+Agora dá para explicar o custo das operações da `list`:
+
+| Operação | Custo | Por quê |
+|---|:-:|---|
+| `v[i]` | O(1) | calcula o endereço |
+| `v.append(x)` | O(1) amortizado | às vezes copia tudo |
+| `v.pop()` | O(1) amortizado | elimina no fim |
+| `v.insert(0, x)`, `v.pop(0)` | O(n) | desloca todos os elementos |
+| `x in v` | O(n) | pesquisa um a um |
+
+: {tbl-colwidths="[36,24,40]"}
+
+Para dados só numéricos, há arrays que guardam os próprios valores em posições vizinhas, sem referências. É o caso do módulo `array` e dos arrays do NumPy, que você vai usar muito no curso. Eles ocupam menos memória, mas todos os elementos precisam ser do mesmo tipo.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-1-4b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. A 9ª inserção copia 8 elementos, a 17ª copia 16, a 33ª copia 32, e assim por diante.
+2. São 15 cópias: 1 + 2 + 4 + 8.
+3. São 120 cópias: 1 + 2 + 3 + … + 15.
+:::
+
+## Pratique
+
+1. Escreva `eliminar_valor(v, n, alvo)`, que elimina a primeira ocorrência de um valor e devolve o novo tamanho. Se o valor não estiver no array, nada muda. Use as funções da Parte 1.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def eliminar_valor(v, n, alvo):
+    pos = pesquisar(v, n, alvo)
+    if pos == -1:
+        return n
+    _, n = eliminar(v, n, pos)
+    return n
+```
+
+O custo é O(n). A pesquisa olha os elementos até a posição do alvo, e a eliminação desloca os que vêm depois.
+:::
+
+2. Se a ordem dos elementos não importa, é possível eliminar um elemento de qualquer posição em O(1). Como?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Copie o último elemento para a posição eliminada e diminua o tamanho em um. Nada mais se desloca.
+
+```python
+def eliminar_sem_ordem(v, n, pos):
+    valor = v[pos]
+    v[pos] = v[n - 1]
+    v[n - 1] = None
+    return valor, n - 1
+```
+:::
+
+3. O código abaixo inverte uma lista. Qual é a ordem do custo? Reescreva-o para custar O(n).
+
+```python
+def invertida(valores):
+    resultado = []
+    for valor in valores:
+        resultado.insert(0, valor)
+    return resultado
+```
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O custo é O(n²), porque cada `insert(0, ...)` desloca tudo o que já está em `resultado`. Percorrendo a lista de trás para a frente, cada elemento é inserido no fim:
+
+```python
+def invertida(valores):
+    resultado = []
+    for i in range(len(valores) - 1, -1, -1):
+        resultado.append(valores[i])
+    return resultado
+```
+:::
+
+4. Na função `copias`, teste uma terceira estratégia: aumentar a capacidade em 100 posições. O total cresce como n ou como n²?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Cresce como n². As cópias acontecem a cada 100 inserções, e o total é 100 + 200 + 300 + …, cerca de n²/200. A constante fica menor, mas a ordem não muda. Para o custo ser O(1) amortizado, o aumento precisa ser proporcional ao tamanho.
+:::
+
+## Resumo
+
+- Um array guarda elementos do mesmo tamanho em posições vizinhas. Por isso o acesso por índice é O(1).
+- Inserir ou eliminar no início ou no meio desloca elementos e custa O(n).
+- Um array dinâmico, quando enche, aloca outro maior e copia os elementos.
+- Aumentar a capacidade em proporção ao tamanho faz a inserção no fim custar O(1) amortizado.
+- A `list` do Python é um array dinâmico de referências.

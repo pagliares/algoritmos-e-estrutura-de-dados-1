@@ -12,6 +12,7 @@
 #show heading.where(level: 1): set block(below: 1.2em)
 #show heading.where(level: 2): set text(size: 1.25em)
 #show heading.where(level: 2): set block(above: 2em, below: 1em)
+#show heading.where(level: 3): set text(size: 1.12em)
 #show heading.where(level: 3): set block(above: 1.6em, below: 0.8em)
 #show heading.where(level: 4): set block(above: 1.4em, below: 0.7em)
 #show table: set par(justify: false)

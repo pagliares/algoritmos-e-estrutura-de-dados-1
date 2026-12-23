@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Com o array cheio, um array de capacidade 8 recebe os 4 elementos e depois o novo</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="720" height="300" rx="10" fill="#f4faf7"/>
+<text x="30" y="34" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">cheio: tamanho 4, capacidade 4</text>
+<rect x="30" y="48" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="61.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<line x1="61.0" y1="98" x2="61.0" y2="166" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="92" y="48" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="123.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<line x1="123.0" y1="98" x2="123.0" y2="166" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="154" y="48" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="185.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<line x1="185.0" y1="98" x2="185.0" y2="166" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="216" y="48" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="247.0" y="77.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<line x1="247.0" y1="98" x2="247.0" y2="166" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<text x="300" y="138" font-size="14" fill="#56635f" text-anchor="start">4 cópias</text>
+<rect x="30" y="172" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="61.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="92" y="172" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="123.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="154" y="172" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="185.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="216" y="172" width="62" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="247.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<rect x="278" y="172" width="62" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="309.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle">1</text>
+<rect x="340" y="172" width="62" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="371.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<rect x="402" y="172" width="62" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="433.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<rect x="464" y="172" width="62" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="495.0" y="201.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="433.0" y="242" font-size="14" fill="#56635f" text-anchor="middle">livres</text>
+<text x="30" y="276" font-size="15" fill="#06231f" text-anchor="start" font-weight="bold">novo: tamanho 5, capacidade 8</text>
+</svg>

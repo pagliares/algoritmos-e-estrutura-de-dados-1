@@ -1,0 +1,279 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 05 · Memória, referências e ponteiros"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Memória, referências e ponteiros {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 05
+:::
+
+::: {.secao-livro}
+Livro · seção 1.3
+:::
+
+## Roteiro da aula
+
+- Endereços e ponteiros
+- Nomes, objetos e referências em Python
+- Objetos mutáveis e imutáveis
+- Alocação e liberação de memória
+- Cópia rasa e cópia profunda
+
+::: {.notes}
+Sugestão de tempo: abertura e conceitos, 35 min; desenho e previsão, 25 min; cópias no laboratório, 30 min; fechamento, 10 min.
+:::
+
+## O que este código imprime?
+
+```python
+vendas = [120, 80, 95]
+seguranca = vendas
+vendas[1] = 800
+print(seguranca)
+```
+
+Anote a sua resposta antes de avançar.
+
+## A cópia de segurança mudou junto
+
+```
+[120, 800, 95]
+```
+
+A linha `seguranca = vendas` **não copia nada**.
+
+Para entender o que ela faz, precisamos olhar para a memória.
+
+## Endereços e ponteiros
+
+- A memória é uma fileira de bytes, e cada byte tem um **endereço**.
+- Um **ponteiro** é uma variável cujo valor é um endereço.
+
+Em C, o programador trabalha com ponteiros diretamente:
+
+```c
+int x = 10;
+int *p = &x;   /* p guarda o endereço de x */
+*p = 20;       /* muda o valor que está nesse endereço */
+```
+
+Quanto vale `x` no fim?
+
+::: {.notes}
+Vale 20, embora o nome x não apareça na última linha.
+:::
+
+## Em Python: nomes e objetos
+
+- Todo valor é um **objeto** na memória.
+- Uma variável é um **nome** que se refere a um objeto.
+- Essa ligação é uma **referência**: um ponteiro que o Python administra.
+
+> A atribuição liga um nome a um objeto. Ela nunca copia o objeto.
+
+Dois nomes para o mesmo objeto: **aliasing**.
+
+## Visualização: nomes, objetos e setas
+
+```python
+a = [7, 2, 9]
+b = a
+c = a.copy()
+```
+
+![](../../livro/figuras/1-3-referencias.svg){fig-alt="Os nomes a e b apontam para a mesma lista. O nome c aponta para uma cópia." width="72%" fig-align="center"}
+
+O que muda no desenho com `b.append(5)`? [Confira no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=a%20%3D%20%5B7%2C%202%2C%209%5D%0Ab%20%3D%20a%0Ac%20%3D%20a.copy%28%29%0Ab.append%285%29%0Aprint%28a%29%0Aprint%28b%29%0Aprint%28c%29&mode=display&py=311).
+
+## `is` ou `==`?
+
+- `a is b`: os dois nomes se referem **ao mesmo objeto**?
+- `a == b`: os dois objetos têm **o mesmo valor**?
+
+```python
+print(b is a, b == a)   # True True
+print(c is a, c == a)   # False True
+```
+
+Para comparar valores, use `==`. Reserve o `is` para casos como `x is None`.
+
+`None` indica ausência de valor e faz o papel do ponteiro nulo de C.
+
+## Mutável ou imutável
+
+| Tipo de objeto | Exemplos | O que acontece ao "mudar" |
+|---|---|---|
+| Mutável | `list`, `dict`, `set` | o próprio objeto muda, e todos os nomes veem |
+| Imutável | `int`, `float`, `str`, `tuple` | o nome passa a apontar para outro objeto |
+
+```python
+x = 10
+y = x
+y = y + 1
+print(x, y)   # 10 11
+```
+
+## Alocação dinâmica de memória
+
+A memória é reservada **durante a execução**, conforme a necessidade.
+
+- **Em C:** o programador pede com `malloc` e devolve com `free`. Se esquecer de devolver, há vazamento.
+- **Em Python:** a devolução é automática. O CPython conta as referências e libera o objeto quando a contagem chega a zero.
+
+## Quando a lista é liberada?
+
+| Linha | Referências à lista `[7, 2, 9]` |
+|---|:-:|
+| `a = [7, 2, 9]` | 1 |
+| `b = a` | 2 |
+| `a = None` | 1 |
+| `del b` | 0: a memória é liberada |
+
+`del` apaga o **nome**, não o objeto.
+
+## Previsão: desenhe e anote {.codigo-compacto}
+
+:::: {.columns}
+::: {.column width="48%"}
+**Programa A**
+
+```python
+p = [1, 2]
+q = p
+q = q + [3]
+print(p, q)
+```
+
+**Programa B**
+
+```python
+p = [1, 2]
+q = p
+q += [3]
+print(p, q)
+```
+:::
+::: {.column width="52%"}
+**Programa C**
+
+```python
+def zerar(valores):
+    for i in range(len(valores)):
+        valores[i] = 0
+
+def trocar(valores):
+    valores = [9, 9, 9]
+
+notas = [8, 6, 7]
+trocar(notas)
+print(notas)
+zerar(notas)
+print(notas)
+```
+:::
+::::
+
+::: {.notes}
+Peça o desenho das setas, e não só a saída. Vale trocar os papéis entre as duplas antes de conferir.
+:::
+
+## Conferindo
+
+- **A:** `[1, 2] [1, 2, 3]`. O `+` cria uma lista nova.
+- **B:** `[1, 2, 3] [1, 2, 3]`. O `+=` altera a própria lista.
+- **C:** `[8, 6, 7]` e depois `[0, 0, 0]`. `trocar` só religa o nome local, e `zerar` altera o objeto recebido.
+
+Ao chamar uma função, o parâmetro vira mais um nome para o mesmo objeto.
+
+## Copiar uma lista
+
+```python
+c1 = vendas.copy()
+c2 = vendas[:]
+c3 = list(vendas)
+```
+
+Por baixo, as três fazem isto:
+
+```python
+def copiar(valores):
+    nova = []
+    for valor in valores:
+        nova.append(valor)
+    return nova
+```
+
+A lista é nova, mas guarda **as mesmas referências**.
+
+## Cópia rasa
+
+`copia = turmas.copy()`, com `turmas = [[8, 6], [5, 9]]`:
+
+![](../../livro/figuras/1-3-copia-rasa.svg){fig-alt="As duas listas externas são diferentes, mas apontam para as mesmas listas internas." width="72%" fig-align="center"}
+
+O que acontece com `turmas` se fizermos `copia[0][0] = 0`? [Confira](https://pythontutor.com/visualize.html?via=ai#code=turmas%20%3D%20%5B%5B8%2C%206%5D%2C%20%5B5%2C%209%5D%5D%0Acopia%20%3D%20turmas.copy%28%29%0Acopia.append%28%5B10%5D%29%0Acopia%5B0%5D%5B0%5D%20%3D%200%0Aprint%28turmas%29%0Aprint%28copia%29&mode=display&py=311).
+
+## Copiar também o que está dentro
+
+```python
+def copiar_tabela(tabela):
+    nova = []
+    for linha in tabela:
+        nova.append(linha.copy())
+    return nova
+```
+
+- Resolve o caso de dois níveis.
+- Para qualquer número de níveis: `copy.deepcopy`.
+
+## No laboratório
+
+1. Implemente `copiar_tabela` e teste: valores iguais, objetos diferentes, original preservada.
+2. Descubra o que há de errado com esta tabela e corrija:
+
+```python
+tabela = [[0] * 2] * 3
+tabela[0][0] = 7
+print(tabela)
+```
+
+3. Escreva `dobrar_no_lugar(valores)`, que altera a lista, e `dobrados(valores)`, que devolve uma nova.
+
+::: {.notes}
+Na tabela, o * 3 repete a mesma referência. Correção: [[0] * 2 for _ in range(3)].
+:::
+
+## Quanto custa
+
+| Operação | Tempo | Por quê |
+|---|:-:|---|
+| `b = a` | O(1) | só cria uma referência |
+| `a is b` | O(1) | compara duas referências |
+| `a == b` | O(n) | pode comparar todos os elementos |
+| `a.copy()` | O(n) | copia n referências |
+| `copy.deepcopy(a)` | O(t) | copia os t elementos de todos os níveis |
+
+## Resumo
+
+- Ponteiro guarda um endereço. Referência é o ponteiro que o Python administra.
+- Atribuir não copia.
+- Uma mudança em um objeto mutável aparece em todos os seus nomes.
+- Cópia rasa duplica o nível externo. Cópia profunda duplica todos.
+
+**Para estudar:** [seção 1.3 do livro](../../livro/1-3-memoria-e-referencias.qmd).

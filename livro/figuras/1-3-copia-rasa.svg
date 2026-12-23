@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Na cópia rasa, as duas listas externas apontam para as mesmas listas internas</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="720" height="290" rx="10" fill="#f4faf7"/>
+<rect x="30" y="56" width="110" height="40" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="85.0" y="82.48" font-size="18" fill="#06231f" text-anchor="middle">turmas</text>
+<line x1="140" y1="76" x2="214" y2="76" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="220" y="53" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="250.0" y="82.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="250" cy="76" r="4.5" fill="#0f6b57"/>
+<rect x="280" y="53" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="310.0" y="82.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="310" cy="76" r="4.5" fill="#0f6b57"/>
+<rect x="30" y="184" width="110" height="40" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="85.0" y="210.48" font-size="18" fill="#06231f" text-anchor="middle">copia</text>
+<line x1="140" y1="204" x2="214" y2="204" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="220" y="181" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="250.0" y="210.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="250" cy="204" r="4.5" fill="#0f6b57"/>
+<rect x="280" y="181" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="310.0" y="210.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="310" cy="204" r="4.5" fill="#0f6b57"/>
+<rect x="500" y="36" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="536.0" y="65.48" font-size="18" fill="#06231f" text-anchor="middle">8</text>
+<rect x="572" y="36" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="608.0" y="65.48" font-size="18" fill="#06231f" text-anchor="middle">6</text>
+<rect x="500" y="204" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="536.0" y="233.48" font-size="18" fill="#06231f" text-anchor="middle">5</text>
+<rect x="572" y="204" width="72" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="608.0" y="233.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<path d="M250 76 C 300 20, 400 40, 494 52" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M310 76 C 380 80, 420 190, 494 219" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M250 204 C 300 120, 410 110, 494 67" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M310 204 C 380 215, 420 235, 494 233" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<text x="280" y="268" font-size="13" fill="#56635f" text-anchor="middle">duas listas externas</text>
+<text x="572" y="276" font-size="13" fill="#56635f" text-anchor="middle">listas internas compartilhadas</text>
+</svg>
