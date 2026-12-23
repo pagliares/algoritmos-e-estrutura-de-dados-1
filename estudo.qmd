@@ -6,7 +6,7 @@ title: "Estudo em casa"
 
 Cada semana tem duas aulas de 1h40, ou 3h20 em sala. Fora da sala, reserve **no mínimo o mesmo tempo: 3h20 por semana**. Esse estudo pode ser a leitura do [livro](livro/index.qmd) ou a prática de Python. A página da aula de cada semana traz, em **Estudo da semana**, as atividades e o tempo estimado de cada uma.
 
-Nas semanas de prova, as 3h20 vão para a revisão. Nas semanas de exercício ou de projeto, vão para esse trabalho.
+Nas semanas de prova, as 3h20 vão para a revisão. Nas semanas de projeto, vão para esse trabalho.
 
 Os tempos são estimativas. Se uma atividade levar muito mais do que o previsto, anote onde travou e leve a dúvida para a aula. Isso me ajuda a ajustar o planejamento.
 

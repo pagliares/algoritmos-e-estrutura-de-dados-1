@@ -2,7 +2,7 @@
 title: "Projeto final"
 ---
 
-O projeto final encerra o semestre: você usa as estruturas de dados da disciplina para resolver um problema e apresenta a solução à turma.
+O projeto final encerra o semestre: você usa as estruturas de dados da disciplina para resolver um problema e apresenta a solução à turma. Vale **10% da nota** (ver [Avaliação](../avaliacao.qmd)).
 
 ::: {.callout-note}
 Em definição. Publicarei aqui o enunciado, as etapas, o tamanho dos grupos e os critérios de avaliação.

@@ -28,7 +28,7 @@ aulas/aula-NN/
   index.qmd               página da aula: conteúdo, materiais, entregas, estudo da semana
   slides.qmd              slides em Quarto (reveal.js), quando houver
   notebook.ipynb          notebook da aula, quando houver
-exercicios/               enunciados dos exercícios
+exercicios/               página dos exercícios (sem nota)
 projeto/                  enunciado do projeto final
 recursos/                 estilos do site e dos slides, capa e fundos
 scripts/                  geração da capa, dos fundos e dos slides em PDF

@@ -103,9 +103,22 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 **Em avaliação.** Mesma regra das outras disciplinas: no mínimo 3h20 por semana, com o plano nas seções **Estudo da semana**. São 17 semanas com aula.
 
+## 2026-12-23 · Aula em 8/12
+
+**Decidido.** Haverá aula na quarta 8/12 (aula 32, revisão para a Prova 2), como reposição de segunda, mesmo sendo feriado municipal em Varginha. Resolve a pendência da entrada "Datas das aulas", e as 36 datas ficam valendo.
+
+## 2026-12-23 · Unidades e cronograma confirmados
+
+**Decidido.** Valem as seis unidades, o cronograma das 36 aulas e as apresentações do projeto final nas aulas 34 e 35. Substitui a situação "em avaliação" da entrada "Unidades, cronograma e capítulos".
+
+## 2026-12-23 · Avaliação
+
+**Decidido.** Nota final = 0,45 × Prova 1 (aula 20) + 0,45 × Prova 2 (aula 33) + 0,10 × Projeto final (aulas 34 e 35).
+
+- Os exercícios não valem nota. Ficam no fim dos capítulos do livro e no Estudo da semana.
+
 ## 2026-12-23 · Pendências
 
-- Pesos da avaliação, Prova Especial e recuperação.
-- Quantidade, temas e datas dos exercícios.
+- Prova Especial e recuperação.
 - Enunciado do projeto final e semanas de preparação, que não podem ficar só na semana 17, a da Prova 2.
 - Programa de ensino em PDF e mapa de progresso, que existem no site de Introdução à Ciência de Dados e dependem dos itens acima.
