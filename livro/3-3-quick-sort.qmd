@@ -1,14 +1,14 @@
 ---
-title: "9. Quick sort"
-subtitle: "Unidade 3 · Ordenação"
+title: "3.3 Quick sort"
+subtitle: "Capítulo 3 · Ordenação"
 css: ../simuladores/quick-sort.css
 ---
 
-[Em construção]{.selo .selo-construcao} Este capítulo acompanha a aula [17](../aulas/aula-17/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [17](../aulas/aula-17/index.qmd).
 
-O merge sort do [capítulo 8](08-merge-sort.qmd) divide o vetor ao meio sem olhar os valores e faz o trabalho pesado na volta, ao intercalar. Para isso, ele precisa de um vetor auxiliar. O quick sort inverte a ordem: compara e troca os elementos **antes** de dividir e, quando as chamadas recursivas terminam, não há nada para juntar. Tudo acontece dentro do próprio vetor.
+O merge sort da [seção 3.2](3-2-merge-sort.qmd) divide o vetor ao meio sem olhar os valores e faz o trabalho pesado na volta, ao intercalar. Para isso, ele precisa de um vetor auxiliar. O quick sort inverte a ordem: compara e troca os elementos **antes** de dividir e, quando as chamadas recursivas terminam, não há nada para juntar. Tudo acontece dentro do próprio vetor.
 
-O capítulo tem cinco etapas: conceito, visualização, previsão, implementação e testes com análise de complexidade. Tenha papel e lápis por perto, porque na terceira etapa você vai anotar previsões e, na quinta, conferir.
+A seção tem cinco etapas: conceito, visualização, previsão, implementação e testes com análise de complexidade. Tenha papel e lápis por perto, porque na terceira etapa você vai anotar previsões e, na quinta, conferir.
 
 ## 1. O conceito
 
@@ -41,6 +41,7 @@ Existem outras formas de fazer a partição. Esta, com o pivô no fim do interva
 
 ## 2. Visualização
 
+::: {.content-visible when-format="html"}
 Acompanhe a ordenação do mesmo vetor. Use **Avançar** para ir passo a passo ou **Reproduzir** para ver a sequência. Repare em dois momentos: quando `i` avança e quando o pivô chega à posição definitiva.
 
 ```{=html}
@@ -50,6 +51,35 @@ Acompanhe a ordenação do mesmo vetor. Use **Avançar** para ir passo a passo o
 ```
 
 O simulador não mostra as chamadas para intervalos com zero ou um elemento, porque elas terminam sem fazer nada.
+:::
+
+::: {.content-visible when-format="typst"}
+Acompanhe a primeira partição do mesmo vetor, com o pivô 5. A coluna `i` mostra o valor do índice depois do passo.
+
+| `j` | Comparação | O que acontece | `i` | Vetor |
+|:-:|:-:|---|:-:|---|
+| 0 | 7 ≤ 5? Não | nada muda | 0 | `[7, 2, 9, 4, 1, 5]` |
+| 1 | 2 ≤ 5? Sim | troca `v[0]` com `v[1]` | 1 | `[2, 7, 9, 4, 1, 5]` |
+| 2 | 9 ≤ 5? Não | nada muda | 1 | `[2, 7, 9, 4, 1, 5]` |
+| 3 | 4 ≤ 5? Sim | troca `v[1]` com `v[3]` | 2 | `[2, 4, 9, 7, 1, 5]` |
+| 4 | 1 ≤ 5? Sim | troca `v[2]` com `v[4]` | 3 | `[2, 4, 1, 7, 9, 5]` |
+| fim | | o pivô troca com `v[3]` | 3 | `[2, 4, 1, 5, 9, 7]` |
+
+: {tbl-colwidths="[8,20,32,8,32]"}
+
+Depois, o quick sort repete a partição em cada lado, até o vetor ficar ordenado:
+
+| Intervalo | Pivô | Posição final do pivô | Vetor depois da partição |
+|:-:|:-:|:-:|---|
+| 0 a 5 | 5 | 3 | `[2, 4, 1, 5, 9, 7]` |
+| 0 a 2 | 1 | 0 | `[1, 4, 2, 5, 9, 7]` |
+| 1 a 2 | 2 | 1 | `[1, 2, 4, 5, 9, 7]` |
+| 4 a 5 | 7 | 4 | `[1, 2, 4, 5, 7, 9]` |
+
+: {tbl-colwidths="[16,12,30,42]"}
+
+As chamadas para intervalos com zero ou um elemento não aparecem, porque terminam sem fazer nada. Para ver a ordenação passo a passo, abra o [simulador no site](../simuladores/quick-sort.html?vetor=7,2,9,4,1,5&previsao=nao).
+:::
 
 ## 3. Previsão do próximo passo
 
@@ -63,6 +93,7 @@ Anote as suas respostas antes de usar o próximo simulador. Você vai conferir n
 
 ### Depois, no simulador
 
+::: {.content-visible when-format="html"}
 Agora o simulador só avança depois que você responder. São três tipos de pergunta: qual é a próxima operação, como fica o vetor e qual intervalo vem a seguir. Se errar, leia a explicação antes de continuar. No fim, você pode rever os passos que errou.
 
 ```{=html}
@@ -71,6 +102,13 @@ Agora o simulador só avança depois que você responder. São três tipos de pe
 </div>
 <script src="../simuladores/quick-sort.js"></script>
 ```
+:::
+
+::: {.content-visible when-format="typst"}
+Esta etapa é interativa e fica no site: abra o [simulador com previsão](../simuladores/quick-sort.html?vetor=6,3,8,1,9,2,7,5&previsao=passo). Ele só avança depois que você responder qual é a próxima operação, como fica o vetor ou qual intervalo vem a seguir.
+
+Sem internet, faça no papel a primeira partição de `[6, 3, 8, 1, 9, 2, 7, 5]`, com uma tabela como a da etapa 2. Antes de preencher cada linha, preveja se haverá troca.
+:::
 
 ## 4. Implementação em Python
 

@@ -9,7 +9,7 @@ Percorrer uma sequência; sentinela; melhor caso, pior caso e caso médio.
 
 ## Materiais
 
-- Livro: [capítulo 6, Pesquisa sequencial e pesquisa binária](../../livro/06-pesquisa.qmd)
+- Livro: [seção 2.2, Pesquisa sequencial e pesquisa binária](../../livro/2-2-pesquisa.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,9 +22,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Terminar o [capítulo 5](../../livro/05-recursao.qmd) do livro | 40 min |
+| Terminar a [seção 2.1](../../livro/2-1-recursao.qmd) do livro | 40 min |
 | Reescrever com repetição duas das funções recursivas da semana 4 | 50 min |
-| Ler o [capítulo 6](../../livro/06-pesquisa.qmd) do livro, a parte de pesquisa sequencial | 30 min |
+| Ler a [seção 2.2](../../livro/2-2-pesquisa.qmd) do livro, a parte de pesquisa sequencial | 30 min |
 | Implementar a pesquisa sequencial e contar as comparações em cada caso | 1h |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

@@ -9,7 +9,7 @@ Selecionar o menor elemento; contagem de comparações e de trocas.
 
 ## Materiais
 
-- Livro: [capítulo 7, Bubble, selection e insertion sort](../../livro/07-ordenacao-simples.qmd)
+- Livro: [seção 3.1, Bubble, selection e insertion sort](../../livro/3-1-ordenacao-simples.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

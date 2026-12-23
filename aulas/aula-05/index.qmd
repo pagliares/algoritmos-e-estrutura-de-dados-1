@@ -9,7 +9,7 @@ Endereços de memória; ponteiros; nomes e referências em Python; objetos mutá
 
 ## Materiais
 
-- Livro: [capítulo 3, Memória, referências e ponteiros](../../livro/03-memoria-e-referencias.qmd)
+- Livro: [seção 1.3, Memória, referências e ponteiros](../../livro/1-3-memoria-e-referencias.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

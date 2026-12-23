@@ -1,0 +1,12 @@
+---
+title: "3.4 Ordenação na prática"
+subtitle: "Capítulo 3 · Ordenação"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [18](../aulas/aula-18/index.qmd).
+
+## O que vem nesta seção
+
+- Comparação dos algoritmos vistos
+- `sorted`, `sort` e ordenação por chave
+- Medir em vez de supor

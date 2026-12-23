@@ -9,7 +9,7 @@ Por que há colisões; uma lista em cada posição; eliminação.
 
 ## Materiais
 
-- Livro: [capítulo 18, Colisões](../../livro/18-colisoes.qmd)
+- Livro: [seção 6.2, Colisões](../../livro/6-2-colisoes.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

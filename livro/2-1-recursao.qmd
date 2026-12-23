@@ -1,0 +1,13 @@
+---
+title: "2.1 Recursão"
+subtitle: "Capítulo 2 · Recursão e pesquisa"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [8](../aulas/aula-08/index.qmd) e [9](../aulas/aula-09/index.qmd).
+
+## O que vem nesta seção
+
+- Caso base e passo recursivo
+- A pilha de chamadas
+- Custo de funções recursivas
+- Recursão ou repetição?

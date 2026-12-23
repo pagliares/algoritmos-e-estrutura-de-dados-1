@@ -1,0 +1,12 @@
+---
+title: "3.2 Merge sort"
+subtitle: "Capítulo 3 · Ordenação"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [15](../aulas/aula-15/index.qmd) e [16](../aulas/aula-16/index.qmd).
+
+## O que vem nesta seção
+
+- Dividir para conquistar
+- Intercalar duas sequências ordenadas
+- Implementação, custo e memória auxiliar

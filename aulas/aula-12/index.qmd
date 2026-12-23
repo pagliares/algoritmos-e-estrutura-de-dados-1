@@ -9,7 +9,7 @@ O problema da ordenação; trocas entre vizinhos; parada antecipada; algoritmos 
 
 ## Materiais
 
-- Livro: [capítulo 7, Bubble, selection e insertion sort](../../livro/07-ordenacao-simples.qmd)
+- Livro: [seção 3.1, Bubble, selection e insertion sort](../../livro/3-1-ordenacao-simples.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,9 +22,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Terminar o [capítulo 6](../../livro/06-pesquisa.qmd) do livro | 40 min |
+| Terminar a [seção 2.2](../../livro/2-2-pesquisa.qmd) do livro | 40 min |
 | Implementar a pesquisa binária nas versões iterativa e recursiva e testar os casos extremos | 1h10 |
-| Ler o [capítulo 7](../../livro/07-ordenacao-simples.qmd) do livro, a parte do bubble sort | 30 min |
+| Ler a [seção 3.1](../../livro/3-1-ordenacao-simples.qmd) do livro, a parte do bubble sort | 30 min |
 | Implementar o bubble sort com parada antecipada | 40 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

@@ -1,0 +1,12 @@
+---
+title: "5.3 Deques"
+subtitle: "Capítulo 5 · Pilhas e filas"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
+
+## O que vem nesta seção
+
+- Operações nas duas pontas
+- `collections.deque`
+- Como escolher entre pilha, fila e deque

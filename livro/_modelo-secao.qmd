@@ -1,11 +1,11 @@
 ---
-title: "N. Título do capítulo"
-subtitle: "Unidade N · Nome da unidade"
+title: "N.M Título da seção"
+subtitle: "Capítulo N · Nome do capítulo"
 ---
 
-[Em construção]{.selo .selo-construcao} Este capítulo acompanha as aulas [X](../aulas/aula-0X/index.qmd) e [Y](../aulas/aula-0Y/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [X](../aulas/aula-0X/index.qmd) e [Y](../aulas/aula-0Y/index.qmd).
 
-Um parágrafo com o problema que motiva o capítulo, de preferência com dados reais.
+Um parágrafo com o problema que motiva a seção, de preferência com dados reais.
 
 ## Primeira ideia
 
@@ -34,4 +34,4 @@ Texto da resposta.
 
 ## Resumo
 
-- Uma frase por ideia do capítulo.
+- Uma frase por ideia da seção.

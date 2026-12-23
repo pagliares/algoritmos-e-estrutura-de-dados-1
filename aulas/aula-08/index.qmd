@@ -9,7 +9,7 @@ Funções que chamam a si mesmas; caso base e passo recursivo; a pilha de chamad
 
 ## Materiais
 
-- Livro: [capítulo 5, Recursão](../../livro/05-recursao.qmd)
+- Livro: [seção 2.1, Recursão](../../livro/2-1-recursao.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,9 +22,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Terminar o [capítulo 4](../../livro/04-arrays.qmd) do livro | 30 min |
+| Terminar a [seção 1.4](../../livro/1-4-arrays.qmd) do livro | 30 min |
 | Implementar um array dinâmico que dobra de capacidade | 1h |
-| Ler o [capítulo 5](../../livro/05-recursao.qmd) do livro, até a pilha de chamadas | 40 min |
+| Ler a [seção 2.1](../../livro/2-1-recursao.qmd) do livro, até a pilha de chamadas | 40 min |
 | Escrever três funções recursivas e desenhar a pilha de chamadas de uma delas | 50 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

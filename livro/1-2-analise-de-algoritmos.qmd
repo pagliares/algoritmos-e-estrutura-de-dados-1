@@ -1,0 +1,13 @@
+---
+title: "1.2 Análise de algoritmos"
+subtitle: "Capítulo 1 · Complexidade, arrays e memória"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [3](../aulas/aula-03/index.qmd) e [4](../aulas/aula-04/index.qmd).
+
+## O que vem nesta seção
+
+- Medir o tempo e contar operações
+- Melhor caso, pior caso e caso médio
+- Notação O: O(1), O(log n), O(n), O(n log n) e O(n²)
+- Custo de memória

@@ -1,0 +1,12 @@
+---
+title: "4.1 Classes, objetos e nós"
+subtitle: "Capítulo 4 · Listas encadeadas"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
+
+## O que vem nesta seção
+
+- Revisão de classes e objetos
+- O nó: um dado e uma referência
+- Encadear nós à mão

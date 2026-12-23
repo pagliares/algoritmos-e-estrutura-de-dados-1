@@ -1,0 +1,13 @@
+---
+title: "4.2 Listas simplesmente encadeadas"
+subtitle: "Capítulo 4 · Listas encadeadas"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [22](../aulas/aula-22/index.qmd) e [23](../aulas/aula-23/index.qmd).
+
+## O que vem nesta seção
+
+- Visita e pesquisa
+- Inserção no início, no fim e em uma posição
+- Eliminação e casos especiais
+- Custo de cada operação
