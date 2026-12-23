@@ -29,9 +29,12 @@
   letter-spacing: 0.01em;
 }
 
-/* Foto do professor: menor, apoiada na base da capa, à esquerda */
+/* Foto do professor: à esquerda, com o alto da cabeça na altura do título.
+   A posição parte do topo da capa, para ser igual nos modos claro e escuro e
+   à do site pessoal. Para mover a foto: top (altura) e left (distância da
+   borda esquerda). */
 #title-block-header.quarto-title-block .quarto-title-banner::after {
-  content: ""; position: absolute; left: 4%; bottom: 0; height: 66%;
+  content: ""; position: absolute; top: 2rem; left: calc(27% - 288px); height: 9.2rem;
   aspect-ratio: 1060 / 950;
   background: url("capa/professor.png") no-repeat left bottom / contain;
   pointer-events: none;
@@ -80,24 +83,21 @@ body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::be
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
 }
-body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::after {
+#title-block-header.quarto-title-block .quarto-title-banner::after {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
-/* Modo claro: o texto da capa é branco, então ela fica opaca atrás dele e só
-   se dissolve no branco abaixo do texto, numa faixa extra no pé da capa. */
+/* Modo claro: o texto da capa é branco, então ela fica opaca atrás dele e da
+   foto e só se dissolve no branco abaixo dos dois, numa faixa extra no pé da
+   capa. */
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner {
-  padding-bottom: 5.5rem;
+  --faixa-clara: 3.6rem;
+  padding-bottom: calc(2.4rem + var(--faixa-clara));
 }
 body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::before {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-}
-body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::after {
-  bottom: 3.6rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--faixa-clara) - 0.6rem), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--faixa-clara) - 0.6rem), transparent 100%);
 }
 
 /* Marcadores de texto que o professor ainda vai escrever. Remover a
