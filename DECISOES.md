@@ -166,6 +166,15 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - As ordenações alteram o próprio vetor, como o método `sort`. No merge sort, a versão com fatias foi preferida à versão com índices, por ser mais clara e ter a mesma ordem de custo.
 - A seção 3.4 inclui três assuntos fora da ementa, por serem comuns em Ciência de Dados: nomes com acento, dados que faltam e `sort_values` do pandas.
 
+## 2026-12-23 · Rascunho do capítulo 4
+
+**Em avaliação.** As seções 4.1 a 4.3 e os slides das aulas 21 a 24 seguem o formato dos capítulos anteriores. O capítulo não tem simulador próprio: a visualização usa figuras, tabelas e links para o Python Tutor e o VisuAlgo.
+
+- A revisão de orientação a objetos cabe na aula 21, sem mudar o cronograma. Ela transforma em classe o array dinâmico da seção 1.4 e se limita a atributos, métodos, `self` e métodos especiais. Herança fica de fora.
+- As classes se chamam `No`, `ListaEncadeada`, `NoDuplo`, `ListaDupla` e `ListaCircular`. Os capítulos 5 e 6 devem reaproveitar esses nomes e métodos.
+- A lista simples começa só com `inicio` e ganha a referência `fim` na análise de custo da aula 22. As filas do capítulo 5 dependem dela.
+- Depois da primeira versão de uma classe, o livro mostra só os métodos novos, com um comentário no lugar dos anteriores.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

@@ -1,0 +1,241 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 23 · Lista encadeada II: pesquisar e eliminar"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Lista encadeada II: pesquisar e eliminar {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 23
+:::
+
+::: {.secao-livro}
+Livro · seção 4.2
+:::
+
+## Roteiro da aula
+
+- Pesquisar
+- Inserir em uma posição
+- Eliminar um nó
+- Os casos especiais
+- Laboratório: completar e testar a lista
+
+::: {.notes}
+Sugestão de tempo: retomada, depois do recesso, 10 min; conceito e visualização, 25 min; previsão, 10 min; implementação e laboratório, 40 min; custo e resumo, 15 min.
+:::
+
+## Retomando
+
+A nossa lista guarda `inicio`, `fim` e `tamanho`.
+
+- Lista vazia: `inicio` e `fim` são `None`, e `tamanho` é 0.
+- Lista com elementos: `fim` é o último nó, e `fim.proximo` é `None`.
+- `tamanho` é o número de nós alcançados a partir de `inicio`.
+
+Toda operação nova precisa respeitar essas três regras.
+
+## Pesquisar
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def pesquisar(self, valor):
+        pos = 0
+        atual = self.inicio
+        while atual is not None:
+            if atual.dado == valor:
+                return pos
+            atual = atual.proximo
+            pos += 1
+        return -1
+```
+
+E se os dados estiverem em ordem, dá para usar a pesquisa binária?
+
+::: {.notes}
+Não compensa: ela depende de saltar para o meio em O(1), e aqui chegar ao meio exige passar por metade dos nós.
+:::
+
+## Visualização: inserir no meio
+
+![](../../livro/figuras/4-2-inserir-meio.svg){fig-alt="O nó novo 5 aponta para o 9 na etapa 1, e o 2 passa a apontar para o 5 na etapa 2." width="72%" fig-align="center"}
+
+Quem muda é o nó **anterior**. Por que a etapa 1 vem primeiro?
+
+## Implementação: inserir em uma posição {.codigo-compacto}
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def inserir(self, pos, dado):
+        if not 0 <= pos <= self.tamanho:
+            raise IndexError("posição inválida")
+        if pos == 0:
+            self.inserir_inicio(dado)
+        elif pos == self.tamanho:
+            self.inserir_fim(dado)
+        else:
+            anterior = self.inicio
+            for _ in range(pos - 1):
+                anterior = anterior.proximo
+            novo = No(dado)
+            novo.proximo = anterior.proximo
+            anterior.proximo = novo
+            self.tamanho += 1
+```
+
+Por que o `tamanho` só aparece no último ramo?
+
+::: {.notes}
+Nos outros dois ramos, o método chamado já atualiza o tamanho.
+:::
+
+## Visualização: eliminar
+
+![](../../livro/figuras/4-2-eliminar.svg){fig-alt="Na lista 7, 2, 9, 4, a referência do 2 passa por cima do 9 e aponta para o 4." width="76%" fig-align="center"}
+
+Um nó não sabe quem aponta para ele. Por isso andamos com **dois** nomes: `atual` e, um nó atrás, `anterior`.
+
+## Os casos especiais
+
+| Caso | O que ele tem de diferente |
+|---|---|
+| Lista vazia | não há nada para eliminar |
+| Valor ausente | a pesquisa chega a `None`, e nada muda |
+| Primeiro nó | não há anterior: quem muda é `inicio` |
+| Último nó | `fim` volta para o anterior |
+| Único nó | `inicio` e `fim` viram `None` |
+
+Faça essa lista **antes** de escrever qualquer operação.
+
+## Previsão: desenhe no papel
+
+Lista 7 → 2 → 9 → 4. Cada item parte da lista original.
+
+1. Quais referências mudam na eliminação do 7? E na do 4?
+2. E na inserção do 5 na posição 2?
+3. Um colega eliminou o 4 e esqueceu de atualizar `fim`. Depois chamou `inserir_fim(6)`. O que a visita mostra?
+4. Com a referência `fim`, eliminar o último nó custa O(1)?
+
+## Conferindo
+
+1. Do 7: só `inicio`. Do 4: o `proximo` do 9 e `fim`.
+2. O `proximo` do nó novo e o `proximo` do 2.
+3. 7, 2, 9. O 6 foi ligado a um nó que já não está na lista.
+4. Não. Quem muda é o **penúltimo**, e só se chega a ele andando.
+
+## Implementação: eliminar {.codigo-compacto}
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def eliminar(self, valor):
+        anterior = None
+        atual = self.inicio
+        while atual is not None and atual.dado != valor:
+            anterior = atual
+            atual = atual.proximo
+        if atual is None:
+            return False
+        if anterior is None:
+            self.inicio = atual.proximo
+        else:
+            anterior.proximo = atual.proximo
+        if atual is self.fim:
+            self.fim = anterior
+        self.tamanho -= 1
+        return True
+```
+
+Siga cada caso especial no código. [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20No%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%2C%20proximo%3DNone%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20proximo%0A%0Aclass%20ListaEncadeada%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20None%0A%20%20%20%20%20%20%20%20self.fim%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20inserir_fim%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20No%28dado%29%0A%20%20%20%20%20%20%20%20if%20self.fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.inicio%20%3D%20novo%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim.proximo%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.fim%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20eliminar%28self%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20anterior%20%3D%20None%0A%20%20%20%20%20%20%20%20atual%20%3D%20self.inicio%0A%20%20%20%20%20%20%20%20while%20atual%20is%20not%20None%20and%20atual.dado%20%21%3D%20valor%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20anterior%20%3D%20atual%0A%20%20%20%20%20%20%20%20%20%20%20%20atual%20%3D%20atual.proximo%0A%20%20%20%20%20%20%20%20if%20atual%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20%20%20%20%20if%20anterior%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.inicio%20%3D%20atual.proximo%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20anterior.proximo%20%3D%20atual.proximo%0A%20%20%20%20%20%20%20%20if%20atual%20is%20self.fim%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim%20%3D%20anterior%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20True%0A%0Alista%20%3D%20ListaEncadeada%28%29%0Afor%20valor%20in%20%5B7%2C%202%2C%209%2C%204%5D%3A%0A%20%20%20%20lista.inserir_fim%28valor%29%0Aprint%28lista.eliminar%289%29%29%0Aprint%28lista.eliminar%284%29%29%0Aprint%28lista.eliminar%288%29%29&mode=display&py=311).
+
+::: {.notes}
+No único nó, as duas coisas acontecem: inicio recebe atual.proximo, que é None, e fim recebe anterior, que também é None.
+:::
+
+## Eliminar no início
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def eliminar_inicio(self):
+        if self.inicio is None:
+            raise IndexError("lista vazia")
+        dado = self.inicio.dado
+        self.inicio = self.inicio.proximo
+        if self.inicio is None:
+            self.fim = None
+        self.tamanho -= 1
+        return dado
+```
+
+Sem laço: **O(1)**. Vamos usá-lo nas pilhas e nas filas.
+
+## Um teste que confere as regras
+
+```python
+def conferir(lista, gabarito):
+    assert lista.para_lista() == gabarito
+    assert len(lista) == len(gabarito)
+    if len(gabarito) == 0:
+        assert lista.inicio is None and lista.fim is None
+    else:
+        assert lista.fim.dado == gabarito[-1]
+        assert lista.fim.proximo is None
+```
+
+Comparar só os valores não basta: um `fim` errado só causa problema na **próxima** inserção.
+
+## No laboratório
+
+1. Complete a sua lista com `pesquisar`, `inserir`, `eliminar` e `eliminar_inicio`.
+2. Teste com operações sorteadas e com `conferir`. Use valores de 0 a 9, para haver repetições.
+3. Apague as linhas que atualizam `fim` em `eliminar`. O teste acusa?
+4. Escreva `eliminar_fim`. Quais são os casos especiais?
+5. **Desafio:** escreva `inverter()`, sem criar nós novos.
+
+::: {.notes}
+Soluções dos itens 4 e 5 nos exercícios 2 e 4 da seção 4.2.
+:::
+
+## Quanto custa
+
+| Operação | Pior caso | Por quê |
+|---|:-:|---|
+| Acessar a posição i | O(n) | segue i referências |
+| Pesquisar um valor | O(n) | compara nó a nó |
+| Inserir no início ou no fim | O(1) | número fixo de referências |
+| Inserir na posição i | O(n) | anda até o anterior |
+| Eliminar no início | O(1) | muda `inicio` |
+| Eliminar um valor | O(n) | pesquisa e muda uma referência |
+
+**Mudar** as referências é O(1). **Chegar** ao lugar costuma ser O(n).
+
+## Resumo
+
+- Para inserir ou eliminar no meio, quem muda é o nó anterior.
+- Os erros moram nas pontas: vazia, um nó, primeiro e último.
+- Eliminar no fim ainda custa O(n), porque um nó não conhece o anterior.
+
+E se conhecesse? É o assunto da próxima aula.
+
+**Para estudar:** [seção 4.2 do livro, Parte 2](../../livro/4-2-listas-encadeadas.qmd).

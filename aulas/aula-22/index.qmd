@@ -10,7 +10,8 @@ Lista simplesmente encadeada; visita aos nós; inserção no início e no fim.
 ## Materiais
 
 - Livro: [seção 4.2, Listas simplesmente encadeadas](../../livro/4-2-listas-encadeadas.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-22-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 
@@ -24,7 +25,7 @@ Nesta aula não há nada para me entregar.
 |---|:-:|
 | Ler a [seção 4.1](../../livro/4-1-classes-objetos-e-nos.qmd) do livro | 40 min |
 | Criar e encadear cinco nós à mão e desenhar o resultado | 30 min |
-| Ler a [seção 4.2](../../livro/4-2-listas-encadeadas.qmd) do livro, até a inserção | 40 min |
+| Ler a [seção 4.2](../../livro/4-2-listas-encadeadas.qmd) do livro, a Parte 1 | 40 min |
 | Implementar a lista com visita e inserção no início e no fim | 1h10 |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

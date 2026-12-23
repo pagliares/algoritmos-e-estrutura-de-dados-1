@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Eliminação do 2 em uma lista dupla: os dois vizinhos passam a apontar um para o outro</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="820" height="250" rx="10" fill="#f4faf7"/>
+<rect x="110" y="98" width="32" height="54" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="126.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<rect x="142" y="98" width="80" height="54" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="182.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="222" y="98" width="32" height="54" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="238.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="126" cy="136" r="4.5" fill="#0f6b57"/>
+<circle cx="238" cy="114" r="4.5" fill="#0f6b57"/>
+<rect x="330" y="98" width="32" height="54" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="346.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<rect x="362" y="98" width="80" height="54" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="402.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="442" y="98" width="32" height="54" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="458.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="346" cy="136" r="4.5" fill="#0f6b57"/>
+<circle cx="458" cy="114" r="4.5" fill="#0f6b57"/>
+<rect x="550" y="98" width="32" height="54" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="566.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<rect x="582" y="98" width="80" height="54" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="622.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="662" y="98" width="32" height="54" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="678.0" y="131.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="566" cy="136" r="4.5" fill="#0f6b57"/>
+<circle cx="678" cy="114" r="4.5" fill="#0f6b57"/>
+<line x1="126" y1="136" x2="74" y2="136" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<text x="68" y="141" font-size="15" fill="#56635f" text-anchor="end">None</text>
+<line x1="678" y1="114" x2="738" y2="114" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<text x="744" y="119" font-size="15" fill="#56635f" text-anchor="start">None</text>
+<path d="M238 114 C 290 30, 510 30, 566 95" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M566 136 C 510 225, 290 225, 238 155" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<text x="402" y="42" font-size="14" fill="#06231f" text-anchor="middle">no.anterior.proximo = no.proximo</text>
+<text x="402" y="228" font-size="14" fill="#06231f" text-anchor="middle">no.proximo.anterior = no.anterior</text>
+</svg>

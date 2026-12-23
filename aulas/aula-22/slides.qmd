@@ -1,0 +1,233 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 22 · Lista encadeada I: criar, visitar e inserir"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Lista encadeada I: criar, visitar e inserir {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 22
+:::
+
+::: {.secao-livro}
+Livro · seção 4.2
+:::
+
+## Roteiro da aula
+
+- O objeto lista: `inicio` e `tamanho`
+- Visitar os nós
+- Inserir no início e no fim
+- Laboratório: a sua lista encadeada
+- A referência `fim`
+
+::: {.notes}
+Sugestão de tempo: conceito e visualização, 25 min; previsão, 10 min; implementação e laboratório, 40 min; custo e referência fim, 20 min; resumo, 5 min.
+:::
+
+## Uma entrega a mais na rota
+
+Varginha → Elói Mendes → Paraguaçu → Alfenas
+
+Cada parada tem uma ficha, que diz qual é a próxima. Surge uma entrega em **Fama**, entre Paraguaçu e Alfenas.
+
+- Quantas fichas mudam?
+- E se a rota tivesse 4 mil paradas?
+- E se fosse um array?
+
+::: {.notes}
+Muda a ficha de Paraguaçu, e a ficha nova indica Alfenas. Em um array, tudo o que vem depois se desloca.
+:::
+
+## A lista encadeada
+
+Um objeto que guarda:
+
+- `inicio`: referência ao primeiro nó, ou `None` se a lista está vazia;
+- `tamanho`: o número de nós.
+
+Os outros nós são alcançados seguindo as referências.
+
+Cuidado com o nome: a `list` do Python **não** é encadeada. É um array dinâmico.
+
+## Visualização: inserir no início
+
+![](../../livro/figuras/4-2-inserir-inicio.svg){fig-alt="O nó novo 5 aponta para o primeiro nó, 7, e depois inicio passa a apontar para o 5." width="64%" fig-align="center"}
+
+## Inserir no fim da lista 7 → 2 → 9
+
+| Passo | `atual` está em | `atual.proximo` é `None`? | O que fazer |
+|:-:|:-:|:-:|---|
+| 1 | 7 | não | andar |
+| 2 | 2 | não | andar |
+| 3 | 9 | sim | ligar o 9 ao nó novo |
+
+**Caso especial:** na lista vazia não há último nó. Quem muda é `inicio`.
+
+Experimente no [VisuAlgo, em Linked List](https://visualgo.net/en/list). Antes de cada passo, diga qual referência vai mudar.
+
+## Previsão: desenhe no papel
+
+1. Uma lista vazia recebe 3, 5 e 8, sempre **no início**. O que a visita mostra?
+2. Em 7 → 2 → 9, fazemos primeiro `inicio = novo` e depois `novo.proximo = inicio`. O que acontece?
+3. O que mostra uma visita com `while atual.proximo is not None`? E na lista vazia?
+4. Com 1000 nós, por quantos passamos para inserir no início? E no fim?
+
+## Conferindo
+
+1. 8, 5, 3: a ordem se inverte.
+2. O nó novo aponta para **ele mesmo**. O resto da lista se perde.
+3. Só 7 e 2. Na lista vazia, `AttributeError`.
+4. No início, nenhum. No fim, os 1000.
+
+**Primeiro o nó novo aponta para a lista. Depois a lista aponta para o nó novo.**
+
+## Implementação: criar e inserir no início
+
+```python
+class ListaEncadeada:
+    def __init__(self):
+        self.inicio = None
+        self.tamanho = 0
+
+    def __len__(self):
+        return self.tamanho
+
+    def inserir_inicio(self, dado):
+        novo = No(dado)
+        novo.proximo = self.inicio
+        self.inicio = novo
+        self.tamanho += 1
+```
+
+Funciona com a lista vazia? Por quê?
+
+::: {.notes}
+Sim: o próximo do nó novo recebe None, que é o que o último nó deve ter.
+:::
+
+## Implementação: visitar {.codigo-compacto}
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def visitar(self):
+        atual = self.inicio
+        while atual is not None:
+            print(atual.dado)
+            atual = atual.proximo
+
+    def para_lista(self):
+        valores = []
+        atual = self.inicio
+        while atual is not None:
+            valores.append(atual.dado)
+            atual = atual.proximo
+        return valores
+```
+
+O laço para **depois** do último nó, porque todos precisam ser visitados.
+
+## Implementação: inserir no fim
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def inserir_fim(self, dado):
+        novo = No(dado)
+        if self.inicio is None:
+            self.inicio = novo
+        else:
+            atual = self.inicio
+            while atual.proximo is not None:
+                atual = atual.proximo
+            atual.proximo = novo
+        self.tamanho += 1
+```
+
+O laço para **no** último nó, porque é ele que muda. [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20No%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%2C%20proximo%3DNone%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20proximo%0A%0Aclass%20ListaEncadeada%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20inserir_inicio%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20No%28dado%29%0A%20%20%20%20%20%20%20%20novo.proximo%20%3D%20self.inicio%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20inserir_fim%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20No%28dado%29%0A%20%20%20%20%20%20%20%20if%20self.inicio%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.inicio%20%3D%20novo%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20atual%20%3D%20self.inicio%0A%20%20%20%20%20%20%20%20%20%20%20%20while%20atual.proximo%20is%20not%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20atual%20%3D%20atual.proximo%0A%20%20%20%20%20%20%20%20%20%20%20%20atual.proximo%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0Alista%20%3D%20ListaEncadeada%28%29%0Alista.inserir_inicio%282%29%0Alista.inserir_inicio%287%29%0Alista.inserir_fim%289%29&mode=display&py=311).
+
+## No laboratório
+
+1. Implemente a lista com `inserir_inicio`, `inserir_fim`, `visitar`, `para_lista` e `len`.
+2. Teste com 200 sequências sorteadas. Gabarito: uma `list`, com `insert(0, x)` e `append(x)`.
+3. Escreva `__str__`, para que `print(lista)` mostre `7 -> 2 -> 9 -> None`.
+4. Meça o tempo para montar listas de 1000, 2000 e 4000 nós só com `inserir_fim`.
+5. **Desafio:** faça `inserir_fim` custar O(1).
+
+::: {.notes}
+O item 5 é o próximo assunto. Deixe quem terminar antes tentar sozinho.
+:::
+
+## Quanto custa
+
+| Operação | Tempo | Por quê |
+|---|:-:|---|
+| `len(lista)` | O(1) | o tamanho está guardado |
+| Visitar todos | O(n) | uma vez por nó |
+| Inserir no início | O(1) | muda duas referências |
+| Inserir no fim | O(n) | anda até o último |
+
+Montar a lista só com inserções no fim: 0 + 1 + 2 + … = **O(n²)**.
+
+## Guardar também o fim {.codigo-compacto}
+
+```python
+class ListaEncadeada:
+    # ... no __init__, entra também self.fim = None
+
+    def inserir_inicio(self, dado):
+        novo = No(dado)
+        novo.proximo = self.inicio
+        self.inicio = novo
+        if self.fim is None:
+            self.fim = novo
+        self.tamanho += 1
+
+    def inserir_fim(self, dado):
+        novo = No(dado)
+        if self.fim is None:
+            self.inicio = novo
+        else:
+            self.fim.proximo = novo
+        self.fim = novo
+        self.tamanho += 1
+```
+
+## O efeito da referência `fim`
+
+Milissegundos para montar a lista com inserções no fim, em uma execução de exemplo no Python 3.13:
+
+| n | Andando até o último | Com `fim` |
+|--:|--:|--:|
+| 1000 | 6,1 | 0,12 |
+| 2000 | 24,6 | 0,29 |
+| 4000 | 96,9 | 0,60 |
+
+O preço: **todo** método que mexe na lista precisa manter `fim` correto.
+
+## Resumo
+
+- A lista guarda `inicio`, `fim` e `tamanho`. Os nós são alcançados um a um.
+- Inserir no início: O(1). No fim: O(1), com a referência `fim`.
+- A lista vazia é um caso especial. Teste sempre.
+
+Na próxima aula: pesquisar, inserir no meio e **eliminar**.
+
+**Para estudar:** [seção 4.2 do livro, Parte 1](../../livro/4-2-listas-encadeadas.qmd), e o [Estudo da semana](index.qmd#estudo-da-semana).

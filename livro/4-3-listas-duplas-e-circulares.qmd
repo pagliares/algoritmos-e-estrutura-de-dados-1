@@ -3,11 +3,513 @@ title: "4.3 Listas duplamente encadeadas e circulares"
 subtitle: "Capítulo 4 · Listas encadeadas"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [24](../aulas/aula-24/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [24](../aulas/aula-24/index.qmd).
 
-## O que vem nesta seção
+Abra um aplicativo de música e olhe os botões. O **próxima** avança uma faixa. O **anterior** volta uma. E, com o **repetir** ligado, depois da última faixa toca a primeira.
 
-- A referência ao nó anterior
-- Inserção e eliminação nas duas pontas
-- Listas circulares
-- Lista encadeada ou array?
+A lista da [seção 4.2](4-2-listas-encadeadas.qmd) só dá conta do primeiro botão. Um nó sabe quem vem depois, mas não quem veio antes, e a lista termina em `None`. Duas mudanças pequenas resolvem os outros dois:
+
+- na **lista duplamente encadeada**, cada nó guarda também uma referência ao anterior;
+- na **lista circular**, o último nó aponta para o primeiro.
+
+No fim da seção, reunimos o que vimos desde o capítulo 1 para responder a uma pergunta prática: lista encadeada ou array?
+
+## 1. O conceito
+
+### Lista duplamente encadeada
+
+Cada nó tem três atributos: `anterior`, `dado` e `proximo`. O primeiro tem `anterior` igual a `None`, e o último tem `proximo` igual a `None`.
+
+A nova referência traz duas vantagens:
+
+- a lista pode ser visitada nos **dois sentidos**;
+- um nó pode ser eliminado **a partir dele mesmo**. Na lista simples, era preciso procurar o anterior. Agora o próprio nó sabe quem ele é.
+
+O preço é uma referência a mais por nó, e mais ligações para manter corretas. Vale sempre esta regra: se `a.proximo` é `b`, então `b.anterior` é `a`.
+
+### Lista circular
+
+Na lista circular, nenhum nó aponta para `None`. O último aponta para o primeiro, e a visita pode dar quantas voltas quiser. Ela serve para tudo o que funciona em rodízio: a vez dos jogadores em uma partida, a escala de plantão, as faixas no modo repetir.
+
+Só precisamos guardar uma referência, `fim`. O primeiro nó é `fim.proximo`, e assim as duas pontas são alcançadas em O(1).
+
+O cuidado está na parada. Um laço que espera por `None` nunca termina. A visita precisa parar quando completar a volta.
+
+A lista circular pode ser simples ou dupla. Aqui faremos a simples.
+
+## 2. Visualização
+
+![Lista duplamente encadeada.](figuras/4-3-dupla.svg){fig-alt="Os nós 7, 2 e 9, cada um com uma seta para o próximo e outra para o anterior. O anterior do 7 e o proximo do 9 são None. O nome inicio aponta para o 7 e fim aponta para o 9." width="90%"}
+
+Para eliminar o 2, os dois vizinhos passam a apontar um para o outro:
+
+![Eliminação de um nó do meio em uma lista dupla.](figuras/4-3-eliminar-dupla.svg){fig-alt="O proximo do 7 passa a apontar para o 9, e o anterior do 9 passa a apontar para o 7. O nó 2 fica de fora." width="90%"}
+
+Na lista circular, a seta do último nó volta ao primeiro:
+
+![Rodízio com quatro pessoas em uma lista circular.](figuras/4-3-circular.svg){fig-alt="Ana aponta para Bia, Bia para Caio, Caio para Davi e Davi para Ana. O nome fim aponta para Davi." width="90%"}
+
+O [VisuAlgo, em Linked List](https://visualgo.net/en/list), também tem o modo de lista dupla. Repita nele a eliminação e conte as referências que mudam.
+
+## 3. Previsão do próximo passo {#sec-anote-4-3}
+
+Desenhe antes de responder:
+
+1. Na lista dupla 7 ⇄ 2 ⇄ 9, quantas referências mudam para inserir o 5 entre o 2 e o 9? Conte também as do nó novo.
+2. Na lista dupla 7 ⇄ 2 ⇄ 9, quais referências mudam na eliminação do 9, incluindo as da própria lista?
+3. No rodízio da figura, em que `fim` está em Davi, fazemos `fim = fim.proximo`. Quem passa a ser o primeiro?
+4. Uma lista circular tem um só nó. Para onde aponta o `proximo` dele?
+
+## 4. Implementação em Python
+
+### A lista dupla
+
+```python
+class NoDuplo:
+    def __init__(self, dado):
+        self.dado = dado
+        self.anterior = None
+        self.proximo = None
+```
+
+```python
+class ListaDupla:
+    def __init__(self):
+        self.inicio = None
+        self.fim = None
+        self.tamanho = 0
+
+    def __len__(self):
+        return self.tamanho
+
+    def inserir_inicio(self, dado):
+        novo = NoDuplo(dado)
+        novo.proximo = self.inicio
+        if self.inicio is None:
+            self.fim = novo
+        else:
+            self.inicio.anterior = novo
+        self.inicio = novo
+        self.tamanho += 1
+        return novo
+
+    def inserir_fim(self, dado):
+        novo = NoDuplo(dado)
+        novo.anterior = self.fim
+        if self.fim is None:
+            self.inicio = novo
+        else:
+            self.fim.proximo = novo
+        self.fim = novo
+        self.tamanho += 1
+        return novo
+```
+
+Compare os dois métodos de inserção. Eles são o espelho um do outro: basta trocar `inicio` por `fim` e `proximo` por `anterior`.
+
+Os dois devolvem o nó criado. Quem insere pode guardar essa referência e, mais tarde, eliminar o nó sem procurá-lo:
+
+```python
+class ListaDupla:
+    # ... os métodos anteriores
+
+    def eliminar_no(self, no):
+        if no.anterior is None:
+            self.inicio = no.proximo
+        else:
+            no.anterior.proximo = no.proximo
+        if no.proximo is None:
+            self.fim = no.anterior
+        else:
+            no.proximo.anterior = no.anterior
+        self.tamanho -= 1
+        return no.dado
+```
+
+O primeiro `if` acerta quem está à esquerda do nó: outro nó ou o `inicio` da lista. O segundo acerta quem está à direita. Os dois juntos cobrem primeiro, último, meio e único nó, sem nenhum laço. O nó precisa pertencer à lista. O método não confere isso.
+
+As eliminações nas pontas ficam prontas em poucas linhas:
+
+```python
+class ListaDupla:
+    # ... os métodos anteriores
+
+    def eliminar_inicio(self):
+        if self.inicio is None:
+            raise IndexError("lista vazia")
+        return self.eliminar_no(self.inicio)
+
+    def eliminar_fim(self):
+        if self.fim is None:
+            raise IndexError("lista vazia")
+        return self.eliminar_no(self.fim)
+
+    def para_lista(self):
+        valores = []
+        atual = self.inicio
+        while atual is not None:
+            valores.append(atual.dado)
+            atual = atual.proximo
+        return valores
+
+    def para_lista_inversa(self):
+        valores = []
+        atual = self.fim
+        while atual is not None:
+            valores.append(atual.dado)
+            atual = atual.anterior
+        return valores
+```
+
+Os botões do aplicativo viram atribuições:
+
+```python
+faixas = ListaDupla()
+tocando = faixas.inserir_fim("Faixa A")
+faixas.inserir_fim("Faixa B")
+faixas.inserir_fim("Faixa C")
+
+tocando = tocando.proximo
+print(tocando.dado)
+tocando = tocando.anterior
+print(tocando.dado)
+
+faixas.eliminar_no(tocando.proximo)
+print(faixas.para_lista(), faixas.para_lista_inversa())
+```
+
+```
+Faixa B
+Faixa A
+['Faixa A', 'Faixa C'] ['Faixa C', 'Faixa A']
+```
+
+Um aplicativo de verdade ainda verificaria se existe próxima ou anterior antes de andar. Veja as setas [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20NoDuplo%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.anterior%20%3D%20None%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20None%0A%0Aclass%20ListaDupla%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20None%0A%20%20%20%20%20%20%20%20self.fim%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20inserir_fim%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20NoDuplo%28dado%29%0A%20%20%20%20%20%20%20%20novo.anterior%20%3D%20self.fim%0A%20%20%20%20%20%20%20%20if%20self.fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.inicio%20%3D%20novo%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim.proximo%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.fim%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%20%20%20%20%20%20%20%20return%20novo%0A%0A%20%20%20%20def%20eliminar_no%28self%2C%20no%29%3A%0A%20%20%20%20%20%20%20%20if%20no.anterior%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.inicio%20%3D%20no.proximo%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20no.anterior.proximo%20%3D%20no.proximo%0A%20%20%20%20%20%20%20%20if%20no.proximo%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim%20%3D%20no.anterior%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20no.proximo.anterior%20%3D%20no.anterior%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20no.dado%0A%0Alista%20%3D%20ListaDupla%28%29%0Alista.inserir_fim%287%29%0Ameio%20%3D%20lista.inserir_fim%282%29%0Alista.inserir_fim%289%29%0Alista.eliminar_no%28meio%29&mode=display&py=311).
+
+### A lista circular
+
+O nó é o da lista simples, com `dado` e `proximo`:
+
+```python
+class No:
+    def __init__(self, dado, proximo=None):
+        self.dado = dado
+        self.proximo = proximo
+
+class ListaCircular:
+    def __init__(self):
+        self.fim = None
+        self.tamanho = 0
+
+    def __len__(self):
+        return self.tamanho
+
+    def inserir_fim(self, dado):
+        novo = No(dado)
+        if self.fim is None:
+            novo.proximo = novo
+        else:
+            novo.proximo = self.fim.proximo
+            self.fim.proximo = novo
+        self.fim = novo
+        self.tamanho += 1
+
+    def avancar(self):
+        if self.fim is not None:
+            self.fim = self.fim.proximo
+
+    def para_lista(self):
+        valores = []
+        if self.fim is None:
+            return valores
+        atual = self.fim.proximo
+        while True:
+            valores.append(atual.dado)
+            if atual is self.fim:
+                return valores
+            atual = atual.proximo
+```
+
+Em `para_lista`, a parada vem **depois** de guardar o dado. Se a condição fosse testada antes, o último nó ficaria de fora. A comparação usa `is`, porque queremos saber se é o mesmo **nó**, e não se o dado é igual.
+
+O método `avancar` passa a vez. O primeiro vira o último sem que nenhum nó mude:
+
+```python
+rodizio = ListaCircular()
+for nome in ["Ana", "Bia", "Caio", "Davi"]:
+    rodizio.inserir_fim(nome)
+
+for _ in range(5):
+    print(rodizio.fim.proximo.dado, end=" ")
+    rodizio.avancar()
+print()
+print(rodizio.para_lista())
+```
+
+```
+Ana Bia Caio Davi Ana 
+['Bia', 'Caio', 'Davi', 'Ana']
+```
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+Na lista dupla, visitar nos dois sentidos é um ótimo teste. Se uma referência `anterior` estiver errada, a visita inversa denuncia:
+
+```python
+import random
+
+random.seed(42)
+for _ in range(300):
+    lista, gabarito = ListaDupla(), []
+    for _ in range(40):
+        valor = random.randint(0, 99)
+        sorteio = random.random()
+        if sorteio < 0.25:
+            lista.inserir_inicio(valor)
+            gabarito.insert(0, valor)
+        elif sorteio < 0.5 or not gabarito:
+            lista.inserir_fim(valor)
+            gabarito.append(valor)
+        elif sorteio < 0.65:
+            assert lista.eliminar_inicio() == gabarito.pop(0)
+        elif sorteio < 0.8:
+            assert lista.eliminar_fim() == gabarito.pop()
+        else:
+            pos = random.randrange(len(gabarito))
+            no = lista.inicio
+            for _ in range(pos):
+                no = no.proximo
+            assert lista.eliminar_no(no) == gabarito.pop(pos)
+        assert lista.para_lista() == gabarito
+        assert lista.para_lista_inversa() == gabarito[::-1]
+        assert len(lista) == len(gabarito)
+
+print("300 sequências corretas")
+```
+
+```
+300 sequências corretas
+```
+
+Na lista circular, conferimos se a volta se fecha:
+
+```python
+for n in range(6):
+    roda = ListaCircular()
+    for valor in range(n):
+        roda.inserir_fim(valor)
+    assert roda.para_lista() == list(range(n))
+    for _ in range(n):
+        roda.avancar()
+    assert roda.para_lista() == list(range(n))
+
+print("voltas completas")
+```
+
+```
+voltas completas
+```
+
+### Lista encadeada ou array? {#sec-lista-ou-array}
+
+| Operação | Array dinâmico | Lista simples, com `fim` | Lista dupla |
+|---|:-:|:-:|:-:|
+| Acessar a posição i | O(1) | O(n) | O(n) |
+| Pesquisar um valor | O(n) | O(n) | O(n) |
+| Inserir no início | O(n) | O(1) | O(1) |
+| Inserir no fim | O(1) amortizado | O(1) | O(1) |
+| Eliminar no início | O(n) | O(1) | O(1) |
+| Eliminar no fim | O(1) amortizado | O(n) | O(1) |
+| Eliminar um nó já localizado | O(n) | O(n) | O(1) |
+
+: {tbl-colwidths="[31,23,25,21]"}
+
+Na última linha, "já localizado" quer dizer que conhecemos a posição, no array, ou temos a referência ao nó, nas listas.
+
+A tabela conta a ordem do custo. As medidas mostram o resto. Tempos em milissegundos, de uma execução de exemplo no Python 3.13:
+
+| Tarefa | `list` | Lista simples |
+|---|--:|--:|
+| Montar com 20 mil inserções no início | 30 | 2,8 |
+| Montar com 80 mil inserções no início | 482 | 14 |
+| Somar 100 mil elementos | 1,6 | 2,4 |
+| Chegar ao elemento do meio, entre 100 mil | menos de 0,001 | 0,61 |
+
+: {tbl-colwidths="[52,22,26]"}
+
+E a memória, por elemento, sem contar o próprio dado:
+
+| Estrutura | Bytes por elemento |
+|---|--:|
+| `list` | 8 |
+| Nós de uma lista simples | 88 |
+| Nós de uma lista dupla | 96 |
+
+: {tbl-colwidths="[60,40]"}
+
+Cada posição da `list` guarda uma referência, e só. Cada nó é um objeto inteiro, com tudo o que o Python precisa para administrá-lo. Em C, a diferença é bem menor: um nó simples ocupa o dado e um ponteiro.
+
+Então, quando usar cada um?
+
+- **Array** (`list`), na maioria das vezes. Ele acessa por índice em O(1), ocupa pouca memória e funciona bem quando se insere e se elimina no fim.
+- **Lista encadeada**, quando se insere e se elimina muito nas pontas, ou quando o programa guarda referências aos nós e os elimina de qualquer lugar.
+
+Para a análise de dados, você quase sempre usará arrays. As listas encadeadas aparecem **dentro** de outras estruturas: nas pilhas e filas do [capítulo 5](5-1-pilhas.qmd) e nas tabelas hash do [capítulo 6](6-2-colisoes.qmd). O próprio Python traz uma estrutura feita com nós duplos, a `collections.deque`, que veremos na [seção 5.3](5-3-deques.qmd).
+
+### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-4-3).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Quatro: `anterior` e `proximo` do nó 5, o `proximo` do 2 e o `anterior` do 9.
+2. Duas: o `proximo` do 2, que vira `None`, e o `fim` da lista, que passa a apontar para o 2.
+3. Bia. O `fim` passa a ser Ana, e o primeiro é `fim.proximo`.
+4. Para ele mesmo. O único nó é o primeiro e o último.
+:::
+
+## Pratique
+
+1. Escreva, na `ListaDupla`, o método `eliminar(valor)`, que elimina a primeira ocorrência e devolve `True` ou `False`. Compare com a versão da lista simples.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class ListaDupla:
+    # ... os métodos anteriores
+
+    def eliminar(self, valor):
+        atual = self.inicio
+        while atual is not None and atual.dado != valor:
+            atual = atual.proximo
+        if atual is None:
+            return False
+        self.eliminar_no(atual)
+        return True
+```
+
+O nome `anterior` não é mais necessário, e os casos especiais ficam por conta de `eliminar_no`. O custo ainda é O(n), por causa da pesquisa.
+:::
+
+2. Escreva, na `ListaDupla`, o método `inserir_depois(no, dado)`, que insere um valor logo depois do nó informado. Não se esqueça do caso em que o nó é o último.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class ListaDupla:
+    # ... os métodos anteriores
+
+    def inserir_depois(self, no, dado):
+        if no is self.fim:
+            return self.inserir_fim(dado)
+        novo = NoDuplo(dado)
+        novo.anterior = no
+        novo.proximo = no.proximo
+        no.proximo.anterior = novo
+        no.proximo = novo
+        self.tamanho += 1
+        return novo
+
+lista = ListaDupla()
+primeiro = lista.inserir_fim(7)
+lista.inserir_fim(9)
+lista.inserir_depois(primeiro, 2)
+lista.inserir_depois(lista.fim, 4)
+print(lista.para_lista(), lista.para_lista_inversa())
+```
+
+```
+[7, 2, 9, 4] [4, 9, 2, 7]
+```
+
+São quatro referências, todas em O(1). A linha `no.proximo = novo` vem por último, porque as anteriores ainda usam o valor antigo de `no.proximo`.
+:::
+
+3. Escreva, na `ListaCircular`, o método `eliminar_inicio()`. Depois resolva: em uma roda com `n` pessoas, numeradas de 1 a `n`, conta-se de 1 a `k` repetidas vezes, e quem recebe o número `k` sai. Quem fica por último?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class ListaCircular:
+    # ... os métodos anteriores
+
+    def eliminar_inicio(self):
+        if self.fim is None:
+            raise IndexError("lista vazia")
+        primeiro = self.fim.proximo
+        if primeiro is self.fim:
+            self.fim = None
+        else:
+            self.fim.proximo = primeiro.proximo
+        self.tamanho -= 1
+        return primeiro.dado
+
+def ultimo_da_roda(n, k):
+    roda = ListaCircular()
+    for pessoa in range(1, n + 1):
+        roda.inserir_fim(pessoa)
+    while len(roda) > 1:
+        for _ in range(k - 1):
+            roda.avancar()
+        roda.eliminar_inicio()
+    return roda.eliminar_inicio()
+
+print(ultimo_da_roda(7, 3))
+```
+
+```
+4
+```
+
+Com 7 pessoas e k = 3, saem 3, 6, 2, 7, 5 e 1, e sobra a 4. É o **problema de Josephus**. O custo é O(n × k).
+:::
+
+4. Por um erro, um nó do meio de uma lista simples passou a apontar para um nó anterior a ele. Uma visita comum nunca terminaria. Como descobrir se há um ciclo sem guardar os nós já visitados?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Use dois nomes que andam em velocidades diferentes. Se houver um ciclo, o rápido dá voltas e alcança o lento. Se não houver, o rápido chega a `None`.
+
+```python
+def tem_ciclo(inicio):
+    lento = rapido = inicio
+    while rapido is not None and rapido.proximo is not None:
+        lento = lento.proximo
+        rapido = rapido.proximo.proximo
+        if lento is rapido:
+            return True
+    return False
+
+c = No(9)
+a = No(7, No(2, c))
+print(tem_ciclo(a))
+c.proximo = a.proximo
+print(tem_ciclo(a))
+```
+
+```
+False
+True
+```
+
+O tempo é O(n), e a memória auxiliar, O(1).
+:::
+
+5. Escolha entre array, lista simples e lista dupla e justifique: (a) as notas de uma turma, consultadas pela posição do aluno na chamada; (b) as abas de um navegador, em que o programa guarda a referência de cada aba e o usuário fecha qualquer uma; (c) uma sequência de pedidos em que se insere no fim e se elimina no início.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+- **(a)** Array: o acesso é por índice, e a turma quase não muda.
+- **(b)** Lista dupla: com a referência ao nó, fechar uma aba custa O(1), e dá para ir à anterior e à próxima. Com poucas dezenas de abas, porém, um array também serviria, porque deslocar tão poucos elementos é barato.
+- **(c)** Lista simples com `fim`: as duas operações custam O(1). É a estrutura da [seção 5.2](5-2-filas.qmd), a fila.
+:::
+
+## Resumo
+
+- Na lista dupla, cada nó aponta para o próximo e para o anterior. A visita funciona nos dois sentidos.
+- Com a referência ao nó, eliminá-lo da lista dupla custa O(1).
+- Na lista circular, o último aponta para o primeiro. A visita para ao completar a volta, e não em `None`.
+- O array vence no acesso por índice e no uso de memória. A lista encadeada vence nas inserções e eliminações nas pontas e em nós já localizados.
+- Mais referências dão mais liberdade e mais ligações para manter corretas.

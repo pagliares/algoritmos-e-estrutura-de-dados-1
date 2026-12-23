@@ -62,7 +62,7 @@ O site mostra o código das seções sem executá-lo. Escreva a saída num bloco
 
 ### Figuras do livro
 
-As figuras dos capítulos 1 a 3 são geradas por um script. Para mudar um valor ou uma cor, edite `scripts/gerar_figuras_livro.py` e rode:
+As figuras dos capítulos 1 a 4 são geradas por um script. Para mudar um valor ou uma cor, edite `scripts/gerar_figuras_livro.py` e rode:
 
 ```
 python3 scripts/gerar_figuras_livro.py
