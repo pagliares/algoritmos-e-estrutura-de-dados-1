@@ -1,0 +1,208 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 09 · Recursão II: custo e alternativas"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Recursão II: custo e alternativas {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 09
+:::
+
+::: {.secao-livro}
+Livro · seção 2.1
+:::
+
+## Roteiro da aula
+
+- Contar chamadas
+- Diminuir pela metade: a potência
+- Duas chamadas: Fibonacci
+- Recursão ou repetição?
+- Problemas comuns
+
+::: {.notes}
+Sugestão de tempo: conceito, 25 min; árvore e previsão, 25 min; laboratório, 35 min; problemas comuns, 10 min; resumo, 5 min.
+:::
+
+## O custo de uma recursão
+
+Duas perguntas:
+
+1. **Quantas chamadas** são feitas?
+2. **Quanto trabalho** cada uma faz fora das chamadas?
+
+E a memória? Depende da **altura máxima da pilha**, e não do total de chamadas.
+
+## Diminuir pela metade
+
+2¹⁰ = 2⁵ × 2⁵, e 2⁵ = 2 × 2² × 2².
+
+```python
+def potencia(b, n):
+    if n == 0:
+        return 1
+    metade = potencia(b, n // 2)
+    if n % 2 == 0:
+        return metade * metade
+    return b * metade * metade
+```
+
+O expoente cai pela metade a cada chamada: O(log n).
+
+## Duas chamadas
+
+Cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8, 13, …
+
+```python
+def fibonacci(n):
+    if n < 2:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+```
+
+Curto e correto. Qual será o custo?
+
+## Visualização: a árvore de chamadas
+
+![](../../livro/figuras/2-1-arvore.svg){fig-alt="Árvore de fibonacci(5), com 15 chamadas. A chamada com 2 aparece três vezes, em destaque." width="76%" fig-align="center"}
+
+São 15 chamadas para n = 5. A chamada com n = 2 aparece **três vezes**.
+
+## Previsão: anote no papel
+
+1. Quantas chamadas `potencia(2, 10)` faz? E `potencia(2, 1000)`?
+2. Quantas chamadas `fibonacci(6)` faz? Use a árvore.
+3. De n = 20 para n = 30, por quanto se multiplica o total de chamadas de `fibonacci`: 1,5, 10 ou 100?
+
+## Previsão: no simulador
+
+1. [Abra `potencia(2, 10)`](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/recursao.html?funcao=potencia&base=2&n=10&previsao=passo) e preveja cada passo. Cuidado com os expoentes ímpares.
+2. [Abra `fibonacci(4)`](https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/recursao.html?funcao=fibonacci&n=4&previsao=chave), com perguntas só nos pontos-chave. Observe a pilha e a árvore ao mesmo tempo.
+
+::: {.notes}
+No fibonacci, pare na pergunta em que uma das opções é reaproveitar um valor já calculado. É o ponto central da aula.
+:::
+
+## Conferindo
+
+| n | `fatorial` | `potencia` | `fibonacci` |
+|:-:|:-:|:-:|:-:|
+| 5 | 6 | 4 | 15 |
+| 10 | 11 | 5 | 177 |
+| 20 | 21 | 6 | 21891 |
+| 30 | 31 | 6 | 2692537 |
+
+- `potencia(2, 1000)` faz só 11 chamadas, e `fibonacci(6)` faz 25.
+- De 20 para 30, `fibonacci` faz mais de **100 vezes** mais chamadas: crescimento **exponencial**.
+
+## A culpa é das chamadas repetidas
+
+```python
+def fibonacci_repeticao(n):
+    atual, proximo = 0, 1
+    for _ in range(n):
+        atual, proximo = proximo, atual + proximo
+    return atual
+```
+
+Cada valor é calculado uma vez só: O(n) no tempo e O(1) na memória.
+
+## Recursão ou repetição?
+
+| Prefira repetição | Prefira recursão |
+|---|---|
+| o problema é uma sequência simples | o problema tem partes parecidas com ele |
+| a entrada pode ser grande | a profundidade é pequena |
+| fatorial, soma de uma lista | pastas dentro de pastas, dividir ao meio |
+
+Em Python, a pilha tem limite: perto de **1000 chamadas**, por padrão.
+
+## O tamanho da pasta
+
+```python
+def tamanho(pasta):
+    total = 0
+    for item in pasta:
+        if isinstance(item, list):
+            total += tamanho(item)
+        else:
+            total += item
+    return total
+```
+
+`tamanho([120, 80, [300, 45, [10]], 60])` devolve 615. Onde está o caso base? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=projetos%20%3D%20%5B120%2C%2080%2C%20%5B300%2C%2045%2C%20%5B10%5D%5D%2C%2060%5D%0A%0Adef%20tamanho%28pasta%29%3A%0A%20%20%20%20total%20%3D%200%0A%20%20%20%20for%20item%20in%20pasta%3A%0A%20%20%20%20%20%20%20%20if%20isinstance%28item%2C%20list%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20total%20%2B%3D%20tamanho%28item%29%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20total%20%2B%3D%20item%0A%20%20%20%20return%20total%0A%0Aprint%28tamanho%28projetos%29%29&mode=display&py=311).
+
+::: {.notes}
+O caso base é a pasta sem subpastas: a repetição termina sem fazer nenhuma chamada.
+:::
+
+## Encontre o erro {.codigo-compacto}
+
+O que acontece com `f(3)`, `g(3)` e `h(3)`?
+
+:::: {.columns}
+::: {.column width="50%"}
+```python
+def f(n):
+    return n + f(n - 1)
+
+def g(n):
+    if n == 0:
+        return 0
+    return n + g(n - 2)
+```
+:::
+::: {.column width="50%"}
+```python
+def h(n):
+    if n == 0:
+        return 0
+    n + h(n - 1)
+```
+:::
+::::
+
+::: {.notes}
+f não tem caso base e g pula o zero: RecursionError. Em h falta o return: h(1) devolve None e h(2) tenta somar 2 + None, com TypeError.
+:::
+
+## Problemas comuns
+
+- **Falta o caso base, ou ele nunca é alcançado:** `RecursionError`.
+- **Entrada válida, mas grande demais:** `fatorial(2000)` também estoura a pilha.
+- **Falta o `return`:** quem chamou recebe `None`.
+- **Cópias escondidas:** `v[0] + soma(v[1:])` copia o resto da lista a cada chamada, e o tempo passa a O(n²).
+
+## No laboratório
+
+1. Escreva as funções que contam as chamadas de `fatorial`, `potencia` e `fibonacci`, e refaça a tabela.
+2. Meça o tempo de `fibonacci` para n = 20, 25 e 30. Compare com a versão com repetição.
+3. Crie uma pasta com quatro níveis e teste `tamanho`.
+4. **Desafio:** evite as chamadas repetidas de `fibonacci` guardando cada resultado em uma lista.
+
+::: {.notes}
+O desafio é o exercício 5 da seção 2.1, com a resposta no livro.
+:::
+
+## Resumo
+
+- Tempo: total de chamadas e trabalho de cada uma. Memória: altura da pilha.
+- Diminuir pela metade custa O(log n). Chamadas repetidas podem tornar o custo exponencial.
+- Para sequências simples, repetição. Para estruturas dentro de estruturas, recursão.
+
+**Para estudar:** [seção 2.1 do livro, Parte 2](../../livro/2-1-recursao.qmd).

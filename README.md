@@ -62,7 +62,7 @@ O site mostra o código das seções sem executá-lo. Escreva a saída num bloco
 
 ### Figuras do livro
 
-As figuras do capítulo 1 são geradas por um script. Para mudar um valor ou uma cor, edite `scripts/gerar_figuras_livro.py` e rode:
+As figuras dos capítulos 1 e 2 são geradas por um script. Para mudar um valor ou uma cor, edite `scripts/gerar_figuras_livro.py` e rode:
 
 ```
 python3 scripts/gerar_figuras_livro.py
@@ -109,6 +109,19 @@ Para incorporar numa página do Moodle:
 <iframe src="https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/quick-sort.html"
         title="Simulador de quick sort" width="100%" height="1150"></iframe>
 ```
+
+### Simulador de recursão
+
+O simulador mostra a pilha de chamadas e é usado na seção 2.1. Também tem uma página própria, `simuladores/recursao.html`, que se incorpora no Moodle do mesmo jeito. O endereço da página escolhe o exercício:
+
+```
+simuladores/recursao.html?funcao=potencia&base=2&n=10&previsao=chave
+```
+
+- `funcao`: `fatorial` (n de 0 a 6), `contar` (0 a 5), `potencia` (0 a 20) ou `fibonacci` (0 a 5)
+- `n`: o argumento da primeira chamada
+- `base`: a base da potência, de 2 a 5
+- `previsao`: `passo`, `chave` ou `nao`, como no simulador de quick sort
 
 ### Slides de uma aula
 

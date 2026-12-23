@@ -1,13 +1,588 @@
 ---
 title: "2.1 Recursão"
 subtitle: "Capítulo 2 · Recursão e pesquisa"
+css: ../simuladores/recursao.css
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [8](../aulas/aula-08/index.qmd) e [9](../aulas/aula-09/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [8](../aulas/aula-08/index.qmd) e [9](../aulas/aula-09/index.qmd).
 
-## O que vem nesta seção
+Seu computador avisa que o disco está cheio, e você quer saber quanto ocupa a pasta `projetos`. Basta somar os arquivos. Só que dentro dela há outras pastas, que têm mais pastas dentro. Quantas repetições, uma dentro da outra, o programa precisa ter? Não dá para saber antes de abrir tudo.
 
-- Caso base e passo recursivo
-- A pilha de chamadas
-- Custo de funções recursivas
-- Recursão ou repetição?
+Há uma saída simples. Para medir uma pasta, some os arquivos dela e o tamanho de cada subpasta. E como se mede uma subpasta? Do mesmo jeito. A solução do problema usa a própria solução, em um problema menor. Isso é **recursão**.
+
+No fim da seção, você vai escrever essa função em oito linhas. Antes, precisamos entender o que acontece na memória quando uma função chama a si mesma.
+
+A seção tem duas partes, uma para cada aula. A primeira mostra como a recursão funciona. A segunda trata do custo, dos erros comuns e de quando usar repetição.
+
+## Parte 1 · Caso base e pilha de chamadas
+
+### 1. O conceito
+
+#### Uma função que chama a si mesma
+
+O fatorial de um número n, escrito n!, é o produto de todos os inteiros de 1 a n. Por exemplo, 4! = 4 × 3 × 2 × 1 = 24. Por convenção, 0! = 1.
+
+Repare que 3 × 2 × 1 é o fatorial de 3. Então 4! = 4 × 3!. A mesma ideia vale para qualquer n maior que zero:
+
+> n! = n × (n − 1)!
+
+Em Python, a definição vira código quase palavra por palavra:
+
+```python
+def fatorial(n):
+    if n == 0:
+        return 1
+    return n * fatorial(n - 1)
+```
+
+Toda função recursiva que termina tem duas partes:
+
+- **Caso base:** uma entrada tão simples que a resposta sai na hora, sem outra chamada. Aqui, `n == 0`.
+- **Passo recursivo:** a função chama a si mesma com uma entrada **mais perto do caso base** e usa o resultado para montar a sua resposta. Aqui, `n * fatorial(n - 1)`.
+
+#### Três perguntas para escrever uma recursão
+
+1. Qual é a menor entrada, e qual é a resposta para ela?
+2. Como deixar o problema menor?
+3. Se alguém me der a resposta do problema menor, o que falta fazer?
+
+Na terceira pergunta, **confie na chamada menor**. Para escrever `fatorial(4)`, suponha que `fatorial(3)` já devolve 6 e pense só no que falta: multiplicar por 4. Tentar acompanhar todas as chamadas de cabeça, enquanto se escreve, costuma atrapalhar.
+
+#### A pilha de chamadas
+
+Confiar ajuda a escrever. Para entender por que funciona, precisamos olhar para a memória.
+
+Quando uma função é chamada, o Python reserva um espaço para ela, o **quadro** da chamada. Nele ficam os parâmetros, as variáveis locais e o ponto em que a execução está. Se essa função chama outra, ela para e **espera**. O quadro dela continua na memória, e o da nova chamada entra por cima.
+
+Esse conjunto de quadros é a **pilha de chamadas**. Só a chamada do **topo** executa. Quando termina, ela sai da pilha, entrega o valor devolvido, e a de baixo volta a executar no ponto em que parou.
+
+Com a recursão não há nada de especial: `fatorial(4)` e `fatorial(3)` são duas chamadas diferentes, cada uma com o seu quadro e o seu `n`. Uma não altera o `n` da outra.
+
+A execução tem, então, dois momentos. Na **ida**, as chamadas se empilham até o caso base. Na **volta**, elas terminam da última para a primeira. As multiplicações do fatorial acontecem todas na volta.
+
+### 2. Visualização
+
+A figura mostra a pilha de `fatorial(3)` em sete momentos, da esquerda para a direita:
+
+![A pilha de chamadas de fatorial(3): quatro momentos na ida e três na volta.](figuras/2-1-pilha.svg){fig-alt="Na ida, entram na pilha as chamadas com n igual a 3, 2, 1 e 0. Na volta, a chamada com 0 devolve 1, a com 1 devolve 1, a com 2 devolve 2 e a com 3 calcula 3 vezes 2." width="100%"}
+
+::: {.content-visible when-format="html"}
+Agora acompanhe `fatorial(4)`. Use **Avançar** para ir passo a passo ou **Reproduzir** para ver a sequência. Repare no que cada chamada em espera ainda tem a fazer.
+
+```{=html}
+<div class="sim-recursao" data-funcao="fatorial" data-n="4" data-previsao="nao">
+  <noscript>O simulador precisa de JavaScript. Ative-o no navegador e recarregue a página.</noscript>
+</div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+A tabela acompanha `fatorial(4)`. O topo da pilha é a última chamada de cada linha.
+
+| Passo | Pilha, do fundo para o topo | O que acontece |
+|:-:|---|---|
+| 1 | `4` | `4 == 0` é falso: chama `fatorial(3)` |
+| 2 | `4, 3` | `3 == 0` é falso: chama `fatorial(2)` |
+| 3 | `4, 3, 2` | `2 == 0` é falso: chama `fatorial(1)` |
+| 4 | `4, 3, 2, 1` | `1 == 0` é falso: chama `fatorial(0)` |
+| 5 | `4, 3, 2, 1, 0` | caso base: devolve 1 e sai |
+| 6 | `4, 3, 2, 1` | calcula 1 × 1, devolve 1 e sai |
+| 7 | `4, 3, 2` | calcula 2 × 1, devolve 2 e sai |
+| 8 | `4, 3` | calcula 3 × 2, devolve 6 e sai |
+| 9 | `4` | calcula 4 × 6, devolve 24 e sai |
+
+: {tbl-colwidths="[10,40,50]"}
+
+Os números da coluna do meio são os valores de `n` em cada chamada. Para ver a pilha em movimento, abra o [simulador no site](../simuladores/recursao.html?funcao=fatorial&n=4&previsao=nao).
+:::
+
+### 3. Previsão do próximo passo
+
+#### Primeiro, no papel {#sec-anote-2-1a}
+
+Anote as respostas. Você vai conferir na etapa 5.
+
+1. Quantas chamadas são feitas para calcular `fatorial(5)`, contando a primeira? Qual é o maior número de quadros na pilha ao mesmo tempo?
+2. O que a função abaixo imprime com `contar(3)`? Escreva todas as linhas, na ordem.
+
+```python
+def contar(n):
+    if n == 0:
+        return
+    print("desce", n)
+    contar(n - 1)
+    print("sobe", n)
+```
+
+#### Depois, no simulador
+
+::: {.content-visible when-format="html"}
+Agora o simulador só avança depois que você responder. Você vai prever qual chamada entra na pilha, qual sai e com que valor. Se errar, leia a explicação antes de continuar. No fim, você pode rever os passos que errou.
+
+```{=html}
+<div class="sim-recursao" data-funcao="fatorial" data-n="3" data-previsao="passo">
+  <noscript>O simulador precisa de JavaScript. Ative-o no navegador e recarregue a página.</noscript>
+</div>
+```
+
+Quando terminar, troque a função para `contar` e confira no simulador a sua segunda resposta.
+:::
+
+::: {.content-visible when-format="typst"}
+Esta etapa é interativa e fica no site: abra o [simulador com previsão](../simuladores/recursao.html?funcao=fatorial&n=3&previsao=passo). Ele só avança depois que você responder qual chamada entra na pilha, qual sai e com que valor. Depois, faça o mesmo com a função [contar](../simuladores/recursao.html?funcao=contar&n=3&previsao=passo).
+
+Sem internet, monte no papel uma tabela como a da etapa 2 para `contar(3)`, com uma coluna para o que é impresso. Antes de preencher cada linha, preveja se uma chamada entra ou sai.
+:::
+
+### 4. Implementação em Python
+
+#### Somar uma lista
+
+Vamos aplicar as três perguntas à soma dos elementos de uma lista `v`. Para não copiar a lista a cada chamada, a função recebe também a posição `i` em que a soma começa:
+
+1. **Menor entrada:** `i == len(v)`. Não sobrou elemento, e a soma é 0.
+2. **Problema menor:** a soma a partir de `i + 1`.
+3. **O que falta:** somar `v[i]` a essa resposta.
+
+```python
+def soma(v, i=0):
+    if i == len(v):
+        return 0
+    return v[i] + soma(v, i + 1)
+
+print(soma([7, 2, 9]))
+```
+
+```
+18
+```
+
+O valor padrão `i=0` permite chamar `soma(v)` sem informar a posição.
+
+#### Trabalho na ida e trabalho na volta
+
+Na função `contar`, o que está **antes** da chamada recursiva acontece na ida. O que está **depois** acontece na volta, em ordem inversa. Serve para imprimir uma lista de trás para a frente sem calcular índices do fim para o começo:
+
+```python
+def imprimir_invertida(v, i=0):
+    if i == len(v):
+        return
+    imprimir_invertida(v, i + 1)
+    print(v[i])
+
+imprimir_invertida([7, 2, 9])
+```
+
+```
+9
+2
+7
+```
+
+Se o `print` vier antes da chamada, a lista sai na ordem original. Veja os quadros se empilhando [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=def%20imprimir_invertida%28v%2C%20i%3D0%29%3A%0A%20%20%20%20if%20i%20%3D%3D%20len%28v%29%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20imprimir_invertida%28v%2C%20i%20%2B%201%29%0A%20%20%20%20print%28v%5Bi%5D%29%0A%0Aimprimir_invertida%28%5B7%2C%202%2C%209%5D%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+O caso base é o primeiro teste de qualquer função recursiva. Depois vem a menor entrada que usa o passo recursivo. O Python já tem o fatorial pronto, em `math.factorial`, e ele serve de gabarito:
+
+```python
+import math
+
+assert fatorial(0) == 1
+assert fatorial(1) == 1
+for n in range(50):
+    assert fatorial(n) == math.factorial(n)
+
+for v in [[], [5], [7, 2, 9], [-1, 1], list(range(100))]:
+    assert soma(v) == sum(v)
+
+print("tudo certo")
+```
+
+```
+tudo certo
+```
+
+#### Quanto custa
+
+Para calcular `fatorial(n)`, são feitas n + 1 chamadas, de n até 0. Cada uma faz um teste e, no máximo, uma multiplicação. O tempo é **O(n)**, se cada multiplicação contar como uma operação.
+
+E a memória? No momento do caso base, todas as chamadas estão na pilha: n + 1 quadros. A memória auxiliar também é **O(n)**. Uma repetição faria a mesma conta com uma única variável. Voltaremos a isso na Parte 2.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-2-1a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 6 chamadas, com n de 5 a 0. Na hora do caso base, os 6 quadros estão na pilha.
+2. A saída é `desce 3`, `desce 2`, `desce 1`, `sobe 1`, `sobe 2`, `sobe 3`. Quem escreve `sobe 3` logo depois de `desce 3` esqueceu que a chamada recursiva precisa terminar antes. Quem começa a volta por `sobe 3` esqueceu que a última a entrar é a primeira a sair.
+:::
+
+## Parte 2 · Custo e alternativas
+
+### 1. O conceito
+
+#### Como calcular o custo
+
+O custo de uma função recursiva depende de duas coisas: **quantas chamadas** são feitas e **quanto trabalho** cada uma faz fora das chamadas. Quando o trabalho de cada uma é constante, basta contar as chamadas. E isso depende de como o problema diminui:
+
+| Forma da recursão | Exemplo | Chamadas |
+|---|---|:-:|
+| uma chamada, com n − 1 | `fatorial` | O(n) |
+| uma chamada, com n // 2 | `potencia` | O(log n) |
+| duas chamadas, com n − 1 e n − 2 | `fibonacci` | crescem exponencialmente |
+
+: {tbl-colwidths="[42,24,34]"}
+
+#### Diminuir pela metade
+
+Para calcular 2¹⁰, podemos fazer uma multiplicação por vez. Mas 2¹⁰ = 2⁵ × 2⁵. Se já temos 2⁵, uma única multiplicação resolve o resto. Quando o expoente é ímpar, sobra um fator: 2⁵ = 2 × 2² × 2².
+
+```python
+def potencia(b, n):
+    if n == 0:
+        return 1
+    metade = potencia(b, n // 2)
+    if n % 2 == 0:
+        return metade * metade
+    return b * metade * metade
+```
+
+O expoente cai pela metade a cada chamada. Como vimos na [seção 1.2](1-2-analise-de-algoritmos.qmd), isso dá O(log n) chamadas.
+
+#### Duas chamadas
+
+Na sequência de Fibonacci, cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8, 13, … A definição já é recursiva:
+
+```python
+def fibonacci(n):
+    if n < 2:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+```
+
+O código é curto e correto. O custo é a surpresa desta parte.
+
+#### Recursão ou repetição?
+
+Tudo o que se faz com recursão também se faz com repetição, e vice-versa. A escolha é entre clareza e custo:
+
+- A recursão gasta memória com a pilha, e cada chamada de função leva mais tempo do que uma volta de repetição.
+- Em Python, a pilha tem limite. Por padrão, perto de **1000 chamadas**, o programa é interrompido com um `RecursionError`.
+- Quando o problema é uma simples sequência, como no fatorial, prefira a repetição.
+- Quando o problema se divide em partes parecidas com ele, como pastas dentro de pastas, a recursão costuma ser bem mais clara.
+
+### 2. Visualização
+
+A chamada `fibonacci(5)` faz duas chamadas, cada uma delas faz mais duas, e assim por diante. O desenho de todas elas é a **árvore de chamadas**:
+
+![A árvore de chamadas de fibonacci(5). As três chamadas com n = 2 estão em destaque.](figuras/2-1-arvore.svg){fig-alt="Árvore com 15 chamadas. A chamada com 5 faz as chamadas com 4 e com 3. A chamada com 2 aparece três vezes." width="95%"}
+
+A árvore mostra todas as chamadas feitas, e não a pilha. Em cada momento, a pilha tem só as chamadas de um caminho, da raiz até a que está executando.
+
+::: {.content-visible when-format="html"}
+Acompanhe `fibonacci(4)` no simulador. A pilha cresce e diminui várias vezes, enquanto a árvore só aumenta.
+
+```{=html}
+<div class="sim-recursao" data-funcao="fibonacci" data-n="4" data-previsao="nao">
+  <noscript>O simulador precisa de JavaScript. Ative-o no navegador e recarregue a página.</noscript>
+</div>
+```
+:::
+
+::: {.content-visible when-format="typst"}
+Para ver a pilha crescer e diminuir enquanto a árvore se forma, abra o [simulador com fibonacci(4)](../simuladores/recursao.html?funcao=fibonacci&n=4&previsao=nao).
+:::
+
+O VisuAlgo também desenha [árvores de recursão](https://visualgo.net/en/recursion), inclusive de outras funções.
+
+### 3. Previsão do próximo passo
+
+#### Primeiro, no papel {#sec-anote-2-1b}
+
+1. Quantas chamadas `potencia(2, 10)` faz, contando a primeira? E `potencia(2, 1000)`?
+2. Quantas chamadas `fibonacci(6)` faz? Use a árvore da etapa 2.
+3. Cada função abaixo tem um erro. O que acontece com `f(3)`, `g(3)` e `h(3)`?
+
+```python
+def f(n):
+    return n + f(n - 1)
+
+def g(n):
+    if n == 0:
+        return 0
+    return n + g(n - 2)
+
+def h(n):
+    if n == 0:
+        return 0
+    n + h(n - 1)
+```
+
+#### Depois, no simulador
+
+::: {.content-visible when-format="html"}
+Preveja cada passo de `potencia(2, 10)`. Cuidado com os expoentes ímpares.
+
+```{=html}
+<div class="sim-recursao" data-funcao="potencia" data-base="2" data-n="10" data-previsao="passo">
+  <noscript>O simulador precisa de JavaScript. Ative-o no navegador e recarregue a página.</noscript>
+</div>
+<script src="../simuladores/recursao.js"></script>
+```
+
+Depois, troque para `fibonacci`, com n = 4. São muitos passos, então deixe a previsão em **Pontos-chave**.
+:::
+
+::: {.content-visible when-format="typst"}
+Abra o [simulador com potencia(2, 10)](../simuladores/recursao.html?funcao=potencia&base=2&n=10&previsao=passo) e preveja cada passo. Depois, faça o mesmo com [fibonacci(4)](../simuladores/recursao.html?funcao=fibonacci&n=4&previsao=chave), só nos pontos-chave.
+
+Sem internet, desenhe no papel a pilha de `potencia(2, 10)` no momento do caso base. Anote, ao lado de cada quadro, o valor que ele vai devolver.
+:::
+
+### 4. Implementação em Python
+
+#### As versões com repetição
+
+O fatorial precisa só de um acumulador:
+
+```python
+def fatorial_repeticao(n):
+    resultado = 1
+    for k in range(2, n + 1):
+        resultado *= k
+    return resultado
+```
+
+Para Fibonacci, basta lembrar dos dois últimos números:
+
+```python
+def fibonacci_repeticao(n):
+    atual, proximo = 0, 1
+    for _ in range(n):
+        atual, proximo = proximo, atual + proximo
+    return atual
+```
+
+As duas são O(n) no tempo e O(1) na memória auxiliar, contando cada operação aritmética como uma.
+
+#### O tamanho de uma pasta
+
+Agora o problema do início. Vamos representar uma pasta por uma lista: um número é um arquivo, com o tamanho em MB, e uma lista é uma subpasta.
+
+```python
+projetos = [120, 80, [300, 45, [10]], 60]
+```
+
+A função soma os arquivos e, quando encontra uma subpasta, chama a si mesma:
+
+```python
+def tamanho(pasta):
+    total = 0
+    for item in pasta:
+        if isinstance(item, list):
+            total += tamanho(item)
+        else:
+            total += item
+    return total
+
+print(tamanho(projetos))
+```
+
+```
+615
+```
+
+Onde está o caso base? É a pasta sem subpastas: a repetição termina sem fazer nenhuma chamada. Nem sempre ele aparece como um `if` no começo da função.
+
+A mesma função serve para qualquer profundidade. Com repetição, seria preciso guardar à parte as pastas que faltam visitar, ou seja, construir a própria pilha. Você vai saber fazer isso depois do [capítulo 5](5-1-pilhas.qmd). Acompanhe os quadros [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=projetos%20%3D%20%5B120%2C%2080%2C%20%5B300%2C%2045%2C%20%5B10%5D%5D%2C%2060%5D%0A%0Adef%20tamanho%28pasta%29%3A%0A%20%20%20%20total%20%3D%200%0A%20%20%20%20for%20item%20in%20pasta%3A%0A%20%20%20%20%20%20%20%20if%20isinstance%28item%2C%20list%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20total%20%2B%3D%20tamanho%28item%29%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20total%20%2B%3D%20item%0A%20%20%20%20return%20total%0A%0Aprint%28tamanho%28projetos%29%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+As versões recursiva e com repetição servem de gabarito uma para a outra:
+
+```python
+for n in range(20):
+    assert fibonacci(n) == fibonacci_repeticao(n)
+    assert fatorial(n) == fatorial_repeticao(n)
+    for b in [-2, 0, 1, 3]:
+        assert potencia(b, n) == b ** n
+
+assert tamanho([]) == 0
+assert tamanho([[], [[]]]) == 0
+assert tamanho([1, [2, [3, [4]]]]) == 10
+
+print("tudo certo")
+```
+
+```
+tudo certo
+```
+
+#### Contar chamadas
+
+Cada função de contagem imita as chamadas da original. O `1` é a própria chamada:
+
+```python
+def chamadas_fatorial(n):
+    if n == 0:
+        return 1
+    return 1 + chamadas_fatorial(n - 1)
+
+def chamadas_potencia(n):
+    if n == 0:
+        return 1
+    return 1 + chamadas_potencia(n // 2)
+
+def chamadas_fibonacci(n):
+    if n < 2:
+        return 1
+    return 1 + chamadas_fibonacci(n - 1) + chamadas_fibonacci(n - 2)
+
+for n in [5, 10, 20, 30]:
+    print(n, chamadas_fatorial(n), chamadas_potencia(n), chamadas_fibonacci(n))
+```
+
+| n | `fatorial` | `potencia` | `fibonacci` |
+|:-:|:-:|:-:|:-:|
+| 5 | 6 | 4 | 15 |
+| 10 | 11 | 5 | 177 |
+| 20 | 21 | 6 | 21891 |
+| 30 | 31 | 6 | 2692537 |
+
+De n = 20 para n = 30, `fibonacci` faz mais de 100 vezes mais chamadas. A cada unidade somada a n, o total se multiplica por cerca de 1,6. É um crescimento **exponencial**, muito pior do que O(n²). Um limite superior simples é O(2ⁿ).
+
+A causa está na árvore: a função calcula os mesmos valores muitas vezes. A versão com repetição calcula cada um só uma vez e chega ao mesmo resultado em 30 voltas.
+
+A culpa, portanto, não é da recursão em si, mas das chamadas repetidas. O exercício 5 mostra como evitá-las.
+
+#### E a memória?
+
+A memória da pilha depende da **altura máxima**, e não do total de chamadas:
+
+| Função | Tempo | Altura da pilha |
+|---|:-:|:-:|
+| `fatorial` | O(n) | O(n) |
+| `potencia` | O(log n) | O(log n) |
+| `fibonacci` | O(2ⁿ) | O(n) |
+| `fibonacci_repeticao` | O(n) | O(1) |
+
+: {tbl-colwidths="[44,28,28]"}
+
+#### Problemas comuns
+
+- **Falta o caso base, ou ele nunca é alcançado.** As chamadas se acumulam até o limite da pilha. Acontece também com uma entrada inesperada, como `fatorial(-1)`:
+
+```python
+fatorial(-1)
+```
+
+```
+RecursionError: maximum recursion depth exceeded
+```
+
+- **A entrada é válida, mas grande demais.** `fatorial(2000)` causa o mesmo erro, embora a função esteja correta. O limite pode ser aumentado com `sys.setrecursionlimit`, mas em geral é melhor usar repetição.
+- **Falta o `return`.** A função calcula o valor e o joga fora. Quem chamou recebe `None`.
+- **Cópias escondidas.** A versão `v[0] + soma(v[1:])` também soma a lista, mas cada fatia copia o resto dela. As cópias somam (n − 1) + (n − 2) + … + 1, e o tempo passa a O(n²). Por isso a nossa `soma` recebe a posição `i`.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-2-1b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. São 5 chamadas para o expoente 10: 10, 5, 2, 1 e 0. Para 1000, são só 11.
+2. São 25. A árvore de `fibonacci(6)` tem a raiz, a árvore de `fibonacci(5)`, com 15 chamadas, e a de `fibonacci(4)`, com 9.
+3. As funções `f(3)` e `g(3)` terminam em `RecursionError`. Em `f`, falta o caso base. Em `g`, o n passa de 1 para −1 e pula o 0. Em `h`, falta o `return`: `h(1)` devolve `None`, e `h(2)` tenta calcular `2 + None`, o que causa um `TypeError`.
+:::
+
+## Pratique
+
+1. Escreva `soma_algarismos(n)`, recursiva, que soma os algarismos de um inteiro não negativo. Para 2027, a resposta é 11. Dica: `n % 10` é o último algarismo, e `n // 10` é o número sem ele.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def soma_algarismos(n):
+    if n < 10:
+        return n
+    return n % 10 + soma_algarismos(n // 10)
+```
+
+É feita uma chamada por algarismo.
+:::
+
+2. Escreva `maior(v, i=0)`, recursiva, que devolve o maior elemento de uma lista não vazia. Qual é o caso base?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def maior(v, i=0):
+    if i == len(v) - 1:
+        return v[i]
+    maior_do_resto = maior(v, i + 1)
+    if v[i] > maior_do_resto:
+        return v[i]
+    return maior_do_resto
+```
+
+O caso base é o trecho com um único elemento, porque uma lista vazia não tem maior.
+:::
+
+3. Um texto é um palíndromo se for igual de trás para a frente, como "arara". Escreva `palindromo(texto, i, j)`, que confere o trecho de `i` a `j`.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def palindromo(texto, i, j):
+    if i >= j:
+        return True
+    if texto[i] != texto[j]:
+        return False
+    return palindromo(texto, i + 1, j - 1)
+
+print(palindromo("arara", 0, 4))
+```
+
+Há dois casos base: o trecho com zero ou um caractere, que é sempre um palíndromo, e as pontas diferentes, que encerram a busca.
+:::
+
+4. Alguém simplificou o passo recursivo de `potencia`, para expoentes pares, para `return potencia(b, n // 2) * potencia(b, n // 2)`, e fez algo parecido para os ímpares. O resultado continua certo? E o custo?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O resultado continua certo, mas o custo passa de O(log n) para O(n). Cada chamada agora faz duas, e as duas calculam a mesma coisa. Com n = 1024, o total sobe de 12 para 4095 chamadas. Guardar o resultado na variável `metade` evita a repetição.
+:::
+
+5. Evite as chamadas repetidas de `fibonacci` guardando cada resultado em uma lista `memo`, com uma posição para cada valor de 0 a n. Se o valor já estiver lá, devolva-o sem fazer outra chamada.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def fibonacci_memo(n, memo=None):
+    if memo is None:
+        memo = [None] * (n + 1)
+    if n < 2:
+        return n
+    if memo[n] is None:
+        memo[n] = fibonacci_memo(n - 1, memo) + fibonacci_memo(n - 2, memo)
+    return memo[n]
+
+print(fibonacci_memo(90))
+```
+
+Cada valor é calculado uma vez, e o tempo cai para O(n), com O(n) de memória. Essa técnica se chama **memoização**.
+:::
+
+## Resumo
+
+- Uma função recursiva resolve um problema usando a própria solução em um problema menor.
+- O caso base responde sem outra chamada. O passo recursivo precisa se aproximar dele.
+- Cada chamada tem o seu quadro na pilha. A última a entrar é a primeira a sair.
+- O tempo depende do total de chamadas e do trabalho de cada uma. A memória depende da altura da pilha.
+- Em Python, a pilha tem limite. Para sequências simples, prefira a repetição. Para estruturas dentro de estruturas, a recursão costuma ser mais clara.

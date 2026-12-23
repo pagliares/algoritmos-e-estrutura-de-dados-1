@@ -1,0 +1,119 @@
+/* Simulador de recursão. Mesmas cores e convenções do simulador de quick sort:
+   classes com o prefixo "sim-" e modo escuro igual ao do Quarto. */
+.sim-recursao {
+  --sim-fundo: #f7fbf9; --sim-borda: #c9dcd5; --sim-tinta: #17302a; --sim-suave: #52665f;
+  --sim-papel: #ffffff; --sim-acao: #0f6b57; --sim-acao-tinta: #ffffff;
+  --sim-certa-fundo: #d3efe5; --sim-certa-borda: #3f9d84;
+  --sim-espera-fundo: #ffe9bf; --sim-espera-borda: #c98a12;
+  --sim-errada-fundo: #fbe3df; --sim-errada-borda: #c0432f;
+  --sim-destaque: #ffefc9;
+
+  container-type: inline-size;
+  margin: 1.5rem 0; padding: 1.1rem 1.2rem 1.2rem;
+  color: var(--sim-tinta); background: var(--sim-fundo);
+  border: 1px solid var(--sim-borda); border-radius: 10px;
+  font-size: 0.95rem; line-height: 1.45;
+}
+body.quarto-dark .sim-recursao {
+  --sim-fundo: #0e2b26; --sim-borda: #2b5449; --sim-tinta: #e3f1ec; --sim-suave: #a9c6bd;
+  --sim-papel: #0a211d; --sim-acao: #7fdcc0; --sim-acao-tinta: #06231f;
+  --sim-certa-fundo: #17513f; --sim-certa-borda: #5cc3a5;
+  --sim-espera-fundo: #54400f; --sim-espera-borda: #e0a93a;
+  --sim-errada-fundo: #552820; --sim-errada-borda: #ef8d7a;
+  --sim-destaque: #4a3c14;
+}
+.sim-recursao p, .sim-recursao ul, .sim-recursao ol { margin: 0; }
+.sim-recursao [hidden] { display: none; }
+.sim-recursao :focus-visible { outline: 3px solid #ffc857; outline-offset: 2px; }
+.sim-recursao .sim-titulo { font-size: 0.82rem; font-weight: 600; color: var(--sim-suave); }
+
+/* Ajustes */
+.sim-recursao .sim-ajustes { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; }
+.sim-recursao .sim-ajustes label { display: grid; gap: 0.15rem; font-size: 0.82rem; color: var(--sim-suave); }
+.sim-recursao .sim-ajustes label[hidden] { display: none; }
+.sim-recursao .sim-ajustes select {
+  height: 2.3rem; padding: 0 0.55rem; font: inherit; font-size: 0.95rem;
+  color: var(--sim-tinta); background: var(--sim-papel);
+  border: 1px solid var(--sim-borda); border-radius: 6px;
+}
+
+/* Pilha à esquerda; explicação, botões e pergunta à direita */
+.sim-recursao .sim-palco { display: grid; gap: 1rem 1.4rem; margin-top: 1.1rem; }
+.sim-recursao .sim-palco > div { min-width: 0; }
+@container (min-width: 600px) { .sim-recursao .sim-palco { grid-template-columns: 1fr 1.25fr; } }
+
+/* A primeira chamada fica no fundo, e as novas entram por cima. */
+.sim-recursao .sim-pilha {
+  --sim-item: 3.3rem;
+  display: flex; flex-direction: column-reverse; gap: 0.25rem;
+  box-sizing: content-box; height: calc(var(--sim-altura) * (var(--sim-item) + 0.25rem));
+  margin-top: 0.3rem; padding: 0.35rem; list-style: none;
+  border: 2px solid var(--sim-suave); border-top: 0; border-radius: 0 0 8px 8px;
+}
+.sim-recursao .sim-chamada {
+  box-sizing: border-box; flex: 0 0 var(--sim-item); margin: 0; padding: 0.25rem 0.6rem;
+  display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 0.5rem;
+  background: var(--sim-papel); border: 2px solid var(--sim-borda); border-radius: 6px;
+}
+.sim-recursao .sim-nome { font-family: var(--bs-font-monospace, monospace); font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+.sim-recursao .sim-situacao { font-size: 0.75rem; align-self: center; }
+.sim-recursao .sim-expressao { grid-column: 1 / -1; font-family: var(--bs-font-monospace, monospace); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-recursao .sim-chamada.sim-topo { color: var(--sim-acao-tinta); background: var(--sim-acao); border-color: var(--sim-acao); }
+.sim-recursao .sim-chamada.sim-espera { background: var(--sim-espera-fundo); border-color: var(--sim-espera-borda); }
+.sim-recursao .sim-chamada.sim-saiu { color: var(--sim-suave); background: transparent; border-style: dashed; border-color: var(--sim-suave); }
+.sim-recursao .sim-pilha .sim-chamada:last-child { animation: sim-entra 0.35s ease; }
+@keyframes sim-entra { from { transform: translateY(-0.8rem); opacity: 0.2; } }
+
+/* Texto do passo e navegação. A altura mínima evita que os botões pulem. */
+.sim-recursao .sim-texto { min-height: 6em; }
+.sim-recursao .sim-navegacao { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+.sim-recursao .sim-passo { font-size: 0.85rem; color: var(--sim-suave); font-variant-numeric: tabular-nums; }
+.sim-recursao .sim-botao {
+  min-height: 2.3rem; padding: 0.3rem 0.8rem; font: inherit; color: var(--sim-tinta);
+  background: var(--sim-papel); border: 1px solid var(--sim-suave); border-radius: 6px; cursor: pointer;
+}
+.sim-recursao .sim-botao:hover:not(:disabled) { border-color: var(--sim-acao); }
+.sim-recursao .sim-principal { color: var(--sim-acao-tinta); background: var(--sim-acao); border-color: var(--sim-acao); font-weight: 600; }
+.sim-recursao .sim-botao:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Previsão */
+.sim-recursao .sim-painel { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--sim-borda); }
+.sim-recursao .sim-enunciado { font-size: 1.02rem; font-weight: 600; }
+.sim-recursao .sim-opcoes { display: grid; gap: 0.45rem; margin: 0.6rem 0; }
+.sim-recursao .sim-opcao {
+  min-height: 2.5rem; padding: 0.35rem 0.8rem; text-align: left; font: inherit;
+  color: var(--sim-tinta); background: var(--sim-papel);
+  border: 1px solid var(--sim-suave); border-radius: 6px; cursor: pointer;
+}
+.sim-recursao .sim-opcao:hover:not(:disabled) { background: var(--sim-certa-fundo); }
+.sim-recursao .sim-opcao:disabled { cursor: default; border-color: var(--sim-borda); }
+.sim-recursao .sim-opcao.sim-certa { background: var(--sim-certa-fundo); border-color: var(--sim-certa-borda); font-weight: 600; }
+.sim-recursao .sim-opcao.sim-errada { background: var(--sim-errada-fundo); border-color: var(--sim-errada-borda); }
+.sim-recursao .sim-retorno { min-height: 4.4em; }
+.sim-recursao .sim-rever { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; }
+
+/* Código, saída e árvore de chamadas */
+.sim-recursao .sim-bastidores { display: grid; gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--sim-borda); }
+.sim-recursao .sim-bastidores > div { min-width: 0; }
+@container (min-width: 600px) { .sim-recursao .sim-bastidores { grid-template-columns: 1.6fr 1fr; } }
+.sim-recursao .sim-bloco-arvore { grid-column: 1 / -1; }
+.sim-recursao .sim-codigo, .sim-recursao .sim-saida {
+  margin: 0.3rem 0 0; padding: 0.5rem 0; overflow-x: auto; font-size: 0.82rem; line-height: 1.5;
+  color: var(--sim-tinta); background: var(--sim-papel); border: 1px solid var(--sim-borda); border-radius: 6px;
+}
+.sim-recursao .sim-saida { box-sizing: content-box; min-height: calc(var(--sim-linhas) * 1.5em); padding: 0.5rem 0.7rem; }
+.sim-recursao .sim-linha { display: block; width: max-content; min-width: 100%; padding: 0 0.7rem; }
+.sim-recursao .sim-ativa { background: var(--sim-destaque); font-weight: 700; }
+.sim-recursao .sim-contas { margin-top: 0.7rem; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.sim-recursao .sim-nota { font-size: 0.82rem; color: var(--sim-suave); }
+.sim-recursao .sim-arvore { display: block; width: 100%; height: auto; margin: 0.5rem auto; }
+.sim-recursao .sim-galho { stroke: var(--sim-suave); stroke-width: 1.5; }
+.sim-recursao .sim-no rect { stroke-width: 2; fill: var(--sim-papel); stroke: var(--sim-suave); }
+.sim-recursao .sim-no text { font-family: var(--bs-font-monospace, monospace); font-size: 15px; font-weight: 700; text-anchor: middle; fill: var(--sim-tinta); }
+.sim-recursao .sim-no .sim-devolvido { font-size: 13px; font-weight: 400; }
+.sim-recursao .sim-no.sim-topo rect { fill: var(--sim-acao); stroke: var(--sim-acao); }
+.sim-recursao .sim-no.sim-topo text { fill: var(--sim-acao-tinta); }
+.sim-recursao .sim-no.sim-espera rect { fill: var(--sim-espera-fundo); stroke: var(--sim-espera-borda); }
+.sim-recursao .sim-no.sim-saiu rect { stroke-dasharray: 4 3; }
+
+@media (prefers-reduced-motion: reduce) { .sim-recursao .sim-pilha .sim-chamada:last-child { animation: none; } }

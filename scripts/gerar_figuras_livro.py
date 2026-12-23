@@ -1,4 +1,4 @@
-"""Gera as figuras do capítulo 1 do livro, usadas também nos slides.
+"""Gera as figuras dos capítulos 1 e 2 do livro, usadas também nos slides.
 
 Uso:  python3 scripts/gerar_figuras_livro.py
 Saída: livro/figuras/*.svg
@@ -216,8 +216,104 @@ def lista_python():
     f.salvar("1-4-lista-python.svg")
 
 
+def pilha_fatorial():
+    f = Figura(860, 360, "A pilha de chamadas de fatorial(3) em sete momentos")
+    # Cada momento lista os quadros do fundo para o topo: (n, conta que está à espera ou pronta).
+    momentos = [
+        ("chama", [(3, "")]),
+        ("chama", [(3, "3 * ?"), (2, "")]),
+        ("chama", [(3, "3 * ?"), (2, "2 * ?"), (1, "")]),
+        ("caso base", [(3, "3 * ?"), (2, "2 * ?"), (1, "1 * ?"), (0, "1")]),
+        ("volta", [(3, "3 * ?"), (2, "2 * ?"), (1, "1 * 1")]),
+        ("volta", [(3, "3 * ?"), (2, "2 * 1")]),
+        ("volta", [(3, "3 * 2")]),
+    ]
+    largura, altura, passo, chao = 104, 54, 118, 300
+    f.texto(24, 34, "ida: as chamadas se empilham", 14, SUAVE, "start")
+    f.texto(836, 34, "volta: a última sai primeiro", 14, SUAVE, "end")
+    for k, (rotulo, quadros) in enumerate(momentos):
+        x = 24 + passo * k
+        for nivel, (n, conta) in enumerate(quadros):
+            y = chao - altura * (nivel + 1)
+            topo = nivel == len(quadros) - 1
+            f.celula(x, y, largura=largura, altura=altura, fundo=DESTAQUE if topo else CELULA)
+            f.texto(x + largura / 2, y + (23 if conta else 33), f"n = {n}", 15, negrito=topo)
+            if conta:
+                f.texto(x + largura / 2, y + 43, conta, 14)
+        f.linha(x - 4, chao, x + largura + 4, chao, TINTA, 3, seta=False)
+        f.texto(x + largura / 2, chao + 24, rotulo, 14)
+    f.texto(430, chao + 48, "em amarelo, o topo da pilha: a única chamada que executa", 13, SUAVE)
+    f.salvar("2-1-pilha.svg")
+
+
+def arvore_fibonacci():
+    f = Figura(860, 400, "Árvore de chamadas de fibonacci(5), com 15 chamadas")
+    largura, altura, desnivel = 74, 40, 80
+    nos, folhas = [], 0
+
+    def montar(n, nivel):
+        """Devolve o centro x: as folhas ficam lado a lado, e cada chamada, no meio das que fez."""
+        nonlocal folhas
+        y = 16 + desnivel * nivel
+        if n < 2:
+            x = 62 + 105 * folhas
+            folhas += 1
+        else:
+            filhos = [montar(n - 1, nivel + 1), montar(n - 2, nivel + 1)]
+            x = sum(filhos) / 2
+            for filho in filhos:
+                f.linha(x, y + altura, filho, y + desnivel - 1, espessura=1.5)
+        nos.append((n, x, y))
+        return x
+
+    montar(5, 0)
+    for n, x, y in nos:
+        f.celula(x - largura / 2, y, f"fib({n})", largura=largura, altura=altura, tamanho=15,
+                 fundo=DESTAQUE if n == 2 else CELULA)
+    f.texto(24, 32, "fib é a função fibonacci", 13, SUAVE, "start")
+    f.salvar("2-1-arvore.svg")
+
+
+def sentinela():
+    f = Figura(720, 200, "Lista com cinco códigos e a sentinela 40 na posição 5")
+    for i, valor in enumerate([52, 17, 88, 31, 64, 40]):
+        x = 60 + 100 * i
+        f.texto(x + 50, 38, i, 14, SUAVE)
+        f.celula(x, 52, valor, largura=100, fundo=DESTAQUE if i == 5 else CELULA)
+        if i < 5:
+            f.curva(f"M{x + 50} 102 C {x + 65} 130, {x + 130} 130, {x + 146} 104")
+    f.texto(60, 162, "cinco comparações com códigos da lista", 14, SUAVE, "start")
+    f.texto(610, 162, "sentinela", 14, negrito=True)
+    f.texto(610, 184, "i = 5 = n", 14, SUAVE)
+    f.salvar("2-2-sentinela.svg")
+
+
+def pesquisa_binaria():
+    f = Figura(860, 356, "Pesquisa binária do 35: o trecho diminui de 11 elementos para 5, 2 e 1")
+    v = [3, 8, 12, 17, 21, 26, 30, 35, 41, 48, 52]
+    lado, x0 = 58, 28
+    for i in range(len(v)):
+        f.texto(x0 + lado * i + lado / 2, 30, i, 14, SUAVE)
+    ini, fim, y = 0, len(v) - 1, 44
+    while True:
+        meio = (ini + fim) // 2
+        for i, valor in enumerate(v):
+            dentro = ini <= i <= fim
+            f.celula(x0 + lado * i, y, valor if dentro else "", largura=lado,
+                     fundo=DESTAQUE if i == meio else CELULA if dentro else VAZIA)
+        sinal = "=" if v[meio] == 35 else "<" if v[meio] < 35 else ">"
+        f.texto(x0 + lado * len(v) + 20, y + 30, f"{v[meio]} {sinal} 35", 16, ancora="start", negrito=True)
+        if v[meio] == 35:
+            break
+        ini, fim = (meio + 1, fim) if v[meio] < 35 else (ini, meio - 1)
+        y += 76
+    f.texto(x0, y + 74, "em amarelo, o elemento do meio; tracejadas, as posições descartadas", 13, SUAVE, "start")
+    f.salvar("2-2-binaria.svg")
+
+
 if __name__ == "__main__":
     for desenhar in (portaria, crescimento, referencias, copia_rasa,
-                     memoria_contigua, insercao, array_dinamico, lista_python):
+                     memoria_contigua, insercao, array_dinamico, lista_python,
+                     pilha_fatorial, arvore_fibonacci, sentinela, pesquisa_binaria):
         desenhar()
     print("Figuras em", SAIDA)

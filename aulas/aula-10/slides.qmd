@@ -1,0 +1,156 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 10 · Pesquisa sequencial"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Pesquisa sequencial {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 10
+:::
+
+::: {.secao-livro}
+Livro · seção 2.2
+:::
+
+## Roteiro da aula
+
+- O problema da pesquisa
+- Olhar um por um
+- Sentinela
+- Melhor caso, pior caso e caso médio
+- Laboratório: contar e medir
+
+::: {.notes}
+Sugestão de tempo: conceito, 25 min; visualização e previsão, 20 min; laboratório, 35 min; análise dos casos, 15 min; resumo, 5 min.
+:::
+
+## Um bipe, uma pesquisa
+
+No caixa do supermercado, o leitor lê um código, e o sistema precisa achar o produto entre 50 mil cadastrados.
+
+- Os códigos não estão em nenhuma ordem especial.
+- Quantos códigos o programa olha, no pior caso?
+- E em média?
+
+## Olhar um por um
+
+```python
+def pesquisa_sequencial(v, alvo):
+    i = 0
+    while i < len(v):
+        if v[i] == alvo:
+            return i
+        i += 1
+    return -1
+```
+
+Devolve a posição da primeira ocorrência, ou −1.
+
+Cuidado: em Python, `v[-1]` é o último elemento. Confira o resultado antes de usá-lo como índice.
+
+## Dois testes por volta
+
+1. A lista acabou? (`i < len(v)`)
+2. Este é o alvo? (`v[i] == alvo`)
+
+O primeiro teste só serve quando o alvo **não está** na lista.
+
+E se tivéssemos certeza de que ele está?
+
+## Visualização: a sentinela
+
+![](../../livro/figuras/2-2-sentinela.svg){fig-alt="Lista com 52, 17, 88, 31 e 64, seguida da sentinela 40 na posição 5." width="72%" fig-align="center"}
+
+Colocamos o próprio alvo no fim. A pesquisa sempre o encontra, e o primeiro teste deixa de ser necessário.
+
+## Com sentinela
+
+```python
+def pesquisa_com_sentinela(v, alvo):
+    n = len(v)
+    v.append(alvo)
+    i = 0
+    while v[i] != alvo:
+        i += 1
+    v.pop()
+    if i < n:
+        return i
+    return -1
+```
+
+Para que serve o `if i < n`? E o `v.pop()`?
+
+## Previsão: anote no papel
+
+Na lista `[52, 17, 88, 31, 64]`, sem sentinela, conte as comparações com o alvo:
+
+1. Quantas para procurar o 64? E o 10?
+2. Se cada um dos cinco valores for procurado uma vez, qual é a média?
+3. A sentinela muda a notação O da pesquisa?
+4. O que `pesquisa_sequencial([4, 9, 4, 4], 4)` devolve?
+
+## Conferindo
+
+1. São 5 nos dois casos: o 64 é o último, e o 10 não está lá.
+2. (1 + 2 + 3 + 4 + 5)/5 = 3, que é (n + 1)/2.
+3. Não. Ela muda a **constante**, e não a ordem.
+4. Devolve 0, a primeira ocorrência.
+
+## Melhor caso, pior caso e caso médio
+
+| Caso | Quando acontece | Comparações |
+|---|---|:-:|
+| Melhor | o alvo é o primeiro | 1 |
+| Pior | o alvo é o último ou não está na lista | n |
+| Médio, com o alvo na lista | posições igualmente prováveis | (n + 1)/2 |
+
+Com 90% dos bipes de produtos cadastrados e n = 50 mil:
+
+> 0,9 × 25 mil + 0,1 × 50 mil = 27,5 mil comparações por bipe
+
+O caso médio sempre depende de uma **hipótese** sobre as entradas.
+
+## No laboratório
+
+1. Implemente as duas versões e teste contra `v.index(alvo)`: lista vazia, alvo nas pontas, ausente e repetido.
+2. Acrescente um contador e confira a média (n + 1)/2 para n = 1000.
+3. Escreva `pesquisar_todas(v, alvo)`, que devolve todas as posições. Ela pode parar antes do fim?
+4. Meça o pior caso com um milhão de elementos: `while`, sentinela, `for` e `in`.
+
+## A sentinela vale a pena?
+
+Pior caso com um milhão de elementos, em uma execução de exemplo no Python 3.13:
+
+| Versão | Tempo |
+|---|:-:|
+| com `while` | 46 ms |
+| com sentinela | 22 ms |
+| com `for` e `range` | 17 ms |
+| operador `in` | 6 ms |
+
+A ideia é útil em C. Em Python, use `in` e `index`: são mais rápidos, mas também são **O(n)**.
+
+## Resumo
+
+- A pesquisa sequencial serve para qualquer lista e custa O(n).
+- A sentinela elimina um teste por volta, mas não muda a ordem.
+- O caso médio depende de uma hipótese.
+
+Na próxima aula, os mesmos 50 mil produtos, com no máximo **16** comparações.
+
+**Para estudar:** [seção 2.2 do livro, Parte 1](../../livro/2-2-pesquisa.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).
