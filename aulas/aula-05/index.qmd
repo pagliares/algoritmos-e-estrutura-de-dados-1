@@ -1,0 +1,21 @@
+---
+title: "Aula 05 · Memória, referências e ponteiros"
+subtitle: "Seg 16/08/2027 · 21h · Unidade 1 · Complexidade, arrays e memória"
+---
+
+## Conteúdo
+
+Endereços de memória; ponteiros; nomes e referências em Python; objetos mutáveis e cópias.
+
+## Materiais
+
+- Livro: [capítulo 3, Memória, referências e ponteiros](../../livro/03-memoria-e-referencias.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 3 está na [página da aula 06](../aula-06/index.qmd#estudo-da-semana).

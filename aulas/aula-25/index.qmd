@@ -1,0 +1,31 @@
+---
+title: "Aula 25 · Pilhas"
+subtitle: "Ter 16/11/2027 · 19h · Unidade 5 · Pilhas e filas"
+---
+
+## Conteúdo
+
+O último a entrar é o primeiro a sair; implementação com array e com lista encadeada.
+
+## Materiais
+
+- Livro: [capítulo 14, Pilhas](../../livro/14-pilhas.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 13** · Seg 15/11 a Dom 21/11 · aula 25 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 14](../../livro/14-pilhas.qmd) do livro | 1h |
+| Implementar a pilha com array e com lista encadeada | 1h20 |
+| Comparar o custo das duas versões e anotar as conclusões | 40 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

@@ -1,0 +1,30 @@
+---
+title: "Aula 19 · Revisão para a Prova 1"
+subtitle: "Seg 18/10/2027 · 21h · Avaliação"
+---
+
+## Conteúdo
+
+Resolução de questões e dúvidas sobre as aulas 2 a 18.
+
+## Materiais
+
+Em breve.
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 10** · Seg 18/10 a Dom 24/10 · aulas 19 e 20 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Fazer um resumo de uma página com o custo de cada algoritmo visto | 50 min |
+| Refazer, sem consulta, a pesquisa binária, o insertion sort e o merge sort | 1h20 |
+| Resolver de novo as questões da aula de revisão | 50 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

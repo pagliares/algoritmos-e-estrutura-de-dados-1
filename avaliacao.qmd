@@ -1,0 +1,18 @@
+---
+title: "Avaliação"
+---
+
+| Componente | Quando | Peso |
+|---|---|:-:|
+| Prova 1 | Aula 20, Ter 19/10 · 19h (conteúdo das aulas 2 a 18) | A definir |
+| Prova 2 | Aula 33, Seg 13/12 · 21h (conteúdo das aulas 21 a 31) | A definir |
+| Exercícios | Ver [Exercícios](exercicios/index.qmd) | A definir |
+| [Projeto final](projeto/index.qmd) | Aulas 34 e 35, Ter 14/12 e Qua 15/12 | A definir |
+
+::: {.callout-note}
+Publicarei os pesos, a Prova Especial e o Instrumento de Recuperação de Aprendizagem junto com o programa de ensino.
+:::
+
+## Estudo em casa
+
+Para cada semana de aulas (3h20 em sala), reserve no mínimo **3h20 de estudo em casa**. Veja o plano completo em [Estudo em casa](estudo.qmd).

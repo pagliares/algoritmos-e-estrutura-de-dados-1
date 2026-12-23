@@ -1,0 +1,96 @@
+<!-- Alinhamento do texto dos slides (incluído em todos os decks por slides-alinhamento.lua).
+     O estilo e o script vão dentro de cada página, e não em slides.css, para não
+     depender de um arquivo antigo guardado no cache do navegador. -->
+<style>
+/* Regra geral: texto justificado nos slides de conteúdo (##).
+   A propriedade fica no slide e é herdada, então um text-align próprio
+   num bloco do .qmd (centralizado, à direita) continua valendo. */
+.reveal .slides section.level2 { text-align: justify; }
+/* O tema do reveal.js fixa as listas à esquerda: aqui elas seguem o slide. */
+.reveal .slides section.level2 :is(ul, ol, dl) { text-align: inherit; }
+
+/* Exceções, à esquerda: títulos, tabelas, código, citações, slides de frase
+   única ({.center}), legendas de figura, créditos de capa e indicação do livro. */
+.reveal .slides section.level2 :is(h2, h3, h4, table, pre, blockquote, .legenda-figura, .credito-capa, .secao-livro),
+.reveal .slides section.level2.center { text-align: left; }
+
+/* Parágrafo ou item em que justificar abriria vãos grandes entre as palavras
+   (marcado pelo script abaixo). */
+.reveal .slides section.level2 .sem-justificar { text-align: left; }
+
+/* O justificado leva o texto até a borda da coluna: abre um respiro para ele
+   não encostar na coluna vizinha. Não vale para colunas com figura nem para os
+   roteiros com a capa do livro ao lado, que perderiam espaço sem precisar. */
+.reveal .slides section.level2 .columns > .column:not(:last-child, :has(img), :has(+ .column img.capa-livro)) {
+  box-sizing: border-box; padding-right: 0.5em;
+}
+</style>
+<script>
+// O navegador não limita o espaço que o justificado abre entre as palavras.
+// Este script mede cada parágrafo e item de lista e volta para a esquerda
+// aqueles em que algum espaço ficou largo demais. Se isso acontece com pelo menos
+// metade dos textos de uma coluna, a coluna inteira fica à esquerda, para não
+// misturar os dois alinhamentos num espaço estreito.
+window.addEventListener("load", () => {
+  if (!window.Reveal) return;
+  const LIMITE = 0.55;        // largura máxima de um espaço, em em (o normal é cerca de 0,2)
+  const LIMITE_CODIGO = 0.85; // em código a letra tem largura fixa e o espaço normal já é 0,6
+  const BLOCOS = "p, li";
+
+  function temVaoLargo(bloco) {
+    const textos = document.createTreeWalker(bloco, NodeFilter.SHOW_TEXT);
+    const trecho = document.createRange();
+    let no;
+    while ((no = textos.nextNode())) {
+      const pai = no.parentElement;
+      // O texto de um item interno conta para o item interno, não para o de fora.
+      if (pai.closest(BLOCOS) !== bloco) continue;
+      const limite = pai.closest("code") ? LIMITE_CODIGO : LIMITE;
+      const letra = parseFloat(getComputedStyle(pai).fontSize) * escala();
+      for (const espaco of no.data.matchAll(/[ \n\u00a0]/g)) {
+        trecho.setStart(no, espaco.index);
+        trecho.setEnd(no, espaco.index + 1);
+        if (trecho.getBoundingClientRect().width > limite * letra) return true;
+      }
+    }
+    return false;
+  }
+
+  // Numa linha só, o justificado não muda nada.
+  const temVariasLinhas = (bloco) =>
+    bloco.offsetHeight > 1.8 * parseFloat(getComputedStyle(bloco).lineHeight);
+
+  // Na tela o reveal.js amplia ou reduz o slide; no PDF, não.
+  const escala = () => (Reveal.isPrintView() ? 1 : Reveal.getScale());
+
+  // Refaz a medida a cada troca de slide: os slides distantes do atual ficam
+  // ocultos e só podem ser medidos quando se aproximam, e a quebra de linha
+  // muda quando uma figura termina de carregar.
+  function ajustar() {
+    const blocos = [...document.querySelectorAll(".reveal .slides section.level2 :is(p, li)")]
+      .filter((bloco) => bloco.getClientRects().length);
+    blocos.forEach((bloco) => bloco.classList.remove("sem-justificar"));
+    const aEsquerda = new Set();
+    const colunas = new Map();
+    for (const bloco of blocos) {
+      if (getComputedStyle(bloco).textAlign !== "justify" || !temVariasLinhas(bloco)) continue;
+      const largo = temVaoLargo(bloco);
+      if (largo) aEsquerda.add(bloco);
+      const coluna = bloco.closest(".column");
+      if (!coluna) continue;
+      if (!colunas.has(coluna)) colunas.set(coluna, []);
+      colunas.get(coluna).push({ bloco, largo });
+    }
+    for (const textos of colunas.values()) {
+      if (textos.filter((t) => t.largo).length < textos.length / 2) continue;
+      textos.forEach((t) => aEsquerda.add(t.bloco));
+    }
+    aEsquerda.forEach((bloco) => bloco.classList.add("sem-justificar"));
+  }
+
+  document.fonts.ready.then(() => {
+    if (Reveal.isReady()) ajustar();
+    for (const evento of ["ready", "slidechanged", "pdf-ready"]) Reveal.on(evento, ajustar);
+  });
+});
+</script>

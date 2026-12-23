@@ -1,0 +1,20 @@
+---
+title: "Aula 20 · Prova 1"
+subtitle: "Ter 19/10/2027 · 19h · Avaliação"
+---
+
+## Conteúdo
+
+Conteúdo das aulas 2 a 18.
+
+## Materiais
+
+Nesta aula não há materiais.
+
+## Entregas
+
+Prova 1.
+
+## Estudo da semana
+
+O estudo em casa da semana 10 está na [página da aula 19](../aula-19/index.qmd#estudo-da-semana).

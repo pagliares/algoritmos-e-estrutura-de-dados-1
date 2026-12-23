@@ -1,0 +1,21 @@
+---
+title: "Aula 03 · Quanto custa um algoritmo?"
+subtitle: "Seg 09/08/2027 · 21h · Unidade 1 · Complexidade, arrays e memória"
+---
+
+## Conteúdo
+
+Medir tempo e contar operações; tamanho da entrada; melhor caso e pior caso.
+
+## Materiais
+
+- Livro: [capítulo 2, Análise de algoritmos](../../livro/02-analise-de-algoritmos.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 2 está na [página da aula 04](../aula-04/index.qmd#estudo-da-semana).

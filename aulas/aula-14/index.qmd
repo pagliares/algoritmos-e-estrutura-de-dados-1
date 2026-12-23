@@ -1,0 +1,31 @@
+---
+title: "Aula 14 · Insertion sort"
+subtitle: "Ter 21/09/2027 · 19h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+Inserir no trecho já ordenado; bom desempenho com dados quase ordenados.
+
+## Materiais
+
+- Livro: [capítulo 7, Bubble, selection e insertion sort](../../livro/07-ordenacao-simples.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 7** · Seg 20/09 a Dom 26/09 · aulas 13 e 14 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Terminar o [capítulo 7](../../livro/07-ordenacao-simples.qmd) do livro | 50 min |
+| Implementar os dois algoritmos sem olhar o material da aula | 1h20 |
+| Comparar os tempos dos três algoritmos com dados aleatórios, ordenados e em ordem inversa | 50 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

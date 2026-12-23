@@ -1,0 +1,111 @@
+# Registro de decisões da disciplina
+
+Decisões de planejamento da disciplina Algoritmos e Estruturas de Dados I (2027/02), em ordem cronológica. Cada entrada traz a data, o que foi decidido e o motivo. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
+
+Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta, pode mudar).
+
+---
+
+## 2026-12-23 · Identificação da disciplina
+
+**Decidido.** Algoritmos e Estruturas de Dados I, 60 h, semestre 2027/02, para o 2º período do bacharelado em Ciência de Dados do Instituto de Ciências Sociais Aplicadas (ICSA) da UNIFAL-MG, campus Varginha.
+
+- Professor: Prof. Rodrigo Martins Pagliares, ICSA/UNIFAL-MG.
+- Linguagem: Python.
+
+## 2026-12-23 · Ementa
+
+**Decidido.** A ementa oficial é:
+
+> Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estruturas de dados lineares: pesquisa, inserção, eliminação, visitas e ordenação; Ponteiros. Alocação dinâmica de memória. Tabelas Hash.
+
+## 2026-12-23 · Carga horária e horário
+
+**Decidido.** São 18 semanas letivas, com **36 aulas de 1h40min** (2 horas-aula de 50 min), que somam 60 h.
+
+- Segundas às 21h e terças às 19h, no Lab. Bloco B.
+- Aula 1: apresentação do programa. Aula 36: retrospectiva.
+- Provas nas aulas 20 e 33.
+
+## 2026-12-23 · Datas das aulas
+
+**Em avaliação.** As datas seguem o calendário acadêmico 2027 da UNIFAL-MG (aprovado em 5/10/2026), campus Varginha.
+
+- Sem aula: 6 e 7/9, 11 e 12/10, 1 e 2/11 e 15/11.
+- Reposições: 8/12 e 15/12 (quartas) valem como segunda; 16/12 (quinta) vale como terça.
+- **Pendente:** o calendário marca 8/12 como reposição de segunda e, ao mesmo tempo, como feriado municipal em Varginha. Sem esse dia, sobram 35 datas. Por isso a aula 32, que cairia nele, é a revisão para a Prova 2, a mais fácil de remanejar.
+
+| Aula | Data | Dia | Início |
+|:-:|:-:|---|:-:|
+| 1 | 02/08 | segunda | 21h |
+| 2 | 03/08 | terça | 19h |
+| 3 | 09/08 | segunda | 21h |
+| 4 | 10/08 | terça | 19h |
+| 5 | 16/08 | segunda | 21h |
+| 6 | 17/08 | terça | 19h |
+| 7 | 23/08 | segunda | 21h |
+| 8 | 24/08 | terça | 19h |
+| 9 | 30/08 | segunda | 21h |
+| 10 | 31/08 | terça | 19h |
+| 11 | 13/09 | segunda | 21h |
+| 12 | 14/09 | terça | 19h |
+| 13 | 20/09 | segunda | 21h |
+| 14 | 21/09 | terça | 19h |
+| 15 | 27/09 | segunda | 21h |
+| 16 | 28/09 | terça | 19h |
+| 17 | 04/10 | segunda | 21h |
+| 18 | 05/10 | terça | 19h |
+| 19 | 18/10 | segunda | 21h |
+| 20 | 19/10 | terça | 19h |
+| 21 | 25/10 | segunda | 21h |
+| 22 | 26/10 | terça | 19h |
+| 23 | 08/11 | segunda | 21h |
+| 24 | 09/11 | terça | 19h |
+| 25 | 16/11 | terça | 19h |
+| 26 | 22/11 | segunda | 21h |
+| 27 | 23/11 | terça | 19h |
+| 28 | 29/11 | segunda | 21h |
+| 29 | 30/11 | terça | 19h |
+| 30 | 06/12 | segunda | 21h |
+| 31 | 07/12 | terça | 19h |
+| 32 | 08/12 | quarta | 21h |
+| 33 | 13/12 | segunda | 21h |
+| 34 | 14/12 | terça | 19h |
+| 35 | 15/12 | quarta | 21h |
+| 36 | 16/12 | quinta | 19h |
+
+## 2026-12-23 · Repositório e site
+
+**Decidido.** Todo o conteúdo fica centralizado neste repositório, com site em Quarto publicado pelo GitHub Pages. Todas as mudanças são feitas por pull request.
+
+- O site segue a estrutura do de [Introdução à Ciência de Dados](https://github.com/pagliares/introducao-a-ciencia-de-dados): as mesmas páginas, uma página por aula, slides com versão em PDF e texto na primeira pessoa.
+- Cada disciplina tem a sua cor: azul em Introdução à Ciência de Dados, roxo em Visualização de Dados e verde nesta.
+
+## 2026-12-23 · Livro próprio no lugar de livros-texto
+
+**Decidido.** A disciplina não adota livro-texto. O material principal é um livro do professor, escrito e publicado capítulo a capítulo durante o semestre. A bibliografia da ementa continua na página Referências, para consulta.
+
+## 2026-12-23 · Lugar e nome do livro no site
+
+**Em avaliação.** O livro é uma seção própria do site, na pasta `livro/`, com item no menu logo depois de Início, menu lateral com os capítulos e uma chamada na página inicial. Cada página de aula aponta para o capítulo correspondente.
+
+- No menu, o nome é só "Livro". O título é *Algoritmos e Estruturas de Dados em Python*. "Livro Vivo" ficou de fora por ser tradução literal de *living book*, pouco usada em português. A ideia de livro que cresce aparece na apresentação, nos selos de situação e no registro de mudanças.
+- O livro fica no mesmo projeto Quarto do site, e não num projeto separado, para manter o menu, a busca e os links entre aulas e capítulos.
+
+## 2026-12-23 · Unidades, cronograma e capítulos
+
+**Em avaliação.** Seis unidades, numeradas de 1 a 6: complexidade, arrays e memória; recursão e pesquisa; ordenação; listas encadeadas; pilhas e filas; tabelas hash. O cronograma está em `_cronograma_tabela.md`, e o livro tem 18 capítulos com a mesma sequência.
+
+- Prova 1 sobre as aulas 2 a 18; Prova 2 sobre as aulas 21 a 31.
+- As aulas 34 e 35, depois da Prova 2, ficam para as apresentações do projeto final.
+
+## 2026-12-23 · Estudo em casa
+
+**Em avaliação.** Mesma regra das outras disciplinas: no mínimo 3h20 por semana, com o plano nas seções **Estudo da semana**. São 17 semanas com aula.
+
+## 2026-12-23 · Pendências
+
+- Pesos da avaliação, Prova Especial e recuperação.
+- Quantidade, temas e datas dos exercícios.
+- Enunciado do projeto final e semanas de preparação, que não podem ficar só na semana 17, a da Prova 2.
+- Programa de ensino em PDF e mapa de progresso, que existem no site de Introdução à Ciência de Dados e dependem dos itens acima.

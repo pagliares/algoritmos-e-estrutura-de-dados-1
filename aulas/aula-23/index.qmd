@@ -1,0 +1,21 @@
+---
+title: "Aula 23 · Lista encadeada II: pesquisar e eliminar"
+subtitle: "Seg 08/11/2027 · 21h · Unidade 4 · Listas encadeadas"
+---
+
+## Conteúdo
+
+Pesquisa; inserção em uma posição; eliminação de um nó; casos especiais.
+
+## Materiais
+
+- Livro: [capítulo 12, Listas simplesmente encadeadas](../../livro/12-listas-encadeadas.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 12 está na [página da aula 24](../aula-24/index.qmd#estudo-da-semana).

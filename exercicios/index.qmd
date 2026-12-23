@@ -1,0 +1,11 @@
+---
+title: "Exercícios"
+---
+
+Os exercícios avaliados da disciplina ficam nesta página, com o enunciado, a data de lançamento e a data de entrega de cada um.
+
+::: {.callout-note}
+Em definição. Publicarei aqui a quantidade, os temas e as datas antes do início do semestre.
+:::
+
+Cada capítulo do [livro](../livro/index.qmd) também termina com exercícios para praticar, que não valem nota.

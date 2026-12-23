@@ -1,0 +1,39 @@
+---
+title: "Estudo em casa"
+---
+
+## A regra
+
+Cada semana tem duas aulas de 1h40, ou 3h20 em sala. Fora da sala, reserve **no mínimo o mesmo tempo: 3h20 por semana**. Esse estudo pode ser a leitura do [livro](livro/index.qmd) ou a prática de Python. A página da aula de cada semana traz, em **Estudo da semana**, as atividades e o tempo estimado de cada uma.
+
+Nas semanas de prova, as 3h20 vão para a revisão. Nas semanas de exercício ou de projeto, vão para esse trabalho.
+
+Os tempos são estimativas. Se uma atividade levar muito mais do que o previsto, anote onde travou e leve a dúvida para a aula. Isso me ajuda a ajustar o planejamento.
+
+## Como contar as semanas
+
+A semana de estudo começa na segunda, com a primeira aula, e vai até o domingo. O semestre tem 17 semanas com aula. As semanas de 6/9, 11/10 e 1/11 não têm aula na segunda nem na terça, por causa dos feriados e recessos, e servem para pôr o estudo em dia.
+
+## Semana a semana
+
+| Semana | Período | Aulas | Foco das 3h20 | Onde está o Estudo da semana |
+|:-:|---|:-:|---|---|
+| 1 | 02/08 a 08/08 | 1–2 | Estudo: algoritmos e estruturas de dados | [Aula 02](aulas/aula-02/index.qmd#estudo-da-semana) |
+| 2 | 09/08 a 15/08 | 3–4 | Estudo: análise de algoritmos | [Aula 04](aulas/aula-04/index.qmd#estudo-da-semana) |
+| 3 | 16/08 a 22/08 | 5–6 | Estudo: memória, referências e arrays | [Aula 06](aulas/aula-06/index.qmd#estudo-da-semana) |
+| 4 | 23/08 a 29/08 | 7–8 | Estudo: arrays dinâmicos e recursão | [Aula 08](aulas/aula-08/index.qmd#estudo-da-semana) |
+| 5 | 30/08 a 05/09 | 9–10 | Estudo: recursão e pesquisa sequencial | [Aula 10](aulas/aula-10/index.qmd#estudo-da-semana) |
+| 6 | 13/09 a 19/09 | 11–12 | Estudo: pesquisa binária e bubble sort | [Aula 12](aulas/aula-12/index.qmd#estudo-da-semana) |
+| 7 | 20/09 a 26/09 | 13–14 | Estudo: selection sort e insertion sort | [Aula 14](aulas/aula-14/index.qmd#estudo-da-semana) |
+| 8 | 27/09 a 03/10 | 15–16 | Estudo: merge sort | [Aula 16](aulas/aula-16/index.qmd#estudo-da-semana) |
+| 9 | 04/10 a 10/10 | 17–18 | Estudo: quick sort e ordenação na prática | [Aula 18](aulas/aula-18/index.qmd#estudo-da-semana) |
+| 10 | 18/10 a 24/10 | 19–20 | **Revisão:** Prova 1 (19/10) | [Aula 19](aulas/aula-19/index.qmd#estudo-da-semana) |
+| 11 | 25/10 a 31/10 | 21–22 | Estudo: classes, nós e lista encadeada | [Aula 22](aulas/aula-22/index.qmd#estudo-da-semana) |
+| 12 | 08/11 a 14/11 | 23–24 | Estudo: listas encadeadas | [Aula 24](aulas/aula-24/index.qmd#estudo-da-semana) |
+| 13 | 15/11 a 21/11 | 25 | Estudo: pilhas | [Aula 25](aulas/aula-25/index.qmd#estudo-da-semana) |
+| 14 | 22/11 a 28/11 | 26–27 | Estudo: aplicações de pilhas e filas | [Aula 27](aulas/aula-27/index.qmd#estudo-da-semana) |
+| 15 | 29/11 a 05/12 | 28–29 | Estudo: deques e tabelas hash | [Aula 29](aulas/aula-29/index.qmd#estudo-da-semana) |
+| 16 | 06/12 a 12/12 | 30–32 | **Revisão:** Prova 2 (13/12) | [Aula 31](aulas/aula-31/index.qmd#estudo-da-semana) |
+| 17 | 13/12 a 19/12 | 33–36 | Prova 2 (13/12) e projeto final (14/12 e 15/12): plano em definição | [Aula 33](aulas/aula-33/index.qmd#estudo-da-semana) |
+
+O melhor jeito de aprender estruturas de dados é escrever cada uma delas sem olhar o material e testar os casos extremos: estrutura vazia, com um elemento e cheia.

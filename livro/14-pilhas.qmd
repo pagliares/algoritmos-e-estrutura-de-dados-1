@@ -1,0 +1,12 @@
+---
+title: "14. Pilhas"
+subtitle: "Unidade 5 · Pilhas e filas"
+---
+
+[Em breve]{.selo .selo-breve} Este capítulo acompanha as aulas [25](../aulas/aula-25/index.qmd) e [26](../aulas/aula-26/index.qmd).
+
+## O que vem neste capítulo
+
+- Empilhar, desempilhar e consultar o topo
+- Implementação com array e com lista encadeada
+- Aplicações: parênteses balanceados, desfazer e expressões

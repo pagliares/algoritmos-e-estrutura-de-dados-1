@@ -1,0 +1,21 @@
+---
+title: "Aula 11 · Pesquisa binária"
+subtitle: "Seg 13/09/2027 · 21h · Unidade 2 · Recursão e pesquisa"
+---
+
+## Conteúdo
+
+Dividir o intervalo ao meio; versões iterativa e recursiva; por que os dados precisam estar ordenados.
+
+## Materiais
+
+- Livro: [capítulo 6, Pesquisa sequencial e pesquisa binária](../../livro/06-pesquisa.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 6 está na [página da aula 12](../aula-12/index.qmd#estudo-da-semana).

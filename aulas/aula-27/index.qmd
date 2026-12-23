@@ -1,0 +1,31 @@
+---
+title: "Aula 27 · Filas"
+subtitle: "Ter 23/11/2027 · 19h · Unidade 5 · Pilhas e filas"
+---
+
+## Conteúdo
+
+O primeiro a entrar é o primeiro a sair; implementação com lista encadeada e com array circular.
+
+## Materiais
+
+- Livro: [capítulo 15, Filas](../../livro/15-filas.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 14** · Seg 22/11 a Dom 28/11 · aulas 26 e 27 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Escrever um verificador de parênteses, colchetes e chaves balanceados | 1h |
+| Ler o [capítulo 15](../../livro/15-filas.qmd) do livro | 50 min |
+| Implementar uma fila com array circular e testar quando ela enche e esvazia | 1h10 |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

@@ -1,0 +1,21 @@
+---
+title: "Aula 21 · Classes, objetos e nós"
+subtitle: "Seg 25/10/2027 · 21h · Unidade 4 · Listas encadeadas"
+---
+
+## Conteúdo
+
+Revisão de classes e objetos em Python; o nó: um dado e uma referência ao próximo.
+
+## Materiais
+
+- Livro: [capítulo 11, Classes, objetos e nós](../../livro/11-classes-objetos-e-nos.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 11 está na [página da aula 22](../aula-22/index.qmd#estudo-da-semana).

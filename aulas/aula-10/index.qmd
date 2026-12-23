@@ -1,0 +1,32 @@
+---
+title: "Aula 10 · Pesquisa sequencial"
+subtitle: "Ter 31/08/2027 · 19h · Unidade 2 · Recursão e pesquisa"
+---
+
+## Conteúdo
+
+Percorrer uma sequência; sentinela; melhor caso, pior caso e caso médio.
+
+## Materiais
+
+- Livro: [capítulo 6, Pesquisa sequencial e pesquisa binária](../../livro/06-pesquisa.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 5** · Seg 30/08 a Dom 05/09 · aulas 9 e 10 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Terminar o [capítulo 5](../../livro/05-recursao.qmd) do livro | 40 min |
+| Reescrever com repetição duas das funções recursivas da semana 4 | 50 min |
+| Ler o [capítulo 6](../../livro/06-pesquisa.qmd) do livro, a parte de pesquisa sequencial | 30 min |
+| Implementar a pesquisa sequencial e contar as comparações em cada caso | 1h |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

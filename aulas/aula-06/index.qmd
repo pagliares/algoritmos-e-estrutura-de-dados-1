@@ -1,0 +1,32 @@
+---
+title: "Aula 06 · Arrays na memória"
+subtitle: "Ter 17/08/2027 · 19h · Unidade 1 · Complexidade, arrays e memória"
+---
+
+## Conteúdo
+
+Posições contíguas; acesso por índice; pesquisa, inserção e eliminação em um array.
+
+## Materiais
+
+- Livro: [capítulo 4, Arrays](../../livro/04-arrays.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 3** · Seg 16/08 a Dom 22/08 · aulas 5 e 6 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 3](../../livro/03-memoria-e-referencias.qmd) do livro | 1h |
+| Ler o [capítulo 4](../../livro/04-arrays.qmd) do livro, até a eliminação | 50 min |
+| Desenhar as referências na memória para três trechos de código com listas e cópias | 30 min |
+| Implementar inserção e eliminação em um array, deslocando os elementos | 40 min |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).

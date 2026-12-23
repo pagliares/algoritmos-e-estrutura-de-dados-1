@@ -1,0 +1,21 @@
+---
+title: "Aula 01 · Apresentação do Programa de Ensino"
+subtitle: "Seg 02/08/2027 · 21h · Abertura"
+---
+
+## Conteúdo
+
+Ementa, objetivos, cronograma e avaliação; o livro da disciplina; ambiente de trabalho.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-01-slides.pdf"}
+- [Livro da disciplina](../../livro/index.qmd)
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+O estudo em casa da semana 1 está na [página da aula 02](../aula-02/index.qmd#estudo-da-semana).

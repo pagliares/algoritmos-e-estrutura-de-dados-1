@@ -1,0 +1,31 @@
+---
+title: "Aula 16 · Merge sort II: implementação e custo"
+subtitle: "Ter 28/09/2027 · 19h · Unidade 3 · Ordenação"
+---
+
+## Conteúdo
+
+Implementação recursiva; O(n log n); memória auxiliar.
+
+## Materiais
+
+- Livro: [capítulo 8, Merge sort](../../livro/08-merge-sort.qmd)
+- Slides e notebook: em breve
+
+## Entregas
+
+Nesta aula não há nada para me entregar.
+
+## Estudo da semana
+
+**Semana 8** · Seg 27/09 a Dom 03/10 · aulas 15 e 16 · total: **3h20**
+
+| Atividade | Tempo |
+|---|:-:|
+| Ler o [capítulo 8](../../livro/08-merge-sort.qmd) do livro | 1h |
+| Simular no papel o merge sort de uma lista de oito números | 30 min |
+| Implementar a intercalação e o merge sort, com testes | 1h30 |
+| Anotar as dúvidas para levar à próxima aula | 20 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).
