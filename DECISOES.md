@@ -133,6 +133,14 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 - O resultado do piloto serve para decidir se haverá uma coleção de simuladores e se o método vale para os outros capítulos.
 
+## 2026-12-23 · Livro em capítulos e seções, com versão em PDF
+
+**Decidido.** O livro passa a ter seis capítulos, um por unidade da disciplina, divididos em 18 seções numeradas de 1.1 a 6.2, como no livro de Visualização de Dados. Substitui a divisão em 18 capítulos das entradas anteriores: o antigo capítulo 9, Quick sort, é agora a seção 3.3.
+
+- O termo "unidade" continua no cronograma, nas páginas das aulas e no programa de ensino.
+- O livro pode ser baixado em PDF na página do livro. O arquivo é gerado de novo a cada publicação do site, e a capa traz a data da versão.
+- No PDF, os simuladores dão lugar a tabelas e a links para o site.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

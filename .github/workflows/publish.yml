@@ -23,6 +23,8 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Renderizar site
         run: quarto render
+      - name: Gerar livro em PDF
+        run: python3 scripts/livro_pdf.py _site
       - uses: actions/setup-node@v4
         with:
           node-version: 20

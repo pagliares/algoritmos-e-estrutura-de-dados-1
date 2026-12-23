@@ -14,9 +14,9 @@ Todo o material (livro, cronograma, slides, notebooks, exercícios e projeto fin
 _quarto.yml               configuração do site (Quarto), com o menu lateral do livro
 index.qmd                 página inicial
 livro/
-  index.qmd               apresentação, sumário com a situação dos capítulos, registro de mudanças
-  NN-nome.qmd             um arquivo por capítulo
-  _modelo-capitulo.qmd    modelo para escrever um capítulo (não é publicado)
+  index.qmd               apresentação, sumário com a situação das seções, registro de mudanças
+  C-S-nome.qmd            um arquivo por seção (C é o capítulo, S é a seção)
+  _modelo-secao.qmd       modelo para escrever uma seção (não é publicado)
 simuladores/              simuladores interativos usados no livro (HTML, CSS e JavaScript, sem dependências)
 cronograma.qmd            cronograma do semestre
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
@@ -33,33 +33,58 @@ aulas/aula-NN/
 exercicios/               página dos exercícios (sem nota)
 projeto/                  enunciado do projeto final
 recursos/                 estilos do site e dos slides, capa e fundos
-scripts/                  geração da capa, dos fundos e dos slides em PDF
+scripts/                  geração da capa, dos fundos, dos slides em PDF e do livro em PDF
 DECISOES.md               registro das decisões de planejamento da disciplina
 .github/workflows/        publicação automática do site
 ```
 
 ## Para o professor
 
-### Escrever um capítulo do livro
+### Escrever uma seção do livro
 
-1. Abra o arquivo do capítulo em `livro/` e use `_modelo-capitulo.qmd` como ponto de partida. Mantenha o número no título (`"4. Arrays"`).
-2. Troque o selo no alto do capítulo e no sumário (`livro/index.qmd`):
+O livro tem seis capítulos, um por unidade da disciplina, divididos em seções.
+
+1. Abra o arquivo da seção em `livro/` e use `_modelo-secao.qmd` como ponto de partida. Mantenha o número no título (`"1.4 Arrays"`).
+2. Troque o selo no alto da seção e no sumário (`livro/index.qmd`):
 
    ```markdown
    [Em breve]{.selo .selo-breve}
    [Em construção]{.selo .selo-construcao}
-   [Publicado]{.selo .selo-publicado}
+   [Publicada]{.selo .selo-publicado}
    ```
 
 3. Anote a publicação no **Registro de mudanças** de `livro/index.qmd`.
 
-Para criar um capítulo novo, inclua o arquivo também no `sidebar` do `_quarto.yml`.
+Para criar uma seção nova, inclua o arquivo também no `sidebar` do `_quarto.yml`. O PDF do livro segue a ordem desse menu.
 
-O site mostra o código dos capítulos sem executá-lo. Escreva a saída num bloco à parte quando ela for importante.
+O site mostra o código das seções sem executá-lo. Escreva a saída num bloco à parte quando ela for importante.
+
+### Livro em PDF
+
+Na publicação, o GitHub Actions reúne as seções num PDF com capa e sumário, em `livro/livro.pdf`. Para gerar no seu computador:
+
+```
+quarto render
+python3 scripts/livro_pdf.py
+```
+
+O que é interativo não funciona no PDF. Nesses trechos, escreva uma versão para cada formato:
+
+```markdown
+::: {.content-visible when-format="html"}
+Texto e simulador do site.
+:::
+
+::: {.content-visible when-format="typst"}
+Texto do PDF, com uma tabela ou um link para o simulador.
+:::
+```
+
+O estilo do PDF fica em `recursos/livro-pdf/`.
 
 ### Simulador de quick sort
 
-O simulador é usado no capítulo 9 e também tem uma página própria, para abrir em aula ou incorporar no Moodle: `simuladores/quick-sort.html`. O endereço da página escolhe o exercício:
+O simulador é usado na seção 3.3 e também tem uma página própria, para abrir em aula ou incorporar no Moodle: `simuladores/quick-sort.html`. O endereço da página escolhe o exercício:
 
 ```
 simuladores/quick-sort.html?vetor=5,3,8,1&previsao=chave&pivo=meio

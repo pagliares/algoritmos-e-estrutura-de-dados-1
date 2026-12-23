@@ -9,7 +9,7 @@ Posições contíguas; acesso por índice; pesquisa, inserção e eliminação e
 
 ## Materiais
 
-- Livro: [capítulo 4, Arrays](../../livro/04-arrays.qmd)
+- Livro: [seção 1.4, Arrays](../../livro/1-4-arrays.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,8 +22,8 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler o [capítulo 3](../../livro/03-memoria-e-referencias.qmd) do livro | 1h |
-| Ler o [capítulo 4](../../livro/04-arrays.qmd) do livro, até a eliminação | 50 min |
+| Ler a [seção 1.3](../../livro/1-3-memoria-e-referencias.qmd) do livro | 1h |
+| Ler a [seção 1.4](../../livro/1-4-arrays.qmd) do livro, até a eliminação | 50 min |
 | Desenhar as referências na memória para três trechos de código com listas e cópias | 30 min |
 | Implementar inserção e eliminação em um array, deslocando os elementos | 40 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |

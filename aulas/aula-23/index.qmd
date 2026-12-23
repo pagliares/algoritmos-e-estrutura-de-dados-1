@@ -9,7 +9,7 @@ Pesquisa; inserção em uma posição; eliminação de um nó; casos especiais.
 
 ## Materiais
 
-- Livro: [capítulo 12, Listas simplesmente encadeadas](../../livro/12-listas-encadeadas.qmd)
+- Livro: [seção 4.2, Listas simplesmente encadeadas](../../livro/4-2-listas-encadeadas.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

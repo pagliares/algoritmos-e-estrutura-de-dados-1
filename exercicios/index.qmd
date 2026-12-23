@@ -6,7 +6,7 @@ Os exercícios da disciplina **não valem nota**. Servem para praticar, descobri
 
 Você os encontra em dois lugares:
 
-- no fim de cada capítulo do [livro](../livro/index.qmd), conforme eu publicar os capítulos;
+- no fim de cada seção do [livro](../livro/index.qmd), conforme eu publicar as seções;
 - no **Estudo da semana** das páginas das aulas, reunido em [Estudo em casa](../estudo.qmd).
 
 Se eu preparar listas extras, elas entram nesta página. Tire suas dúvidas comigo na aula.

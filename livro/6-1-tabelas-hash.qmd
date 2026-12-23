@@ -1,0 +1,12 @@
+---
+title: "6.1 Funções e tabelas hash"
+subtitle: "Capítulo 6 · Tabelas hash"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
+
+## O que vem nesta seção
+
+- Da chave à posição
+- O que é uma boa função hash
+- Inserção, pesquisa e eliminação

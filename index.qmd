@@ -9,7 +9,7 @@ title-block-banner-color: "#ffffff"
 Bem-vindo ao site da disciplina. Aqui ficam o livro, o cronograma, os slides, os notebooks, os exercícios e o enunciado do projeto final.
 
 ::: {.chamada-livro}
-**Algoritmos e Estruturas de Dados em Python** é o livro da disciplina. Escrevo e publico os capítulos aqui no site, ao longo do semestre.
+**Algoritmos e Estruturas de Dados em Python** é o livro da disciplina. Escrevo e publico as seções aqui no site, ao longo do semestre. Também dá para baixar tudo em PDF.
 
 [Abrir o livro](livro/index.qmd){.btn .btn-success}
 :::
@@ -28,7 +28,7 @@ Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estrutur
 | Horário | Segundas das 21h às 22h40 e terças das 19h às 20h40 · Lab. Bloco B |
 | Semestre | 2027/02 (aulas de 2 de agosto a 16 de dezembro de 2027) |
 | Linguagem | Python |
-| Material | [Livro da disciplina](livro/index.qmd), escrito por mim e publicado aqui, capítulo a capítulo |
+| Material | [Livro da disciplina](livro/index.qmd), escrito por mim e publicado aqui, seção a seção, também em PDF |
 | Programa de ensino | [Baixar em PDF](programa-de-ensino.pdf) |
 | Avaliação | Duas provas (45% cada) e projeto final (10%) ([detalhes](avaliacao.qmd)) |
 | Estudo em casa | No mínimo 3h20 por semana, o mesmo tempo das aulas ([detalhes](estudo.qmd)) |
@@ -38,11 +38,11 @@ Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estrutur
 1. Veja o [cronograma](cronograma.qmd) do semestre.
 2. Prepare o [ambiente](ambiente.qmd). O caminho mais simples é o Google Colab, sem instalar nada.
 3. Antes de cada aula, abra a página dela pelo [cronograma](cronograma.qmd) para ver os materiais e o estudo da semana.
-4. Leia o capítulo correspondente do [livro](livro/index.qmd).
+4. Leia a seção correspondente do [livro](livro/index.qmd).
 
 ## Organização
 
-A disciplina se divide em seis unidades, as mesmas do livro:
+A disciplina se divide em seis unidades. Cada uma corresponde a um capítulo do livro:
 
 | Unidade | Aulas | Tópico da ementa |
 |---|:-:|---|

@@ -9,7 +9,7 @@ Dividir o intervalo ao meio; versões iterativa e recursiva; por que os dados pr
 
 ## Materiais
 
-- Livro: [capítulo 6, Pesquisa sequencial e pesquisa binária](../../livro/06-pesquisa.qmd)
+- Livro: [seção 2.2, Pesquisa sequencial e pesquisa binária](../../livro/2-2-pesquisa.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

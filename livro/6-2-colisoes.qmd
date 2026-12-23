@@ -1,0 +1,14 @@
+---
+title: "6.2 Colisões"
+subtitle: "Capítulo 6 · Tabelas hash"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [30](../aulas/aula-30/index.qmd) e [31](../aulas/aula-31/index.qmd).
+
+## O que vem nesta seção
+
+- Por que há colisões
+- Encadeamento
+- Endereçamento aberto com sondagem linear
+- Fator de carga e redimensionamento
+- `dict` e `set` por dentro

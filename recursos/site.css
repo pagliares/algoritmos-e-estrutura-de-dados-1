@@ -182,9 +182,9 @@ body:not(.quarto-dark) footer.footer .nav-footer a:hover { color: #ffffff; }
 body.quarto-dark footer.footer { background: transparent; }
 
 /* ===== Livro =====
-   Selo com a situação de cada capítulo, usado no sumário e no alto do capítulo:
+   Selo com a situação de cada seção, usado no sumário e no alto da seção:
      [Em breve]{.selo .selo-breve}  [Em construção]{.selo .selo-construcao}
-     [Publicado]{.selo .selo-publicado} */
+     [Publicada]{.selo .selo-publicado} */
 .selo {
   display: inline-block; padding: 0.05rem 0.6rem; border-radius: 999px;
   font-size: 0.8rem; font-weight: 600; white-space: nowrap; border: 1px solid;
@@ -203,7 +203,7 @@ body.quarto-dark .selo-publicado { color: #8ff0d0; background: #0f4538; border-c
   border-left: 5px solid #ffc857; background: #eef8f4;
 }
 .chamada-livro p { margin: 0; }
-.chamada-livro .btn { white-space: nowrap; color: #fff; background: #0f6b57; border-color: #0f6b57; border-radius: 6px; }
-.chamada-livro .btn:hover { background: #0b5546; border-color: #0b5546; }
+.chamada-livro .btn, .botao-livro { white-space: nowrap; color: #fff !important; background: #0f6b57; border-color: #0f6b57; border-radius: 6px; }
+.chamada-livro .btn:hover, .botao-livro:hover { background: #0b5546; border-color: #0b5546; }
 body.quarto-dark .chamada-livro { background: #0f2f29; }
 @media (max-width: 767.98px) { .chamada-livro { flex-direction: column; align-items: flex-start; } }

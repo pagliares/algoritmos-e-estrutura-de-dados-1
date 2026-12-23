@@ -1,0 +1,13 @@
+---
+title: "1.3 Memória, referências e ponteiros"
+subtitle: "Capítulo 1 · Complexidade, arrays e memória"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [5](../aulas/aula-05/index.qmd).
+
+## O que vem nesta seção
+
+- Endereços de memória e ponteiros
+- Nomes, objetos e referências em Python
+- Objetos mutáveis, aliasing e cópias
+- Alocação e liberação de memória

@@ -9,7 +9,7 @@ Da chave à posição; o que é uma boa função hash; inserção e pesquisa.
 
 ## Materiais
 
-- Livro: [capítulo 17, Funções e tabelas hash](../../livro/17-tabelas-hash.qmd)
+- Livro: [seção 6.1, Funções e tabelas hash](../../livro/6-1-tabelas-hash.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,9 +22,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler o [capítulo 16](../../livro/16-deques.qmd) do livro | 30 min |
+| Ler a [seção 5.3](../../livro/5-3-deques.qmd) do livro | 30 min |
 | Resolver um problema curto com `collections.deque` | 40 min |
-| Ler o [capítulo 17](../../livro/17-tabelas-hash.qmd) do livro | 50 min |
+| Ler a [seção 6.1](../../livro/6-1-tabelas-hash.qmd) do livro | 50 min |
 | Escrever duas funções hash para textos e comparar como distribuem cem palavras | 1h |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

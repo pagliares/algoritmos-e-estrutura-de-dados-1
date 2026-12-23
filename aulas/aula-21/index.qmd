@@ -9,7 +9,7 @@ Revisão de classes e objetos em Python; o nó: um dado e uma referência ao pr�
 
 ## Materiais
 
-- Livro: [capítulo 11, Classes, objetos e nós](../../livro/11-classes-objetos-e-nos.qmd)
+- Livro: [seção 4.1, Classes, objetos e nós](../../livro/4-1-classes-objetos-e-nos.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

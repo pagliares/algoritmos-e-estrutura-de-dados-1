@@ -9,7 +9,7 @@ Crescimento de funções; O(1), O(log n), O(n), O(n²); custo de tempo e de mem�
 
 ## Materiais
 
-- Livro: [capítulo 2, Análise de algoritmos](../../livro/02-analise-de-algoritmos.qmd)
+- Livro: [seção 1.2, Análise de algoritmos](../../livro/1-2-analise-de-algoritmos.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,7 +22,7 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler o [capítulo 2](../../livro/02-analise-de-algoritmos.qmd) do livro | 1h20 |
+| Ler a [seção 1.2](../../livro/1-2-analise-de-algoritmos.qmd) do livro | 1h20 |
 | Contar as operações de cinco trechos curtos de código e dizer a ordem de crescimento de cada um | 1h |
 | Medir o tempo de uma função O(n) e de uma O(n²) para entradas de tamanhos crescentes | 40 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |

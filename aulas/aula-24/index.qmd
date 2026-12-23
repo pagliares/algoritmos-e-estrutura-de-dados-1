@@ -9,7 +9,7 @@ Referência ao anterior; lista circular; comparação com arrays.
 
 ## Materiais
 
-- Livro: [capítulo 13, Listas duplamente encadeadas e circulares](../../livro/13-listas-duplas-e-circulares.qmd)
+- Livro: [seção 4.3, Listas duplamente encadeadas e circulares](../../livro/4-3-listas-duplas-e-circulares.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,9 +22,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Terminar o [capítulo 12](../../livro/12-listas-encadeadas.qmd) do livro | 30 min |
+| Terminar a [seção 4.2](../../livro/4-2-listas-encadeadas.qmd) do livro | 30 min |
 | Completar a sua lista com pesquisa e eliminação, testando lista vazia e lista com um nó | 1h10 |
-| Ler o [capítulo 13](../../livro/13-listas-duplas-e-circulares.qmd) do livro | 40 min |
+| Ler a [seção 4.3](../../livro/4-3-listas-duplas-e-circulares.qmd) do livro | 40 min |
 | Transformar a sua lista em duplamente encadeada | 40 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

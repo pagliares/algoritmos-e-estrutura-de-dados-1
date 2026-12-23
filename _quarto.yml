@@ -63,36 +63,36 @@ website:
       contents:
         - text: "Sobre o livro"
           href: livro/index.qmd
-        - section: "Unidade 1 · Complexidade, arrays e memória"
+        - section: "Capítulo 1 · Complexidade, arrays e memória"
           contents:
-            - livro/01-algoritmos-e-estruturas.qmd
-            - livro/02-analise-de-algoritmos.qmd
-            - livro/03-memoria-e-referencias.qmd
-            - livro/04-arrays.qmd
-        - section: "Unidade 2 · Recursão e pesquisa"
+            - livro/1-1-algoritmos-e-estruturas.qmd
+            - livro/1-2-analise-de-algoritmos.qmd
+            - livro/1-3-memoria-e-referencias.qmd
+            - livro/1-4-arrays.qmd
+        - section: "Capítulo 2 · Recursão e pesquisa"
           contents:
-            - livro/05-recursao.qmd
-            - livro/06-pesquisa.qmd
-        - section: "Unidade 3 · Ordenação"
+            - livro/2-1-recursao.qmd
+            - livro/2-2-pesquisa.qmd
+        - section: "Capítulo 3 · Ordenação"
           contents:
-            - livro/07-ordenacao-simples.qmd
-            - livro/08-merge-sort.qmd
-            - livro/09-quick-sort.qmd
-            - livro/10-ordenacao-na-pratica.qmd
-        - section: "Unidade 4 · Listas encadeadas"
+            - livro/3-1-ordenacao-simples.qmd
+            - livro/3-2-merge-sort.qmd
+            - livro/3-3-quick-sort.qmd
+            - livro/3-4-ordenacao-na-pratica.qmd
+        - section: "Capítulo 4 · Listas encadeadas"
           contents:
-            - livro/11-classes-objetos-e-nos.qmd
-            - livro/12-listas-encadeadas.qmd
-            - livro/13-listas-duplas-e-circulares.qmd
-        - section: "Unidade 5 · Pilhas e filas"
+            - livro/4-1-classes-objetos-e-nos.qmd
+            - livro/4-2-listas-encadeadas.qmd
+            - livro/4-3-listas-duplas-e-circulares.qmd
+        - section: "Capítulo 5 · Pilhas e filas"
           contents:
-            - livro/14-pilhas.qmd
-            - livro/15-filas.qmd
-            - livro/16-deques.qmd
-        - section: "Unidade 6 · Tabelas hash"
+            - livro/5-1-pilhas.qmd
+            - livro/5-2-filas.qmd
+            - livro/5-3-deques.qmd
+        - section: "Capítulo 6 · Tabelas hash"
           contents:
-            - livro/17-tabelas-hash.qmd
-            - livro/18-colisoes.qmd
+            - livro/6-1-tabelas-hash.qmd
+            - livro/6-2-colisoes.qmd
   page-footer:
     # Foto do professor em círculo, à esquerda da identificação em duas linhas
     # (disciplina; professor, instituto e semestre). Tamanho, forma e arranjo

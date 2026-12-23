@@ -1,0 +1,13 @@
+---
+title: "4.3 Listas duplamente encadeadas e circulares"
+subtitle: "Capítulo 4 · Listas encadeadas"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [24](../aulas/aula-24/index.qmd).
+
+## O que vem nesta seção
+
+- A referência ao nó anterior
+- Inserção e eliminação nas duas pontas
+- Listas circulares
+- Lista encadeada ou array?

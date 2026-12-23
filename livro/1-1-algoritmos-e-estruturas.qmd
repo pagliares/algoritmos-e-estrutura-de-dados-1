@@ -1,0 +1,12 @@
+---
+title: "1.1 Algoritmos e estruturas de dados"
+subtitle: "Capítulo 1 · Complexidade, arrays e memória"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [2](../aulas/aula-02/index.qmd).
+
+## O que vem nesta seção
+
+- O que é um algoritmo e o que é uma estrutura de dados
+- Por que a escolha da estrutura muda o custo da solução
+- Um mesmo problema resolvido com duas estruturas diferentes

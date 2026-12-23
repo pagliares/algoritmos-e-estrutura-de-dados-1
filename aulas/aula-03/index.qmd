@@ -9,7 +9,7 @@ Medir tempo e contar operações; tamanho da entrada; melhor caso e pior caso.
 
 ## Materiais
 
-- Livro: [capítulo 2, Análise de algoritmos](../../livro/02-analise-de-algoritmos.qmd)
+- Livro: [seção 1.2, Análise de algoritmos](../../livro/1-2-analise-de-algoritmos.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

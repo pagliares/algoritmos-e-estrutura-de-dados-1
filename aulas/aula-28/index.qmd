@@ -9,7 +9,7 @@ Inserção e eliminação nas duas pontas; `collections.deque`; escolha da estru
 
 ## Materiais
 
-- Livro: [capítulo 16, Deques](../../livro/16-deques.qmd)
+- Livro: [seção 5.3, Deques](../../livro/5-3-deques.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

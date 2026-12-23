@@ -9,7 +9,7 @@ O que é um algoritmo; o que é uma estrutura de dados; a mesma tarefa com estru
 
 ## Materiais
 
-- Livro: [capítulo 1, Algoritmos e estruturas de dados](../../livro/01-algoritmos-e-estruturas.qmd)
+- Livro: [seção 1.1, Algoritmos e estruturas de dados](../../livro/1-1-algoritmos-e-estruturas.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,7 +22,7 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler o [capítulo 1](../../livro/01-algoritmos-e-estruturas.qmd) do livro | 1h |
+| Ler a [seção 1.1](../../livro/1-1-algoritmos-e-estruturas.qmd) do livro | 1h |
 | Preparar o [ambiente](../../ambiente.qmd) e rodar um primeiro programa | 30 min |
 | Rever listas, funções e repetições em Python, escrevendo três funções curtas que percorram uma lista | 1h30 |
 | Anotar as dúvidas para levar à próxima aula | 20 min |

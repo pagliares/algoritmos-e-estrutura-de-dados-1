@@ -17,7 +17,7 @@
 
   /* ===== 1. O algoritmo, quadro a quadro ===== */
 
-  // Mesmo código do capítulo. As linhas com "pivo" só aparecem nessa opção.
+  // Mesmo código da seção 3.3 do livro. As linhas com "pivo" só aparecem nessa opção.
   const CODIGO = [
     { id: "def-qs", texto: "def quick_sort(v, ini, fim):" },
     { id: "se", texto: "    if ini < fim:" },

@@ -9,7 +9,7 @@ Implementação recursiva; O(n log n); memória auxiliar.
 
 ## Materiais
 
-- Livro: [capítulo 8, Merge sort](../../livro/08-merge-sort.qmd)
+- Livro: [seção 3.2, Merge sort](../../livro/3-2-merge-sort.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,7 +22,7 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler o [capítulo 8](../../livro/08-merge-sort.qmd) do livro | 1h |
+| Ler a [seção 3.2](../../livro/3-2-merge-sort.qmd) do livro | 1h |
 | Simular no papel o merge sort de uma lista de oito números | 30 min |
 | Implementar a intercalação e o merge sort, com testes | 1h30 |
 | Anotar as dúvidas para levar à próxima aula | 20 min |

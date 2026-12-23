@@ -9,7 +9,7 @@ Comparação dos algoritmos vistos; `sorted` e `sort` do Python; ordenar por uma
 
 ## Materiais
 
-- Livro: [capítulo 10, Ordenação na prática](../../livro/10-ordenacao-na-pratica.qmd)
+- Livro: [seção 3.4, Ordenação na prática](../../livro/3-4-ordenacao-na-pratica.qmd)
 - Slides e notebook: em breve
 
 ## Entregas
@@ -22,9 +22,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler o [capítulo 9](../../livro/09-quick-sort.qmd) do livro | 50 min |
+| Ler a [seção 3.3](../../livro/3-3-quick-sort.qmd) do livro | 50 min |
 | Implementar o quick sort e provocar o pior caso | 1h10 |
-| Ler o [capítulo 10](../../livro/10-ordenacao-na-pratica.qmd) do livro | 30 min |
+| Ler a [seção 3.4](../../livro/3-4-ordenacao-na-pratica.qmd) do livro | 30 min |
 | Ordenar uma pequena tabela de dados por mais de uma chave com `sorted` | 30 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

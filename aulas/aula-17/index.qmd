@@ -9,7 +9,7 @@ Pivô e partição; caso médio e pior caso; escolha do pivô.
 
 ## Materiais
 
-- Livro: [capítulo 9, Quick sort](../../livro/09-quick-sort.qmd)
+- Livro: [seção 3.3, Quick sort](../../livro/3-3-quick-sort.qmd)
 - Slides e notebook: em breve
 
 ## Entregas

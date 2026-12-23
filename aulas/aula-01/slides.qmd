@@ -56,8 +56,9 @@ Aula 01
 ## O livro da disciplina
 
 - **Algoritmos e Estruturas de Dados em Python**, escrito por mim para esta turma.
-- Publico os capítulos no site ao longo do semestre.
-- Cada capítulo acompanha uma ou mais aulas e termina com exercícios para praticar.
+- São seis capítulos, um por unidade, divididos em seções.
+- Publico as seções no site ao longo do semestre, também em PDF.
+- Cada seção acompanha uma ou mais aulas e termina com exercícios para praticar.
 - Achou um erro ou um trecho confuso? Me avise: o texto melhora com a sua leitura.
 
 ## Avaliação e datas
