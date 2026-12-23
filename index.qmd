@@ -24,11 +24,12 @@ Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estrutur
 |---|---|
 | Disciplina | Algoritmos e Estruturas de Dados I · 2º período |
 | Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
-| Carga horária | 60h (36 aulas de 1h40, duas vezes por semana, em um total de 18 semanas) |
+| Carga horária | 60h, sendo 30h teóricas e 30h práticas (36 aulas de 1h40, duas vezes por semana, em um total de 18 semanas) |
 | Horário | Segundas das 21h às 22h40 e terças das 19h às 20h40 · Lab. Bloco B |
 | Semestre | 2027/02 (aulas de 2 de agosto a 16 de dezembro de 2027) |
 | Linguagem | Python |
 | Material | [Livro da disciplina](livro/index.qmd), escrito por mim e publicado aqui, capítulo a capítulo |
+| Programa de ensino | [Baixar em PDF](programa-de-ensino.pdf) |
 | Avaliação | Duas provas (45% cada) e projeto final (10%) ([detalhes](avaliacao.qmd)) |
 | Estudo em casa | No mínimo 3h20 por semana, o mesmo tempo das aulas ([detalhes](estudo.qmd)) |
 
@@ -53,6 +54,6 @@ A disciplina se divide em seis unidades, as mesmas do livro:
 | 5. Pilhas e filas | 25–28 | Pilhas e filas |
 | 6. Tabelas hash | 29–31 | Tabelas hash |
 
-As aulas 19, 20, 32 e 33 são de revisão e prova, as aulas 34 e 35 ficam para o projeto final e a aula 36 é a retrospectiva.
+As aulas 19, 20, 32 e 33 são de revisão e prova, as aulas 34 e 35 ficam para o projeto final e a aula 36 é a retrospectiva, com o Instrumento de Recuperação de Aprendizagem.
 
 ![Prédio D do campus Varginha da UNIFAL-MG, sede do ICSA, em versão noturna com o céu inspirado na *Noite Estrelada*, de Van Gogh.](imagens/icsa-noite.jpg){fig-alt="Fachada do Prédio D do campus Varginha da UNIFAL-MG à noite, com o letreiro UNIFAL-MG na torre central e várias janelas acesas em amarelo. O céu é feito de espirais de pinceladas azuis, com uma lua crescente, estrelas com halos amarelos e grupos de pontos coloridos ligados por linhas, como uma constelação." width="100%"}

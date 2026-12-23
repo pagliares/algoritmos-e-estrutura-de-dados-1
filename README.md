@@ -21,6 +21,7 @@ cronograma.qmd            cronograma do semestre
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 estudo.qmd                regra e plano do estudo em casa (3h20 por semana)
 avaliacao.qmd             critérios de avaliação
+programa-de-ensino.pdf    programa de ensino, em versão sem os logos da UNIFAL-MG
 ambiente.qmd              como usar o Colab ou o ambiente local
 referencias.qmd           bibliografia da ementa
 professor.qmd             apresentação do professor

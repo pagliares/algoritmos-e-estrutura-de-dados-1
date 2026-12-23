@@ -8,6 +8,9 @@ project:
     - "!README.md"
     - "!DECISOES.md"
 
+  resources:
+    - programa-de-ensino.pdf
+
 lang: pt-BR
 
 # Texto justificado nos slides (ver recursos/slides-alinhamento.html)
