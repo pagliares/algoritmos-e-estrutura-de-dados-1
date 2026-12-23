@@ -10,7 +10,8 @@ O último a entrar é o primeiro a sair; implementação com array e com lista e
 ## Materiais
 
 - Livro: [seção 5.1, Pilhas](../../livro/5-1-pilhas.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-25-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 
@@ -22,7 +23,7 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Ler a [seção 5.1](../../livro/5-1-pilhas.qmd) do livro | 1h |
+| Ler a [seção 5.1](../../livro/5-1-pilhas.qmd) do livro, a Parte 1 | 1h |
 | Implementar a pilha com array e com lista encadeada | 1h20 |
 | Comparar o custo das duas versões e anotar as conclusões | 40 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |

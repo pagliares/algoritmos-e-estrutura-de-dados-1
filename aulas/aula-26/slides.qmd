@@ -1,0 +1,212 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 26 · Aplicações de pilhas"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Aplicações de pilhas {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 26
+:::
+
+::: {.secao-livro}
+Livro · seção 5.1
+:::
+
+## Roteiro da aula
+
+- Parênteses balanceados
+- Desfazer e refazer
+- Expressões em notação pós-fixa
+- Laboratório
+
+::: {.notes}
+Sugestão de tempo: parênteses, 25 min; desfazer e refazer, 20 min; expressões, 20 min; laboratório, 30 min; resumo, 5 min.
+:::
+
+## Contar resolve?
+
+Um editor de código avisa quando falta fechar um parêntese. Quais destes textos estão corretos?
+
+- `(2 + 3) * [4 - 1]`
+- `(2 + 3`
+- `([)]`
+
+Basta contar quantos abrem e quantos fecham?
+
+::: {.notes}
+No terceiro, as contagens fecham, mas a ordem está errada.
+:::
+
+## A ideia: o último que abriu
+
+Cada símbolo que fecha combina com o **último que abriu e ainda não fechou**. É o topo de uma pilha.
+
+- Abre: empilhar.
+- Fecha: desempilhar e conferir se combina.
+- Fim do texto: a pilha precisa estar vazia.
+
+## Visualização: `{[()]}` e `([)]` {.codigo-compacto}
+
+| Texto | Símbolo | Ação | Pilha, do fundo para o topo |
+|:-:|:-:|---|---|
+| `{[()]}` | `{` | empilhar | `{` |
+| | `[` | empilhar | `{ [` |
+| | `(` | empilhar | `{ [ (` |
+| | `)` | combina com `(` | `{ [` |
+| | `]` | combina com `[` | `{` |
+| | `}` | combina com `{` | vazia: balanceado |
+| `([)]` | `(` | empilhar | `(` |
+| | `[` | empilhar | `( [` |
+| | `)` | não combina com `[` | erro |
+
+## Implementação: parênteses balanceados {.codigo-compacto}
+
+```python
+PARES = {")": "(", "]": "[", "}": "{"}
+
+def balanceado(texto):
+    abertos = PilhaArray()
+    for simbolo in texto:
+        if simbolo in "([{":
+            abertos.empilhar(simbolo)
+        elif simbolo in ")]}":
+            if abertos.esta_vazia():
+                return False
+            if abertos.desempilhar() != PARES[simbolo]:
+                return False
+    return abertos.esta_vazia()
+```
+
+São três formas de falhar. Qual linha trata cada uma? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20PilhaArray%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.itens%20%3D%20%5B%5D%0A%0A%20%20%20%20def%20esta_vazia%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20len%28self.itens%29%20%3D%3D%200%0A%0A%20%20%20%20def%20empilhar%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20self.itens.append%28dado%29%0A%0A%20%20%20%20def%20desempilhar%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20self.itens.pop%28%29%0A%0APARES%20%3D%20%7B%22%29%22%3A%20%22%28%22%2C%20%22%5D%22%3A%20%22%5B%22%2C%20%22%7D%22%3A%20%22%7B%22%7D%0A%0Adef%20balanceado%28texto%29%3A%0A%20%20%20%20abertos%20%3D%20PilhaArray%28%29%0A%20%20%20%20for%20simbolo%20in%20texto%3A%0A%20%20%20%20%20%20%20%20if%20simbolo%20in%20%22%28%5B%7B%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20abertos.empilhar%28simbolo%29%0A%20%20%20%20%20%20%20%20elif%20simbolo%20in%20%22%29%5D%7D%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20abertos.esta_vazia%28%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20abertos.desempilhar%28%29%20%21%3D%20PARES%5Bsimbolo%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20return%20abertos.esta_vazia%28%29%0A%0Aprint%28balanceado%28%22%7B%5B%28%29%5D%7D%22%29%29%0Aprint%28balanceado%28%22%28%5B%29%5D%22%29%29&mode=display&py=311).
+
+::: {.notes}
+Fechar sem ter aberto: primeiro return False. Fechar o símbolo errado: segundo. Abrir sem fechar: a última linha.
+:::
+
+## Desfazer e refazer: duas pilhas
+
+![](../../livro/figuras/5-1-desfazer.svg){fig-alt="Ao desfazer, o texto atual vai para a pilha desfeitos, e o topo de feitos vira o texto atual." width="78%" fig-align="center"}
+
+## Implementação: desfazer e refazer {.codigo-compacto}
+
+```python
+class Editor:
+    def __init__(self):
+        self.texto = ""
+        self.feitos = PilhaArray()
+        self.desfeitos = PilhaArray()
+
+    def escrever(self, trecho):
+        self.feitos.empilhar(self.texto)
+        self.texto += trecho
+        self.desfeitos = PilhaArray()
+
+    def desfazer(self):
+        if not self.feitos.esta_vazia():
+            self.desfeitos.empilhar(self.texto)
+            self.texto = self.feitos.desempilhar()
+```
+
+`refazer` é o espelho de `desfazer`. Por que `escrever` esvazia `desfeitos`?
+
+::: {.notes}
+Depois de escrever algo novo, o que foi desfeito não continua mais o texto atual.
+:::
+
+## Expressões sem parênteses
+
+Na **notação pós-fixa**, o operador vem depois dos dois valores:
+
+| Notação comum | Notação pós-fixa |
+|---|---|
+| `(3 + 4) * 2` | `3 4 + 2 *` |
+| `3 + 4 * 2` | `3 4 2 * +` |
+
+- Número: empilhar.
+- Operador: desempilhar dois valores, calcular e empilhar o resultado.
+
+## Visualização: `8 3 2 * -`
+
+| Item | Ação | Pilha, do fundo para o topo |
+|:-:|---|---|
+| `8` | empilhar | 8 |
+| `3` | empilhar | 8 3 |
+| `2` | empilhar | 8 3 2 |
+| `*` | 3 × 2 = 6 | 8 6 |
+| `-` | 8 − 6 = 2 | 2 |
+
+O **primeiro** a sair da pilha é o valor da **direita**.
+
+## Previsão: responda no papel
+
+1. Em `(()` e em `())`, em que momento o erro aparece?
+2. Qual é a maior altura da pilha ao verificar `((())())`?
+3. Calcule `5 1 2 + 4 * + 3 -`, desenhando a pilha.
+4. No editor: escreve "A", escreve "B", desfaz, escreve "C", refaz. Qual é o texto?
+
+## Conferindo
+
+1. Em `(()`, só no fim: a pilha não está vazia. Em `())`, no último símbolo: a pilha já está vazia.
+2. Três.
+3. O resultado é 14. A pilha passa por 5 1 2, depois 5 3, 5 3 4, 5 12, 17, 17 3 e 14.
+4. "AC". Refazer não tem efeito, e o "B" se perdeu.
+
+## Implementação: expressões {.codigo-compacto}
+
+```python
+def avaliar(expressao):
+    valores = PilhaArray()
+    for item in expressao.split():
+        if item in ["+", "-", "*", "/"]:
+            b = valores.desempilhar()
+            a = valores.desempilhar()
+            valores.empilhar(calcular(a, item, b))
+        else:
+            valores.empilhar(float(item))
+    resultado = valores.desempilhar()
+    if not valores.esta_vazia():
+        raise ValueError("faltam operadores")
+    return resultado
+```
+
+`calcular(a, operador, b)` faz a conta com um `if` para cada operador. O que acontece com `3 +`? E com `3 4`?
+
+::: {.notes}
+Com "3 +", o segundo desempilhar causa o erro pilha vazia. Com "3 4", sobram valores, e a função levanta ValueError.
+:::
+
+## No laboratório
+
+1. Escreva `balanceado` e teste com um texto para cada forma de falhar.
+2. Escreva `calcular` e `avaliar`. Confira com `3 4 + 2 *`, que dá 14, e `8 3 2 * -`, que dá 2.
+3. Complete o `Editor` com `refazer`.
+4. **Desafio:** converta a notação comum para a pós-fixa, com uma pilha de operadores.
+
+::: {.notes}
+O item 1 volta no Estudo da semana, com o teste de todos os textos de até 6 símbolos. O desafio está resolvido no exercício 5 da seção 5.1.
+:::
+
+## Resumo
+
+- Use uma pilha quando o **mais recente** precisa ser resolvido primeiro.
+- `balanceado` e `avaliar` passam uma vez pela entrada: **O(n)**.
+- Recursão e pilha são parentes: toda recursão pode ser escrita com repetição e uma pilha.
+
+Na próxima aula: e quando o **mais antigo** precisa sair primeiro?
+
+**Para estudar:** [seção 5.1 do livro, Parte 2](../../livro/5-1-pilhas.qmd), e o [Estudo da semana](../aula-27/index.qmd#estudo-da-semana).

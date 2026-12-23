@@ -3,10 +3,424 @@ title: "5.3 Deques"
 subtitle: "Capítulo 5 · Pilhas e filas"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [28](../aulas/aula-28/index.qmd).
 
-## O que vem nesta seção
+Uma estação meteorológica envia uma leitura de temperatura por hora. O painel mostra a média das **últimas 24 horas**. A cada nova leitura, uma entra e a mais antiga sai. Até aqui, é uma fila.
 
-- Operações nas duas pontas
-- `collections.deque`
-- Como escolher entre pilha, fila e deque
+Agora o painel precisa mostrar também a **maior** temperatura das últimas 24 horas. Vamos ver que a solução mais rápida elimina elementos nas **duas** pontas. Nem a pilha nem a fila permitem isso.
+
+A estrutura que permite inserir e eliminar nas duas pontas é o **deque**, de *double-ended queue*, fila de duas pontas. Ela fecha o capítulo, e com ela podemos responder a uma pergunta prática: qual estrutura usar em cada problema?
+
+## 1. O conceito
+
+O deque tem quatro operações principais, duas em cada ponta. A pilha e a fila são deques em que só usamos algumas delas:
+
+| Estrutura | Inserir no início | Inserir no fim | Eliminar no início | Eliminar no fim |
+|---|:-:|:-:|:-:|:-:|
+| Pilha | | sim | | sim |
+| Fila | | sim | sim | |
+| Deque | sim | sim | sim | sim |
+
+: {tbl-colwidths="[16,21,21,21,21]"}
+
+### Você já tem um deque
+
+Que estrutura faz as quatro operações em O(1)? A **lista duplamente encadeada** da [seção 4.3](4-3-listas-duplas-e-circulares.qmd). A `ListaDupla` já tem `inserir_inicio`, `inserir_fim`, `eliminar_inicio` e `eliminar_fim`. Não falta nada.
+
+A lista simples não serve, porque eliminar no fim custa O(n). O array dinâmico também não, porque o início é caro. Um array circular serve, com um cuidado a mais, que fica para os exercícios.
+
+### O deque do Python
+
+O Python traz um deque pronto, no módulo `collections`:
+
+| Operação | `collections.deque` | Custo |
+|---|---|:-:|
+| Inserir no fim | `d.append(x)` | O(1) |
+| Inserir no início | `d.appendleft(x)` | O(1) |
+| Eliminar no fim | `d.pop()` | O(1) |
+| Eliminar no início | `d.popleft()` | O(1) |
+| Consultar as pontas | `d[0]` e `d[-1]` | O(1) |
+| Acessar o meio | `d[i]` | O(n) |
+
+: {tbl-colwidths="[36,42,22]"}
+
+No CPython, ele é uma lista duplamente encadeada de **blocos**, e cada bloco é um pequeno array com 64 referências. Isso junta as vantagens das duas estruturas: as pontas são baratas, como na lista encadeada, e os elementos ocupam pouca memória, como no array. O meio continua longe, porque é preciso passar de bloco em bloco.
+
+## 2. Visualização
+
+![As quatro operações do deque.](figuras/5-3-deque.svg){fig-alt="Um deque com 7, 2 e 9. Na ponta esquerda, appendleft insere e popleft elimina. Na ponta direita, append insere e pop elimina." width="85%"}
+
+### O máximo de uma janela
+
+Queremos o maior valor de cada **janela** de k elementos vizinhos. Com `[5, 3, 4, 1, 2]` e k = 3, as janelas são `5 3 4`, `3 4 1` e `4 1 2`, e os máximos são 5, 4 e 4.
+
+Procurar o máximo em cada janela repete muito trabalho. A ideia que evita isso: quando chega um valor, todos os **menores que vieram antes** dele podem ser esquecidos. Eles saem da janela mais cedo e, enquanto estiverem nela, nunca serão o máximo.
+
+O deque guarda só os candidatos, em ordem decrescente. O máximo está sempre no início:
+
+| Chega | Sai do fim (menor) | Sai do início (fora da janela) | Candidatos | Máximo |
+|:-:|:-:|:-:|:-:|:-:|
+| 5 | | | 5 | |
+| 3 | | | 5 3 | |
+| 4 | 3 | | 5 4 | 5 |
+| 1 | | 5 | 4 1 | 4 |
+| 2 | 1 | | 4 2 | 4 |
+
+: {tbl-colwidths="[12,24,30,20,14]"}
+
+Nas duas primeiras linhas, a janela ainda não está completa. No [VisuAlgo, em Linked List](https://visualgo.net/en/list), o modo **Deque** mostra as operações nas duas pontas.
+
+## 3. Previsão do próximo passo {#sec-anote-5-3}
+
+1. Um deque vazio recebe `append(1)`, `append(2)`, `appendleft(3)`, `pop()`, `appendleft(4)` e `popleft()`. O que sobra?
+2. Um deque criado com `maxlen=3` só guarda três elementos. Se já está cheio e recebe um `append`, elimina o da outra ponta. O que ele contém depois de receber 1, 2, 3, 4 e 5?
+3. Faça a tabela dos candidatos para `[2, 6, 1, 4, 3]` e k = 3. Quais são os máximos?
+4. No laço que calcula os máximos, há outro laço, que elimina os menores. O custo total é O(n × k)?
+
+## 4. Implementação em Python
+
+### A `ListaDupla` como deque
+
+Uma palavra é um **palíndromo** se é igual de trás para a frente, como "arara". Com um deque, comparamos as duas pontas até sobrar no máximo uma letra:
+
+```python
+def palindromo(texto):
+    letras = ListaDupla()
+    for letra in texto:
+        letras.inserir_fim(letra)
+    while len(letras) > 1:
+        if letras.eliminar_inicio() != letras.eliminar_fim():
+            return False
+    return True
+
+print(palindromo("arara"), palindromo("pilha"), palindromo("osso"))
+```
+
+```
+True False True
+```
+
+### O `collections.deque`
+
+```python
+from collections import deque
+
+d = deque([7, 2, 9])
+d.append(4)
+d.appendleft(5)
+print(d)
+print(d.pop(), d.popleft())
+print(d[0], d[-1], len(d))
+```
+
+```
+deque([5, 7, 2, 9, 4])
+4 5
+7 9 3
+```
+
+Um deque vazio vale como falso em uma condição, como as listas, então `while d:` repete enquanto houver elementos. Eliminar de um deque vazio causa um `IndexError`.
+
+Com `maxlen`, ele guarda só os mais recentes. Cabe em uma linha o "últimos arquivos abertos" de um programa:
+
+```python
+recentes = deque(maxlen=3)
+for arquivo in ["aula.py", "notas.csv", "mapa.png", "texto.md"]:
+    recentes.append(arquivo)
+print(list(recentes))
+```
+
+```
+['notas.csv', 'mapa.png', 'texto.md']
+```
+
+### Média móvel
+
+De volta à estação. Em vez de somar as 24 leituras a cada hora, guardamos a soma, acrescentamos a que entra e descontamos a que sai:
+
+```python
+def medias_moveis(valores, k):
+    janela = deque()
+    soma = 0
+    medias = []
+    for valor in valores:
+        janela.append(valor)
+        soma += valor
+        if len(janela) > k:
+            soma -= janela.popleft()
+        if len(janela) == k:
+            medias.append(soma / k)
+    return medias
+
+print(medias_moveis([18, 20, 25, 24, 20], 3))
+```
+
+```
+[21.0, 23.0, 23.0]
+```
+
+### Máximo da janela
+
+Para saber se um candidato já saiu da janela, o deque guarda **posições**, e não valores:
+
+```python
+def maximos_da_janela(valores, k):
+    candidatos = deque()
+    maximos = []
+    for i in range(len(valores)):
+        while candidatos and valores[candidatos[-1]] <= valores[i]:
+            candidatos.pop()
+        candidatos.append(i)
+        if candidatos[0] == i - k:
+            candidatos.popleft()
+        if i >= k - 1:
+            maximos.append(valores[candidatos[0]])
+    return maximos
+
+print(maximos_da_janela([5, 3, 4, 1, 2], 3))
+```
+
+```
+[5, 4, 4]
+```
+
+A janela que termina na posição `i` começa em `i - k + 1`. Por isso a posição `i - k` acabou de sair. Veja as duas pontas em uso: `pop` elimina os menores no fim, e `popleft` elimina o que venceu, no início.
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+A `ListaDupla` e o `deque` devem se comportar da mesma forma:
+
+```python
+import random
+
+random.seed(42)
+for _ in range(300):
+    nosso, python = ListaDupla(), deque()
+    for _ in range(40):
+        valor = random.randint(0, 99)
+        sorteio = random.random()
+        if sorteio < 0.3:
+            nosso.inserir_inicio(valor)
+            python.appendleft(valor)
+        elif sorteio < 0.6 or not python:
+            nosso.inserir_fim(valor)
+            python.append(valor)
+        elif sorteio < 0.8:
+            assert nosso.eliminar_inicio() == python.popleft()
+        else:
+            assert nosso.eliminar_fim() == python.pop()
+        assert nosso.para_lista() == list(python)
+
+print("300 sequências corretas")
+```
+
+```
+300 sequências corretas
+```
+
+Para as janelas, o gabarito recalcula tudo a cada passo:
+
+```python
+def maximos_simples(valores, k):
+    return [max(valores[i:i + k]) for i in range(len(valores) - k + 1)]
+
+def medias_simples(valores, k):
+    return [sum(valores[i:i + k]) / k for i in range(len(valores) - k + 1)]
+
+random.seed(42)
+for _ in range(1000):
+    n = random.randint(1, 30)
+    valores = [random.randint(0, 9) for _ in range(n)]
+    k = random.randint(1, n)
+    assert maximos_da_janela(valores, k) == maximos_simples(valores, k)
+    assert medias_moveis(valores, k) == medias_simples(valores, k)
+
+print("1000 séries corretas")
+```
+
+```
+1000 séries corretas
+```
+
+O teste usa números inteiros. Com decimais, a soma guardada acumula pequenos erros de arredondamento, e as médias poderiam diferir nas últimas casas.
+
+### Quanto custa
+
+| Problema | Recalculando cada janela | Com deque |
+|---|:-:|:-:|
+| Médias móveis | O(n × k) | O(n) |
+| Máximos das janelas | O(n × k) | O(n) |
+
+: {tbl-colwidths="[36,36,28]"}
+
+No máximo da janela, um único elemento pode eliminar muitos candidatos. Mas cada posição entra no deque uma vez e sai no máximo uma vez. Somando todas as voltas, são no máximo n entradas e n saídas. É o mesmo raciocínio do custo amortizado da [seção 1.4](1-4-arrays.qmd).
+
+Tempos em milissegundos para os máximos de uma série de 100 mil valores, em uma execução de exemplo no Python 3.13:
+
+| k | Recalculando com `max` | Com deque |
+|--:|--:|--:|
+| 10 | 35 | 31 |
+| 100 | 94 | 17 |
+| 1000 | 1384 | 24 |
+
+: {tbl-colwidths="[20,44,36]"}
+
+Com janelas pequenas, recalcular é tão bom quanto. Com janelas grandes, o tempo do deque quase não depende de k.
+
+Em análise de dados, o pandas já traz essas contas prontas, com `rolling`. Agora você sabe por que elas são rápidas mesmo com janelas grandes.
+
+E como fila, quanto o `deque` ganha das nossas classes? O teste é o da [seção 5.2](5-2-filas.qmd): enfileirar n valores e desenfileirar todos.
+
+| n | `FilaEncadeada` | `FilaArray` | `deque` |
+|--:|--:|--:|--:|
+| 10 mil | 4,7 ms | 4,1 ms | 0,45 ms |
+| 40 mil | 31 ms | 26 ms | 3,6 ms |
+
+: {tbl-colwidths="[19,29,26,26]"}
+
+O `deque` faz o mesmo trabalho em C, dentro do Python. Em um programa de verdade, use-o. As nossas classes servem para entender o que ele faz.
+
+O acesso ao meio mostra o outro lado. Em um milhão de elementos, ler a posição central levou cerca de 14 microssegundos no `deque` e 0,05 na `list`.
+
+### Qual estrutura usar? {#sec-qual-estrutura}
+
+Comece pela pergunta: **qual elemento vai sair primeiro?**
+
+| O problema precisa de | Estrutura | Em Python |
+|---|---|---|
+| O mais recente primeiro | pilha | `list`, com `append` e `pop` |
+| O mais antigo primeiro | fila | `deque`, com `append` e `popleft` |
+| As duas pontas, ou só os últimos k | deque | `deque`, com ou sem `maxlen` |
+| Acesso por posição | array | `list` |
+| Eliminar do meio um nó já localizado | lista dupla | classe própria |
+
+: {tbl-colwidths="[42,20,38]"}
+
+Dois avisos:
+
+- Se quem sai primeiro é o **mais urgente**, e não o mais antigo, a estrutura é outra: a fila de prioridade, que fica fora desta disciplina.
+- O módulo `queue` do Python tem filas para programas com várias tarefas simultâneas. Nos nossos programas, o `deque` basta.
+
+### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-5-3).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Sobram 3 e 1, nessa ordem. O `pop` eliminou o 2, e o `popleft` eliminou o 4.
+2. Contém 3, 4 e 5.
+3. Os máximos são 6, 6 e 4. Os candidatos são, em cada passo: 2; 6; 6 1; 6 4; e, por fim, 4 3, quando o 6 sai pelo início.
+4. Não. É O(n), porque cada posição entra uma vez e sai no máximo uma vez, somando todas as voltas.
+:::
+
+## Pratique
+
+1. Escolha a estrutura e justifique: (a) os documentos enviados a uma impressora; (b) o botão voltar do navegador; (c) as 10 últimas buscas de um usuário; (d) as notas de uma turma, consultadas pelo número da chamada; (e) os pacotes de um caminhão carregado e descarregado pela mesma porta.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+- **(a)** Fila: a ordem de chegada é respeitada.
+- **(b)** Pilha: volta-se primeiro para a página mais recente.
+- **(c)** Deque com `maxlen=10`: a mais antiga sai sozinha.
+- **(d)** Array: o acesso é por posição.
+- **(e)** Pilha: o último pacote a entrar é o primeiro a sair. Por isso o caminhão é carregado na ordem inversa das entregas.
+:::
+
+2. Escreva `minimos_da_janela(valores, k)`. O que muda em relação aos máximos?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Só a comparação. Agora são os **maiores** que podem ser esquecidos:
+
+```python
+def minimos_da_janela(valores, k):
+    candidatos = deque()
+    minimos = []
+    for i in range(len(valores)):
+        while candidatos and valores[candidatos[-1]] >= valores[i]:
+            candidatos.pop()
+        candidatos.append(i)
+        if candidatos[0] == i - k:
+            candidatos.popleft()
+        if i >= k - 1:
+            minimos.append(valores[candidatos[0]])
+    return minimos
+
+print(minimos_da_janela([5, 3, 4, 1, 2], 3))
+```
+
+```
+[3, 1, 1]
+```
+:::
+
+3. Reescreva o `Editor` da [seção 5.1](5-1-pilhas.qmd) para guardar só as 100 últimas ações em `feitos`. Por que uma pilha comum não basta?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Quando chega a ação 101, é preciso eliminar a mais **antiga**, que está no fundo da pilha. O deque alcança as duas pontas. Troque a linha do `__init__` por:
+
+```python
+self.feitos = deque(maxlen=100)
+```
+
+Nos outros métodos, `empilhar` vira `append`, `desempilhar` vira `pop`, e `not self.feitos.esta_vazia()` vira `self.feitos`. O descarte da ação antiga acontece sozinho no `append`.
+:::
+
+4. Acrescente à `FilaArray` da [seção 5.2](5-2-filas.qmd) o que falta para ela ser um deque: os métodos `inserir_inicio` e `eliminar_fim`.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class FilaArray:
+    # ... os métodos anteriores
+
+    def inserir_inicio(self, dado):
+        if self.tamanho == len(self.itens):
+            self.crescer()
+        self.ini = (self.ini - 1) % len(self.itens)
+        self.itens[self.ini] = dado
+        self.tamanho += 1
+
+    def eliminar_fim(self):
+        if self.esta_vazia():
+            raise IndexError("deque vazio")
+        pos = (self.ini + self.tamanho - 1) % len(self.itens)
+        dado = self.itens[pos]
+        self.itens[pos] = None
+        self.tamanho -= 1
+        return dado
+
+d = FilaArray(4)
+d.enfileirar(7)
+d.enfileirar(2)
+d.inserir_inicio(5)
+print(d.itens, d.ini)
+print(d.eliminar_fim(), d.desenfileirar(), d.desenfileirar())
+```
+
+```
+[7, 2, None, 5] 3
+2 5 7
+```
+
+Em Python, `(0 - 1) % 4` é 3, exatamente a volta que queremos. Em C, o resto seria −1, e a conta precisaria ser `(ini - 1 + capacidade) % capacidade`.
+:::
+
+5. Um colega usa um `deque` com um milhão de elementos e, em um laço, lê `d[i]` para cada `i`. O programa ficou lento. Por quê? O que ele deveria fazer?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+O acesso ao meio custa O(n), então o laço todo custa O(n²). Para percorrer, use `for valor in d`, que passa de um elemento ao seguinte e custa O(n) no total. Se o acesso por posição é mesmo necessário, use uma `list`.
+:::
+
+## Resumo
+
+- O deque insere e elimina nas duas pontas em O(1). Pilha e fila são casos particulares.
+- A lista duplamente encadeada já é um deque. No Python, use `collections.deque`.
+- Com `maxlen`, o deque guarda só os elementos mais recentes.
+- Em janelas que deslizam, o deque evita recalcular tudo: médias e máximos saem em O(n).
+- O `deque` é lento no meio. Para acesso por posição, use a `list`.
+- Para escolher a estrutura, pergunte qual elemento vai sair primeiro.

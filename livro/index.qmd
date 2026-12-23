@@ -64,9 +64,9 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 
 | Seção | Aulas | Situação |
 |---|:-:|:-:|
-| [5.1 Pilhas](5-1-pilhas.qmd) | 25⁠–⁠26 | [Em breve]{.selo .selo-breve} |
-| [5.2 Filas](5-2-filas.qmd) | 27 | [Em breve]{.selo .selo-breve} |
-| [5.3 Deques](5-3-deques.qmd) | 28 | [Em breve]{.selo .selo-breve} |
+| [5.1 Pilhas](5-1-pilhas.qmd) | 25⁠–⁠26 | [Em construção]{.selo .selo-construcao} |
+| [5.2 Filas](5-2-filas.qmd) | 27 | [Em construção]{.selo .selo-construcao} |
+| [5.3 Deques](5-3-deques.qmd) | 28 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -90,5 +90,6 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 | 23/12/2026 | Rascunho do capítulo 2: recursão e pesquisa, com simulador de recursão |
 | 23/12/2026 | Rascunho do capítulo 3: ordenação |
 | 23/12/2026 | Rascunho do capítulo 4: listas encadeadas |
+| 23/12/2026 | Rascunho do capítulo 5: pilhas e filas |
 
 : {tbl-colwidths="[22,78]"}

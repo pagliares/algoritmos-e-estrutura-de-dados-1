@@ -10,7 +10,8 @@ O primeiro a entrar é o primeiro a sair; implementação com lista encadeada e 
 ## Materiais
 
 - Livro: [seção 5.2, Filas](../../livro/5-2-filas.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-27-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 
@@ -22,8 +23,9 @@ Nesta aula não há nada para me entregar.
 
 | Atividade | Tempo |
 |---|:-:|
-| Escrever um verificador de parênteses, colchetes e chaves balanceados | 1h |
-| Ler a [seção 5.2](../../livro/5-2-filas.qmd) do livro | 50 min |
+| Terminar a [seção 5.1](../../livro/5-1-pilhas.qmd) do livro, a Parte 2 | 30 min |
+| Escrever um verificador de parênteses, colchetes e chaves balanceados | 40 min |
+| Ler a [seção 5.2](../../livro/5-2-filas.qmd) do livro | 40 min |
 | Implementar uma fila com array circular e testar quando ela enche e esvazia | 1h10 |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |

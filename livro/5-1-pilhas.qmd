@@ -3,10 +3,716 @@ title: "5.1 Pilhas"
 subtitle: "Capítulo 5 · Pilhas e filas"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [25](../aulas/aula-25/index.qmd) e [26](../aulas/aula-26/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [25](../aulas/aula-25/index.qmd) e [26](../aulas/aula-26/index.qmd).
 
-## O que vem nesta seção
+Você apaga um parágrafo do trabalho sem querer e aperta **Ctrl+Z**. O parágrafo volta. Aperta de novo, e some a palavra que você tinha digitado antes dele. O editor desfaz as ações da mais recente para a mais antiga, sempre nessa ordem.
 
-- Empilhar, desempilhar e consultar o topo
-- Implementação com array e com lista encadeada
-- Aplicações: parênteses balanceados, desfazer e expressões
+Para isso, ele não precisa pesquisar, nem acessar uma posição do meio, nem inserir no início. Só precisa guardar cada ação e, quando for pedido, recuperar a **última** que guardou.
+
+Uma estrutura com essa regra se chama **pilha**. Ela faz menos do que as listas do [capítulo 4](4-2-listas-encadeadas.qmd), e essa é a sua força: com poucas operações, todas podem custar O(1), e quem lê o programa sabe em que ordem os dados saem.
+
+A seção tem duas partes, uma para cada aula. A Parte 1 constrói a pilha de dois jeitos. A Parte 2 a usa em três problemas: conferir parênteses, desfazer e refazer, e calcular expressões.
+
+## Parte 1 · A pilha e as suas implementações
+
+### 1. O conceito
+
+Pense em uma pilha de pratos. O prato lavado vai para cima dos outros, e quem precisa de um pega o de cima. O **último a entrar é o primeiro a sair**. Em inglês, a regra se chama LIFO, de *last in, first out*.
+
+A ponta em que tudo acontece é o **topo**. As operações são poucas:
+
+| Operação | O que faz | Em inglês |
+|---|---|---|
+| `empilhar(dado)` | põe um elemento no topo | *push* |
+| `desempilhar()` | elimina o elemento do topo e o devolve | *pop* |
+| `topo()` | devolve o elemento do topo, sem eliminá-lo | *peek* ou *top* |
+| `esta_vazia()` | informa se não há elementos | *is empty* |
+
+: {tbl-colwidths="[28,48,24]"}
+
+Desempilhar ou consultar o topo de uma pilha vazia é um erro, e a estrutura precisa avisar.
+
+Você já conhece uma pilha: a **pilha de chamadas** da [seção 2.1](2-1-recursao.qmd). Cada chamada de função entra no topo, e só a do topo executa e sai.
+
+#### O que a pilha faz e como ela faz
+
+A tabela diz **o que** a pilha faz, e não **como** os dados são guardados. Uma descrição assim, só com as operações e as suas regras, é um **tipo abstrato de dados**. A mesma pilha pode ser feita com um array ou com uma lista encadeada, e quem a usa não precisa saber qual foi a escolha.
+
+Para escolher onde fica o topo, basta procurar a ponta em que inserir e eliminar são baratos:
+
+- no **array dinâmico**, é o **fim**. No início, cada operação deslocaria todos os elementos;
+- na **lista simplesmente encadeada**, é o **início**. No fim, a eliminação teria de procurar o penúltimo nó.
+
+### 2. Visualização
+
+![Uma pilha em cinco momentos.](figuras/5-1-pilha.svg){fig-alt="A pilha começa vazia. Empilhar 7 e depois 2 deixa o 2 no topo. Desempilhar devolve o 2. Empilhar 9 deixa o 9 sobre o 7." width="95%"}
+
+Agora os mesmos valores 7, 2 e 9, empilhados nessa ordem, nas duas implementações:
+
+![A mesma pilha em um array e em uma lista encadeada.](figuras/5-1-implementacoes.svg){fig-alt="No array, 7, 2 e 9 estão nas posições 0, 1 e 2, e o topo é a última posição ocupada. Na lista encadeada, inicio aponta para o 9, que aponta para o 2, que aponta para o 7, e o topo é o primeiro nó." width="85%"}
+
+Repare que a ordem se inverte na lista encadeada. Para quem usa a pilha, isso não faz diferença: nos dois casos, o próximo a sair é o 9.
+
+No [VisuAlgo, em Linked List](https://visualgo.net/en/list), escolha o modo **Stack**, que é a pilha com lista encadeada. Antes de cada operação, diga qual será o novo topo.
+
+### 3. Previsão do próximo passo {#sec-anote-5-1a}
+
+Responda no papel:
+
+1. Uma pilha vazia recebe estas operações: empilhar 3, empilhar 5, empilhar 8, desempilhar, empilhar 1, desempilhar, desempilhar. Quais valores saem, e em que ordem? O que sobra?
+2. Os valores 1, 2 e 3 são empilhados nessa ordem, mas podemos desempilhar entre uma inserção e outra. É possível que saiam na ordem 2, 3, 1? E na ordem 3, 1, 2?
+3. Desempilhamos tudo de uma pilha A, empilhando cada valor em uma pilha B. Como fica a ordem em B?
+4. Um colega fez a pilha com a `ListaEncadeada`, mas pôs o topo no **fim** da lista. O programa funciona. Quanto custa cada operação?
+
+### 4. Implementação em Python
+
+#### Com array
+
+A `list` do Python é um array dinâmico, e o fim dela é a ponta barata:
+
+```python
+class PilhaArray:
+    def __init__(self):
+        self.itens = []
+
+    def __len__(self):
+        return len(self.itens)
+
+    def esta_vazia(self):
+        return len(self.itens) == 0
+
+    def empilhar(self, dado):
+        self.itens.append(dado)
+
+    def desempilhar(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.itens.pop()
+
+    def topo(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.itens[-1]
+```
+
+Por que criar uma classe, se `append` e `pop` já existem? Porque a classe só oferece o que uma pilha pode fazer. Com ela, ninguém insere no meio por engano, e a mensagem de erro fala de pilhas. Em programas curtos, é comum usar a `list` diretamente, com `append`, `pop` e `[-1]`.
+
+#### Com lista encadeada
+
+A `ListaEncadeada` da [seção 4.2](4-2-listas-encadeadas.qmd) já tem tudo. Traga a versão com `fim` e use dois dos seus métodos:
+
+```python
+class PilhaEncadeada:
+    def __init__(self):
+        self.lista = ListaEncadeada()
+
+    def __len__(self):
+        return len(self.lista)
+
+    def esta_vazia(self):
+        return len(self.lista) == 0
+
+    def empilhar(self, dado):
+        self.lista.inserir_inicio(dado)
+
+    def desempilhar(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.lista.eliminar_inicio()
+
+    def topo(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.lista.inicio.dado
+```
+
+A pilha **tem** uma lista, guardada em um atributo, e repassa o trabalho para ela. Os cuidados com a lista vazia e com a referência `fim` já foram resolvidos no capítulo anterior.
+
+As duas classes têm os mesmos métodos, então uma pode substituir a outra sem mudar o resto do programa:
+
+```python
+for Pilha in [PilhaArray, PilhaEncadeada]:
+    pratos = Pilha()
+    for valor in [7, 2, 9]:
+        pratos.empilhar(valor)
+    print(pratos.topo(), pratos.desempilhar(), pratos.desempilhar(), len(pratos))
+```
+
+```
+9 9 2 1
+9 9 2 1
+```
+
+Uma classe também é um objeto, e por isso pode entrar em uma lista. A cada volta, o nome `Pilha` se refere a uma delas.
+
+Veja o topo mudar [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20No%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%2C%20proximo%3DNone%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20proximo%0A%0Aclass%20ListaEncadeada%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20None%0A%20%20%20%20%20%20%20%20self.fim%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20inserir_inicio%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20No%28dado%29%0A%20%20%20%20%20%20%20%20novo.proximo%20%3D%20self.inicio%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20novo%0A%20%20%20%20%20%20%20%20if%20self.fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20eliminar_inicio%28self%29%3A%0A%20%20%20%20%20%20%20%20dado%20%3D%20self.inicio.dado%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20self.inicio.proximo%0A%20%20%20%20%20%20%20%20if%20self.inicio%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20dado%0A%0Aclass%20PilhaEncadeada%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.lista%20%3D%20ListaEncadeada%28%29%0A%0A%20%20%20%20def%20empilhar%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20self.lista.inserir_inicio%28dado%29%0A%0A%20%20%20%20def%20desempilhar%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20self.lista.eliminar_inicio%28%29%0A%0Apilha%20%3D%20PilhaEncadeada%28%29%0Apilha.empilhar%287%29%0Apilha.empilhar%282%29%0Aprint%28pilha.desempilhar%28%29%29%0Apilha.empilhar%289%29&mode=display&py=311).
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+O gabarito é uma `list` com o topo na posição 0. É lento, mas simples e diferente das duas implementações. As três precisam concordar depois de cada operação:
+
+```python
+import random
+
+random.seed(42)
+for _ in range(300):
+    a, b, gabarito = PilhaArray(), PilhaEncadeada(), []
+    for _ in range(40):
+        if random.random() < 0.55 or not gabarito:
+            valor = random.randint(0, 99)
+            a.empilhar(valor)
+            b.empilhar(valor)
+            gabarito.insert(0, valor)
+        else:
+            esperado = gabarito.pop(0)
+            assert a.desempilhar() == b.desempilhar() == esperado
+        assert len(a) == len(b) == len(gabarito)
+        if gabarito:
+            assert a.topo() == b.topo() == gabarito[0]
+
+print("300 sequências corretas")
+```
+
+```
+300 sequências corretas
+```
+
+Falta o caso que deve dar erro:
+
+```python
+for Pilha in [PilhaArray, PilhaEncadeada]:
+    try:
+        Pilha().desempilhar()
+        print("faltou o erro")
+    except IndexError as erro:
+        print("erro esperado:", erro)
+```
+
+```
+erro esperado: pilha vazia
+erro esperado: pilha vazia
+```
+
+O `try` executa um bloco que pode falhar. Se ocorrer um `IndexError`, o programa não é interrompido e continua no `except`.
+
+#### Quanto custa
+
+| Operação | Com array | Com lista encadeada |
+|---|:-:|:-:|
+| `empilhar` | O(1) amortizado | O(1) |
+| `desempilhar` | O(1) amortizado | O(1) |
+| `topo`, `esta_vazia` e `len` | O(1) | O(1) |
+
+: {tbl-colwidths="[40,30,30]"}
+
+Tempos em milissegundos para empilhar n valores e depois desempilhar todos, em uma execução de exemplo no Python 3.13:
+
+| n | `PilhaArray` | `PilhaEncadeada` |
+|--:|--:|--:|
+| 100 mil | 21 | 55 |
+| 200 mil | 41 | 112 |
+
+: {tbl-colwidths="[30,35,35]"}
+
+As duas crescem na mesma proporção que n. A diferença está na constante: a lista encadeada cria um objeto por elemento, e a memória também é maior, como vimos na [seção 4.3](4-3-listas-duplas-e-circulares.qmd#sec-lista-ou-array). Em Python, prefira a versão com array.
+
+A lista encadeada tem uma vantagem: nenhuma operação isolada é cara. No array, de vez em quando um `empilhar` copia tudo. Isso só importa quando cada resposta tem um prazo curto, como no controle de um equipamento.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-5-1a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Saem 8, 1 e 5. Sobra o 3.
+2. A ordem 2, 3, 1 é possível: empilhar 1, empilhar 2, desempilhar, empilhar 3, desempilhar, desempilhar. A ordem 3, 1, 2 não é. Para o 3 sair primeiro, os três precisam estar na pilha, e então o 2 está acima do 1.
+3. Invertida. O topo de A vai para o fundo de B.
+4. `empilhar` custa O(1), com a referência `fim`. `desempilhar` custa O(n), porque é preciso andar até o penúltimo nó. O programa dá as respostas certas, mas fica lento.
+:::
+
+## Parte 2 · Aplicações de pilhas
+
+### 1. O conceito
+
+Uma pilha é a escolha natural quando o que chegou **por último** precisa ser resolvido **primeiro**. Vamos ver três casos.
+
+#### Parênteses balanceados
+
+Um editor de código avisa quando falta fechar um parêntese. Contar quantos abrem e quantos fecham não basta: em `([)]` as contas fecham, mas a ordem está errada. Cada símbolo que fecha precisa combinar com o **último que abriu e ainda não fechou**.
+
+"O último que ainda não foi resolvido" é o topo de uma pilha:
+
+- símbolo que abre: empilhar;
+- símbolo que fecha: desempilhar e conferir se os dois combinam;
+- no fim do texto: a pilha precisa estar vazia.
+
+#### Desfazer e refazer
+
+O editor de texto usa **duas** pilhas, `feitos` e `desfeitos`:
+
+- ao escrever, guarda o estado anterior em `feitos` e esvazia `desfeitos`;
+- ao desfazer, guarda o estado atual em `desfeitos` e recupera o topo de `feitos`;
+- ao refazer, faz o caminho contrário.
+
+Os botões **voltar** e **avançar** do navegador funcionam do mesmo jeito.
+
+#### Expressões
+
+Em `(3 + 4) * 2`, os parênteses dizem o que calcular primeiro. Existe uma forma de escrever que dispensa parênteses e regras de prioridade: a **notação pós-fixa**, em que o operador vem depois dos dois valores.
+
+| Notação comum | Notação pós-fixa |
+|---|---|
+| `3 + 4` | `3 4 +` |
+| `(3 + 4) * 2` | `3 4 + 2 *` |
+| `3 + 4 * 2` | `3 4 2 * +` |
+
+: {tbl-colwidths="[50,50]"}
+
+Para calcular, percorremos a expressão uma única vez, da esquerda para a direita:
+
+- número: empilhar;
+- operador: desempilhar dois valores, fazer a conta e empilhar o resultado.
+
+No fim, a pilha tem um só valor, que é a resposta. O próprio Python faz algo parecido: ele traduz as expressões do seu programa para instruções em que os valores vão para uma pilha antes de cada operação.
+
+### 2. Visualização
+
+A verificação do texto `{[()]}` e, depois, de `([)]`:
+
+| Texto | Símbolo | Ação | Pilha, do fundo para o topo |
+|:-:|:-:|---|---|
+| `{[()]}` | `{` | empilhar | `{` |
+| | `[` | empilhar | `{ [` |
+| | `(` | empilhar | `{ [ (` |
+| | `)` | combina com `(` | `{ [` |
+| | `]` | combina com `[` | `{` |
+| | `}` | combina com `{` | vazia: balanceado |
+| `([)]` | `(` | empilhar | `(` |
+| | `[` | empilhar | `( [` |
+| | `)` | não combina com `[` | erro |
+
+: {tbl-colwidths="[15,14,33,38]"}
+
+As duas pilhas do editor, depois de escrever "Bom", " dia" e " turma" e desfazer uma vez:
+
+![O desfazer move um estado de uma pilha para a outra.](figuras/5-1-desfazer.svg){fig-alt="Antes, o texto é Bom dia turma, e a pilha feitos tem, do fundo para o topo, o texto vazio, Bom e Bom dia. Depois de desfazer, o texto é Bom dia, feitos tem o vazio e Bom, e desfeitos tem Bom dia turma." width="92%"}
+
+E o cálculo de `8 3 2 * -`:
+
+| Item | Ação | Pilha, do fundo para o topo |
+|:-:|---|---|
+| `8` | empilhar | 8 |
+| `3` | empilhar | 8 3 |
+| `2` | empilhar | 8 3 2 |
+| `*` | 3 × 2 = 6 | 8 6 |
+| `-` | 8 − 6 = 2 | 2 |
+
+: {tbl-colwidths="[16,38,46]"}
+
+Atenção à ordem: o **primeiro** a sair da pilha é o valor da **direita**. Na última linha, sai o 6 e depois o 8, e a conta é 8 − 6.
+
+### 3. Previsão do próximo passo {#sec-anote-5-1b}
+
+1. Quais destes textos estão balanceados: `(()`, `())`, `[]{}`, o texto vazio? Nos que não estão, em que momento o erro aparece?
+2. Qual é a maior altura da pilha ao verificar `((())())`?
+3. Calcule `5 1 2 + 4 * + 3 -`, desenhando a pilha. Qual é a maior altura?
+4. No editor, você escreve "A", escreve "B", desfaz, escreve "C" e tenta refazer. Qual é o texto final?
+
+### 4. Implementação em Python
+
+#### Parênteses balanceados
+
+```python
+PARES = {")": "(", "]": "[", "}": "{"}
+
+def balanceado(texto):
+    abertos = PilhaArray()
+    for simbolo in texto:
+        if simbolo in "([{":
+            abertos.empilhar(simbolo)
+        elif simbolo in ")]}":
+            if abertos.esta_vazia():
+                return False
+            if abertos.desempilhar() != PARES[simbolo]:
+                return False
+    return abertos.esta_vazia()
+
+for texto in ["{[()]}", "([)]", "(()", "())", "v[f(2)] = {1: (3, 4)}"]:
+    print(texto, balanceado(texto))
+```
+
+```
+{[()]} True
+([)] False
+(() False
+()) False
+v[f(2)] = {1: (3, 4)} True
+```
+
+São três formas de falhar: fechar sem ter aberto, fechar o símbolo errado e abrir sem fechar. Cada uma corresponde a uma linha da função. Os outros caracteres são ignorados. Acompanhe [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20PilhaArray%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.itens%20%3D%20%5B%5D%0A%0A%20%20%20%20def%20esta_vazia%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20len%28self.itens%29%20%3D%3D%200%0A%0A%20%20%20%20def%20empilhar%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20self.itens.append%28dado%29%0A%0A%20%20%20%20def%20desempilhar%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20self.itens.pop%28%29%0A%0APARES%20%3D%20%7B%22%29%22%3A%20%22%28%22%2C%20%22%5D%22%3A%20%22%5B%22%2C%20%22%7D%22%3A%20%22%7B%22%7D%0A%0Adef%20balanceado%28texto%29%3A%0A%20%20%20%20abertos%20%3D%20PilhaArray%28%29%0A%20%20%20%20for%20simbolo%20in%20texto%3A%0A%20%20%20%20%20%20%20%20if%20simbolo%20in%20%22%28%5B%7B%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20abertos.empilhar%28simbolo%29%0A%20%20%20%20%20%20%20%20elif%20simbolo%20in%20%22%29%5D%7D%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20abertos.esta_vazia%28%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20abertos.desempilhar%28%29%20%21%3D%20PARES%5Bsimbolo%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20return%20abertos.esta_vazia%28%29%0A%0Aprint%28balanceado%28%22%7B%5B%28%29%5D%7D%22%29%29%0Aprint%28balanceado%28%22%28%5B%29%5D%22%29%29&mode=display&py=311).
+
+#### Desfazer e refazer
+
+```python
+class Editor:
+    def __init__(self):
+        self.texto = ""
+        self.feitos = PilhaArray()
+        self.desfeitos = PilhaArray()
+
+    def escrever(self, trecho):
+        self.feitos.empilhar(self.texto)
+        self.texto += trecho
+        self.desfeitos = PilhaArray()
+
+    def desfazer(self):
+        if not self.feitos.esta_vazia():
+            self.desfeitos.empilhar(self.texto)
+            self.texto = self.feitos.desempilhar()
+
+    def refazer(self):
+        if not self.desfeitos.esta_vazia():
+            self.feitos.empilhar(self.texto)
+            self.texto = self.desfeitos.desempilhar()
+```
+
+```python
+editor = Editor()
+for trecho in ["Bom", " dia", " turma"]:
+    editor.escrever(trecho)
+editor.desfazer()
+print(editor.texto)
+editor.desfazer()
+print(editor.texto)
+editor.refazer()
+print(editor.texto)
+```
+
+```
+Bom dia
+Bom
+Bom dia
+```
+
+Sem nada para desfazer, o método não faz nada. Não é um erro: é o que esperamos do Ctrl+Z.
+
+Guardar o texto inteiro a cada ação é simples, mas gasta muita memória em um documento grande. Editores de verdade guardam só o que mudou.
+
+#### Expressões pós-fixas
+
+```python
+def calcular(a, operador, b):
+    if operador == "+":
+        return a + b
+    if operador == "-":
+        return a - b
+    if operador == "*":
+        return a * b
+    return a / b
+
+def avaliar(expressao):
+    valores = PilhaArray()
+    for item in expressao.split():
+        if item in ["+", "-", "*", "/"]:
+            b = valores.desempilhar()
+            a = valores.desempilhar()
+            valores.empilhar(calcular(a, item, b))
+        else:
+            valores.empilhar(float(item))
+    resultado = valores.desempilhar()
+    if not valores.esta_vazia():
+        raise ValueError("faltam operadores")
+    return resultado
+
+print(avaliar("3 4 + 2 *"), avaliar("3 4 2 * +"), avaliar("8 3 2 * -"))
+```
+
+```
+14.0 11.0 2.0
+```
+
+O método `split` separa o texto nos espaços. Uma expressão com operadores demais, como `3 +`, causa o erro "pilha vazia". Com operadores de menos, como `3 4`, sobram valores na pilha, e a função também avisa.
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+Outra forma de verificar parênteses é apagar os pares vizinhos `()`, `[]` e `{}` até não sobrar nenhum. Se o texto acabar vazio, estava balanceado. É mais lenta, mas serve de gabarito. Com 6 símbolos e textos de até 6 caracteres, dá para testar **todos** os casos:
+
+```python
+from itertools import product
+
+def balanceado_apagando(texto):
+    anterior = None
+    while texto != anterior:
+        anterior = texto
+        for par in ["()", "[]", "{}"]:
+            texto = texto.replace(par, "")
+    return texto == ""
+
+total = 0
+for n in range(7):
+    for simbolos in product("()[]{}", repeat=n):
+        texto = "".join(simbolos)
+        assert balanceado(texto) == balanceado_apagando(texto)
+        total += 1
+
+print(total, "textos conferidos")
+```
+
+```
+55987 textos conferidos
+```
+
+Para as expressões, sorteamos a mesma conta nas duas notações e deixamos o Python calcular a comum:
+
+```python
+def sortear(nivel):
+    if nivel == 0 or random.random() < 0.2:
+        numero = str(random.randint(1, 9))
+        return numero, numero
+    comum_a, pos_a = sortear(nivel - 1)
+    comum_b, pos_b = sortear(nivel - 1)
+    operador = random.choice("+-*")
+    return f"({comum_a} {operador} {comum_b})", f"{pos_a} {pos_b} {operador}"
+
+random.seed(42)
+for _ in range(1000):
+    comum, posfixa = sortear(4)
+    assert avaliar(posfixa) == eval(comum)
+
+print("1000 expressões corretas")
+```
+
+```
+1000 expressões corretas
+```
+
+A função `eval` executa um texto como se fosse código Python. Use-a só com textos que o seu próprio programa gerou, nunca com o que um usuário digitou.
+
+Para o editor, o gabarito é uma lista com todos os textos e a posição do atual:
+
+```python
+random.seed(42)
+for _ in range(300):
+    editor, historico, pos = Editor(), [""], 0
+    for _ in range(40):
+        acao = random.choice(["escrever", "desfazer", "refazer"])
+        if acao == "escrever":
+            letra = random.choice("abc")
+            editor.escrever(letra)
+            historico = historico[:pos + 1] + [historico[pos] + letra]
+            pos += 1
+        elif acao == "desfazer":
+            editor.desfazer()
+            pos = max(0, pos - 1)
+        else:
+            editor.refazer()
+            pos = min(len(historico) - 1, pos + 1)
+        assert editor.texto == historico[pos]
+
+print("300 sessões corretas")
+```
+
+```
+300 sessões corretas
+```
+
+#### Quanto custa
+
+| Problema | Tempo | Memória da pilha | Por quê |
+|---|:-:|:-:|---|
+| `balanceado`, com n caracteres | O(n) | O(n) | cada símbolo entra e sai no máximo uma vez |
+| `avaliar`, com n itens | O(n) | O(n) | uma operação de pilha ou uma conta por item |
+
+: {tbl-colwidths="[31,12,18,39]"}
+
+O pior caso da memória é um texto só com símbolos que abrem, ou uma expressão com todos os números no começo.
+
+No `Editor`, as operações de pilha custam O(1). O caro é `escrever`: a soma de textos cria um texto novo e copia o antigo, com custo proporcional ao tamanho do documento.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-5-1b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. `[]{}` e o texto vazio estão balanceados. Em `(()`, o erro só aparece no fim, quando a pilha não está vazia. Em `())`, aparece no último símbolo, porque a pilha já está vazia.
+2. Três. O terceiro `(` está dentro de outros dois.
+3. O resultado é 14, e a maior altura é 3. A pilha passa por 5 1 2, depois 5 3, 5 3 4, 5 12, 17, 17 3 e 14.
+4. "AC". Ao escrever "C", a pilha `desfeitos` foi esvaziada, e refazer não tem efeito. O "B" se perdeu.
+:::
+
+## Pratique
+
+1. Escreva `inverter(texto)`, que devolve o texto de trás para a frente usando uma pilha.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def inverter(texto):
+    pilha = PilhaArray()
+    for letra in texto:
+        pilha.empilhar(letra)
+    letras = []
+    while not pilha.esta_vazia():
+        letras.append(pilha.desempilhar())
+    return "".join(letras)
+
+print(inverter("Varginha"))
+```
+
+```
+ahnigraV
+```
+
+O tempo e a memória são O(n).
+:::
+
+2. Para escrever um número em binário, dividimos por 2 várias vezes e lemos os restos **do último para o primeiro**. Escreva `binario(n)` com uma pilha.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def binario(n):
+    if n == 0:
+        return "0"
+    restos = PilhaArray()
+    while n > 0:
+        restos.empilhar(n % 2)
+        n = n // 2
+    texto = ""
+    while not restos.esta_vazia():
+        texto += str(restos.desempilhar())
+    return texto
+
+print(binario(13), binario(8), binario(0))
+```
+
+```
+1101 1000 0
+```
+
+O número cai pela metade a cada volta, então a pilha tem O(log n) elementos.
+:::
+
+3. Na [seção 2.1](2-1-recursao.qmd), a função `tamanho` somava os arquivos de uma pasta com recursão. Escreva uma versão com repetição, em que a pilha guarda as pastas que faltam visitar.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def tamanho_com_pilha(pasta):
+    total = 0
+    faltam = PilhaArray()
+    faltam.empilhar(pasta)
+    while not faltam.esta_vazia():
+        for item in faltam.desempilhar():
+            if isinstance(item, list):
+                faltam.empilhar(item)
+            else:
+                total += item
+    return total
+
+print(tamanho_com_pilha([120, 80, [300, 45, [10]], 60]))
+```
+
+```
+615
+```
+
+A nossa pilha faz o papel da pilha de chamadas. A vantagem é que ela não tem o limite de cerca de 1000 chamadas do Python.
+:::
+
+4. Crie uma pilha com o método `minimo()`, que devolve o menor elemento em O(1), sem deixar as outras operações mais lentas do que O(1).
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Use uma segunda pilha, que guarda o menor valor de cada momento:
+
+```python
+class PilhaMinimo:
+    def __init__(self):
+        self.dados = PilhaArray()
+        self.menores = PilhaArray()
+
+    def empilhar(self, dado):
+        self.dados.empilhar(dado)
+        if self.menores.esta_vazia() or dado <= self.menores.topo():
+            self.menores.empilhar(dado)
+        else:
+            self.menores.empilhar(self.menores.topo())
+
+    def desempilhar(self):
+        self.menores.desempilhar()
+        return self.dados.desempilhar()
+
+    def minimo(self):
+        return self.menores.topo()
+
+pilha = PilhaMinimo()
+for valor in [5, 3, 8, 1]:
+    pilha.empilhar(valor)
+print(pilha.minimo())
+pilha.desempilhar()
+print(pilha.minimo())
+```
+
+```
+1
+3
+```
+
+As duas pilhas crescem e diminuem juntas. O preço é o dobro da memória.
+:::
+
+5. **Desafio.** Escreva `para_posfixa(expressao)`, que converte a notação comum para a pós-fixa. Os itens vêm separados por espaços, inclusive os parênteses. Use uma pilha de operadores com estas regras: número vai direto para a saída; `(` é empilhado; `)` desempilha para a saída até encontrar o `(`; um operador, antes de ser empilhado, desempilha para a saída os operadores do topo com prioridade **maior ou igual** à dele.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+PRIORIDADE = {"+": 1, "-": 1, "*": 2, "/": 2}
+
+def para_posfixa(expressao):
+    saida = []
+    operadores = PilhaArray()
+    for item in expressao.split():
+        if item == "(":
+            operadores.empilhar(item)
+        elif item == ")":
+            while operadores.topo() != "(":
+                saida.append(operadores.desempilhar())
+            operadores.desempilhar()
+        elif item in PRIORIDADE:
+            while (not operadores.esta_vazia()
+                   and operadores.topo() != "("
+                   and PRIORIDADE[operadores.topo()] >= PRIORIDADE[item]):
+                saida.append(operadores.desempilhar())
+            operadores.empilhar(item)
+        else:
+            saida.append(item)
+    while not operadores.esta_vazia():
+        saida.append(operadores.desempilhar())
+    return " ".join(saida)
+
+for conta in ["( 3 + 4 ) * 2", "3 + 4 * 2", "9 - 3 - 2"]:
+    print(para_posfixa(conta), "=", avaliar(para_posfixa(conta)))
+```
+
+```
+3 4 + 2 * = 14.0
+3 4 2 * + = 11.0
+9 3 - 2 - = 4.0
+```
+
+O "ou igual" garante que `9 - 3 - 2` seja calculado da esquerda para a direita. Com "maior", o resultado seria 9 − (3 − 2) = 8. Junte as duas funções, e você tem uma calculadora.
+:::
+
+## Resumo
+
+- Na pilha, o último a entrar é o primeiro a sair. Tudo acontece no topo.
+- Um tipo abstrato de dados define o que a estrutura faz. A implementação define como.
+- No array, o topo fica no fim. Na lista simplesmente encadeada, fica no início. Assim, todas as operações custam O(1), amortizado no caso do array.
+- Use uma pilha quando o mais recente precisa ser resolvido primeiro: símbolos abertos, ações para desfazer, valores de uma expressão.
+- Desempilhar de uma pilha vazia é um erro. Confira antes ou avise com clareza.

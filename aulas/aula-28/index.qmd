@@ -10,7 +10,8 @@ Inserção e eliminação nas duas pontas; `collections.deque`; escolha da estru
 ## Materiais
 
 - Livro: [seção 5.3, Deques](../../livro/5-3-deques.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-28-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

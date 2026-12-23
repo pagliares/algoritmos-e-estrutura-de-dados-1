@@ -10,7 +10,8 @@ Parênteses balanceados; desfazer e refazer; avaliação de expressões.
 ## Materiais
 
 - Livro: [seção 5.1, Pilhas](../../livro/5-1-pilhas.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-26-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 
