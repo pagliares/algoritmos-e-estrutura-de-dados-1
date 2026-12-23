@@ -1,0 +1,191 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 25 · Pilhas"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Pilhas {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 25
+:::
+
+::: {.secao-livro}
+Livro · seção 5.1
+:::
+
+## Roteiro da aula
+
+- Uma regra: o último a entrar é o primeiro a sair
+- Previsão no papel
+- Pilha com array e com lista encadeada
+- Laboratório
+- Custo das duas versões
+
+::: {.notes}
+Sugestão de tempo: conceito e visualização, 25 min; previsão, 15 min; implementação, 20 min; laboratório, 30 min; custo e resumo, 10 min.
+:::
+
+## O que o Ctrl+Z faz?
+
+Você escreve três frases e aperta **Ctrl+Z** duas vezes.
+
+- Quais frases somem? Em que ordem?
+- O editor precisa pesquisar? Precisa acessar o meio?
+- Do que ele precisa, então?
+
+::: {.notes}
+Precisa só recuperar a última ação guardada. Uma estrutura com menos operações pode fazer todas em O(1).
+:::
+
+## A pilha
+
+O **último a entrar é o primeiro a sair** (LIFO, *last in, first out*). Tudo acontece no **topo**.
+
+| Operação | O que faz |
+|---|---|
+| `empilhar(dado)` | põe um elemento no topo |
+| `desempilhar()` | elimina o elemento do topo e o devolve |
+| `topo()` | devolve o elemento do topo, sem eliminá-lo |
+| `esta_vazia()` | informa se não há elementos |
+
+Você já usou uma: a **pilha de chamadas** da recursão.
+
+## Visualização
+
+![](../../livro/figuras/5-1-pilha.svg){fig-alt="Uma pilha vazia recebe 7 e 2, perde o 2 e recebe o 9." width="95%" fig-align="center"}
+
+Desempilhar de uma pilha vazia é um **erro**. A estrutura precisa avisar.
+
+## Previsão: responda no papel
+
+1. Empilhar 3, 5 e 8; desempilhar; empilhar 1; desempilhar duas vezes. O que sai? O que sobra?
+2. Os valores 1, 2 e 3 entram nessa ordem, com saídas no meio do caminho. Podem sair na ordem 2, 3, 1? E 3, 1, 2?
+3. Passamos tudo da pilha A para a pilha B, um a um. Como fica a ordem em B?
+
+## Conferindo
+
+1. Saem 8, 1 e 5. Sobra o 3.
+2. 2, 3, 1 é possível. 3, 1, 2 não: para o 3 sair primeiro, os três estão na pilha, e o 2 está acima do 1.
+3. Invertida.
+
+## O que faz e como faz
+
+A tabela de operações diz **o que** a pilha faz: é um **tipo abstrato de dados**.
+
+**Como** guardar os dados é outra decisão. Onde fica o topo?
+
+- No **array dinâmico**, em qual ponta inserir e eliminar é barato?
+- E na **lista simplesmente encadeada**?
+
+::: {.notes}
+Array: no fim. Lista: no início, porque eliminar no fim exige achar o penúltimo.
+:::
+
+## Duas implementações da mesma pilha
+
+![](../../livro/figuras/5-1-implementacoes.svg){fig-alt="No array, o topo é a última posição ocupada. Na lista encadeada, o topo é o primeiro nó." width="72%" fig-align="center"}
+
+## Implementação: com array {.codigo-compacto}
+
+```python
+class PilhaArray:
+    def __init__(self):
+        self.itens = []
+
+    def esta_vazia(self):
+        return len(self.itens) == 0
+
+    def empilhar(self, dado):
+        self.itens.append(dado)
+
+    def desempilhar(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.itens.pop()
+
+    def topo(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.itens[-1]
+```
+
+## Implementação: com lista encadeada {.codigo-compacto}
+
+```python
+class PilhaEncadeada:
+    def __init__(self):
+        self.lista = ListaEncadeada()
+
+    def __len__(self):
+        return len(self.lista)
+
+    def esta_vazia(self):
+        return len(self.lista) == 0
+
+    def empilhar(self, dado):
+        self.lista.inserir_inicio(dado)
+
+    def desempilhar(self):
+        if self.esta_vazia():
+            raise IndexError("pilha vazia")
+        return self.lista.eliminar_inicio()
+```
+
+A pilha **tem** uma lista e repassa o trabalho. Como fica `topo`? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20No%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%2C%20proximo%3DNone%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20proximo%0A%0Aclass%20ListaEncadeada%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20None%0A%20%20%20%20%20%20%20%20self.fim%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20inserir_inicio%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20novo%20%3D%20No%28dado%29%0A%20%20%20%20%20%20%20%20novo.proximo%20%3D%20self.inicio%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20novo%0A%20%20%20%20%20%20%20%20if%20self.fim%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim%20%3D%20novo%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20eliminar_inicio%28self%29%3A%0A%20%20%20%20%20%20%20%20dado%20%3D%20self.inicio.dado%0A%20%20%20%20%20%20%20%20self.inicio%20%3D%20self.inicio.proximo%0A%20%20%20%20%20%20%20%20if%20self.inicio%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.fim%20%3D%20None%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20dado%0A%0Aclass%20PilhaEncadeada%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.lista%20%3D%20ListaEncadeada%28%29%0A%0A%20%20%20%20def%20empilhar%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20self.lista.inserir_inicio%28dado%29%0A%0A%20%20%20%20def%20desempilhar%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20self.lista.eliminar_inicio%28%29%0A%0Apilha%20%3D%20PilhaEncadeada%28%29%0Apilha.empilhar%287%29%0Apilha.empilhar%282%29%0Aprint%28pilha.desempilhar%28%29%29%0Apilha.empilhar%289%29&mode=display&py=311).
+
+::: {.notes}
+topo: confere se está vazia e devolve self.lista.inicio.dado.
+:::
+
+## No laboratório
+
+1. Implemente as duas pilhas. Use a sua `ListaEncadeada`.
+2. Rode o **mesmo** programa com as duas, trocando só o nome da classe.
+3. Teste com 300 sequências sorteadas. Gabarito: uma `list` com o topo na posição 0.
+4. Teste a pilha vazia: o erro aparece com a mensagem certa?
+5. **Desafio:** uma pilha com o método `minimo()` em O(1).
+
+::: {.notes}
+O desafio está resolvido no exercício 4 da seção 5.1, com uma segunda pilha.
+:::
+
+## Quanto custa
+
+| Operação | Com array | Com lista encadeada |
+|---|:-:|:-:|
+| `empilhar` | O(1) amortizado | O(1) |
+| `desempilhar` | O(1) amortizado | O(1) |
+| `topo`, `esta_vazia` e `len` | O(1) | O(1) |
+
+Empilhar e desempilhar 200 mil valores, em uma execução de exemplo no Python 3.13: **41 ms** com array e **112 ms** com lista encadeada.
+
+Por que a diferença, se a ordem é a mesma?
+
+::: {.notes}
+A lista encadeada cria um objeto por elemento. Em Python, prefira o array.
+:::
+
+## Resumo
+
+- Pilha: o último a entrar é o primeiro a sair.
+- O topo fica na ponta barata: no fim do array, no início da lista.
+- Todas as operações custam O(1), amortizado no caso do array.
+- Em programas curtos, uma `list` com `append`, `pop` e `[-1]` basta.
+
+Na próxima aula: conferir parênteses, desfazer e refazer, calcular expressões.
+
+**Para estudar:** [seção 5.1 do livro, Parte 1](../../livro/5-1-pilhas.qmd), e o [Estudo da semana](index.qmd#estudo-da-semana).

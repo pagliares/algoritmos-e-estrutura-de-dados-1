@@ -3,10 +3,414 @@ title: "5.2 Filas"
 subtitle: "Capítulo 5 · Pilhas e filas"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [27](../aulas/aula-27/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [27](../aulas/aula-27/index.qmd).
 
-## O que vem nesta seção
+O posto de saúde abre às 7h, e cada pessoa que chega retira uma senha. Quem retirou a primeira é atendido primeiro. Se o posto usasse uma pilha, chamaria sempre quem acabou de chegar, e a primeira pessoa só seria atendida quando não houvesse mais ninguém.
 
-- Enfileirar e desenfileirar
-- Implementação com lista encadeada
-- Fila com array circular
+Os computadores também fazem fila: os documentos que esperam a impressora, os pedidos que chegam a um site, as mensagens que ainda não foram enviadas. Em todos esses casos, a ordem de chegada precisa ser respeitada.
+
+Nesta seção, construímos a **fila** de dois jeitos. O primeiro reaproveita a lista encadeada. O segundo usa um array com um truque que evita deslocar os elementos.
+
+## 1. O conceito
+
+Na fila, o **primeiro a entrar é o primeiro a sair**. Em inglês, a regra se chama FIFO, de *first in, first out*.
+
+A pilha usa uma ponta só. A fila usa as duas: os elementos entram no **fim** e saem do **início**.
+
+| Operação | O que faz | Em inglês |
+|---|---|---|
+| `enfileirar(dado)` | põe um elemento no fim | *enqueue* |
+| `desenfileirar()` | elimina o elemento do início e o devolve | *dequeue* |
+| `primeiro()` | devolve o elemento do início, sem eliminá-lo | *peek* ou *front* |
+| `esta_vazia()` | informa se não há elementos | *is empty* |
+
+: {tbl-colwidths="[28,48,24]"}
+
+### Com lista encadeada
+
+Precisamos inserir em uma ponta e eliminar na outra, as duas em O(1). Na `ListaEncadeada` com a referência `fim`, só uma combinação serve: **inserir no fim e eliminar no início**. A contrária exigiria eliminar no fim, que custa O(n) na lista simples.
+
+### Com array: o problema
+
+Com uma `list`, a ideia direta é `append` para entrar e `pop(0)` para sair. Funciona, mas cada saída desloca todos os que ficaram. É como se, a cada chamada no posto, todas as pessoas trocassem de cadeira.
+
+E se ninguém trocar de cadeira? Basta guardar **onde está o primeiro**. O atributo `ini` marca essa posição e avança uma casa a cada saída. Desenfileirar passa a ser O(1).
+
+Surge outro problema: as posições do começo ficam livres, e o fim do array chega mesmo com espaço sobrando.
+
+### O array circular
+
+A saída é reaproveitar as posições livres. Depois da última posição, voltamos à primeira, como se o array fosse um círculo. Não é um círculo na memória: é só uma conta com o resto da divisão. Com capacidade 5, a posição seguinte à 4 é:
+
+- `(4 + 1) % 5`, que é 0.
+
+A fila guarda três coisas: o array `itens`, a posição `ini` do primeiro e o `tamanho`. O próximo a entrar vai para:
+
+- `(ini + tamanho) % capacidade`
+
+## 2. Visualização
+
+![Fila com lista encadeada.](figuras/5-2-fila.svg){fig-alt="Os nós 7, 2 e 9 encadeados. inicio aponta para o 7, de onde se sai, e fim aponta para o 9, onde se entra." width="85%"}
+
+No array circular, acompanhe a posição `ini`. No terceiro momento, o 6 dá a volta e ocupa a posição 0:
+
+![Fila em um array circular de capacidade 5.](figuras/5-2-circular.svg){fig-alt="Momento 1: 7, 2 e 9 nas posições 0, 1 e 2, com ini igual a 0. Momento 2: depois de duas saídas, só o 9, na posição 2, com ini igual a 2. Momento 3: entram 4, 1 e 6, nas posições 3, 4 e 0." width="85%"}
+
+A ordem da fila, no terceiro momento, é 9, 4, 1, 6. Ela começa em `ini` e dá a volta. Quem olha só o array, da esquerda para a direita, lê a ordem errada.
+
+No [VisuAlgo, em Linked List](https://visualgo.net/en/list), o modo **Queue** mostra a fila com lista encadeada.
+
+## 3. Previsão do próximo passo {#sec-anote-5-2}
+
+Uma fila usa um array circular de capacidade 4 e começa vazia, com `ini` igual a 0. As operações são: enfileirar A, B e C; desenfileirar duas vezes; enfileirar D e E.
+
+1. Desenhe o array no fim, com o valor de `ini`. Em que posição está cada letra?
+2. Quem é o próximo a sair? Em que posição entraria mais um elemento?
+3. Entra mais um elemento, F, e a fila fica cheia. Calcule `(ini + tamanho) % capacidade`. Depois faça a mesma conta para uma fila vazia com o mesmo `ini`. O que você nota?
+4. A fila cheia precisa de um array maior. Um colega acrescentou 4 posições livres no fim do array e manteve `ini`. O que dá errado?
+
+## 4. Implementação em Python
+
+### Com lista encadeada
+
+De novo, a classe tem uma `ListaEncadeada`, a da [seção 4.2](4-2-listas-encadeadas.qmd), e repassa o trabalho:
+
+```python
+class FilaEncadeada:
+    def __init__(self):
+        self.lista = ListaEncadeada()
+
+    def __len__(self):
+        return len(self.lista)
+
+    def esta_vazia(self):
+        return len(self.lista) == 0
+
+    def enfileirar(self, dado):
+        self.lista.inserir_fim(dado)
+
+    def desenfileirar(self):
+        if self.esta_vazia():
+            raise IndexError("fila vazia")
+        return self.lista.eliminar_inicio()
+
+    def primeiro(self):
+        if self.esta_vazia():
+            raise IndexError("fila vazia")
+        return self.lista.inicio.dado
+```
+
+Compare com a `PilhaEncadeada` da [seção 5.1](5-1-pilhas.qmd). Fora os nomes, a única diferença é `inserir_fim` no lugar de `inserir_inicio`.
+
+### Com array circular
+
+A primeira versão tem capacidade fixa e avisa quando enche:
+
+```python
+class FilaArray:
+    def __init__(self, capacidade=4):
+        self.itens = [None] * capacidade
+        self.ini = 0
+        self.tamanho = 0
+
+    def __len__(self):
+        return self.tamanho
+
+    def esta_vazia(self):
+        return self.tamanho == 0
+
+    def enfileirar(self, dado):
+        if self.tamanho == len(self.itens):
+            raise IndexError("fila cheia")
+        pos = (self.ini + self.tamanho) % len(self.itens)
+        self.itens[pos] = dado
+        self.tamanho += 1
+
+    def desenfileirar(self):
+        if self.esta_vazia():
+            raise IndexError("fila vazia")
+        dado = self.itens[self.ini]
+        self.itens[self.ini] = None
+        self.ini = (self.ini + 1) % len(self.itens)
+        self.tamanho -= 1
+        return dado
+
+    def primeiro(self):
+        if self.esta_vazia():
+            raise IndexError("fila vazia")
+        return self.itens[self.ini]
+```
+
+Aqui, `len(self.itens)` é a **capacidade**, e `self.tamanho` é o número de elementos na fila. São as duas ideias da [seção 1.4](1-4-arrays.qmd).
+
+A linha que grava `None` na posição desocupada não muda as respostas. Ela só desfaz a referência, para que o Python possa liberar a memória do objeto que saiu.
+
+Veja o array por dentro nos momentos da figura:
+
+```python
+fila = FilaArray(5)
+for valor in [7, 2, 9]:
+    fila.enfileirar(valor)
+print(fila.itens, fila.ini)
+print(fila.desenfileirar(), fila.desenfileirar())
+for valor in [4, 1, 6]:
+    fila.enfileirar(valor)
+print(fila.itens, fila.ini)
+```
+
+```
+[7, 2, 9, None, None] 0
+7 2
+[6, None, 9, 4, 1] 2
+```
+
+Acompanhe o `ini` [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20FilaArray%3A%0A%20%20%20%20def%20__init__%28self%2C%20capacidade%3D4%29%3A%0A%20%20%20%20%20%20%20%20self.itens%20%3D%20%5BNone%5D%20%2A%20capacidade%0A%20%20%20%20%20%20%20%20self.ini%20%3D%200%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20__len__%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20self.tamanho%0A%0A%20%20%20%20def%20esta_vazia%28self%29%3A%0A%20%20%20%20%20%20%20%20return%20self.tamanho%20%3D%3D%200%0A%0A%20%20%20%20def%20enfileirar%28self%2C%20dado%29%3A%0A%20%20%20%20%20%20%20%20if%20self.tamanho%20%3D%3D%20len%28self.itens%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20raise%20IndexError%28%22fila%20cheia%22%29%0A%20%20%20%20%20%20%20%20pos%20%3D%20%28self.ini%20%2B%20self.tamanho%29%20%25%20len%28self.itens%29%0A%20%20%20%20%20%20%20%20self.itens%5Bpos%5D%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20desenfileirar%28self%29%3A%0A%20%20%20%20%20%20%20%20if%20self.esta_vazia%28%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20raise%20IndexError%28%22fila%20vazia%22%29%0A%20%20%20%20%20%20%20%20dado%20%3D%20self.itens%5Bself.ini%5D%0A%20%20%20%20%20%20%20%20self.itens%5Bself.ini%5D%20%3D%20None%0A%20%20%20%20%20%20%20%20self.ini%20%3D%20%28self.ini%20%2B%201%29%20%25%20len%28self.itens%29%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20dado%0A%0Afila%20%3D%20FilaArray%285%29%0Afor%20valor%20in%20%5B7%2C%202%2C%209%5D%3A%0A%20%20%20%20fila.enfileirar%28valor%29%0Afila.desenfileirar%28%29%0Afila.desenfileirar%28%29%0Afor%20valor%20in%20%5B4%2C%201%2C%206%5D%3A%0A%20%20%20%20fila.enfileirar%28valor%29&mode=display&py=311).
+
+Uma capacidade fixa às vezes é o que queremos, como em uma sala de espera com 30 lugares.
+
+### Crescer quando enche
+
+Para uma fila sem limite, usamos a ideia do array dinâmico: alocar outro com o dobro da capacidade e copiar. A cópia segue a **ordem da fila**, a partir de `ini`, e deixa o primeiro na posição 0:
+
+```python
+class FilaArray:
+    # ... os outros métodos, como antes
+
+    def enfileirar(self, dado):
+        if self.tamanho == len(self.itens):
+            self.crescer()
+        pos = (self.ini + self.tamanho) % len(self.itens)
+        self.itens[pos] = dado
+        self.tamanho += 1
+
+    def crescer(self):
+        capacidade = len(self.itens)
+        novo = [None] * max(1, 2 * capacidade)
+        for i in range(self.tamanho):
+            novo[i] = self.itens[(self.ini + i) % capacidade]
+        self.itens = novo
+        self.ini = 0
+```
+
+```python
+fila = FilaArray(4)
+for letra in "ABC":
+    fila.enfileirar(letra)
+fila.desenfileirar()
+fila.desenfileirar()
+for letra in "DEF":
+    fila.enfileirar(letra)
+print(fila.itens, fila.ini)
+fila.enfileirar("G")
+print(fila.itens, fila.ini)
+```
+
+```
+['E', 'F', 'C', 'D'] 2
+['C', 'D', 'E', 'F', 'G', None, None, None] 0
+```
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+Uma `list` com `append` e `pop(0)` é lenta, mas serve de gabarito. Começar com capacidades pequenas faz a fila dar a volta e crescer muitas vezes:
+
+```python
+import random
+
+random.seed(42)
+for rodada in range(400):
+    a, b, gabarito = FilaEncadeada(), FilaArray(rodada % 5), []
+    for _ in range(60):
+        if random.random() < 0.55 or not gabarito:
+            valor = random.randint(0, 99)
+            a.enfileirar(valor)
+            b.enfileirar(valor)
+            gabarito.append(valor)
+        else:
+            esperado = gabarito.pop(0)
+            assert a.desenfileirar() == b.desenfileirar() == esperado
+        assert len(a) == len(b) == len(gabarito)
+        if gabarito:
+            assert a.primeiro() == b.primeiro() == gabarito[0]
+
+print("400 sequências corretas")
+```
+
+```
+400 sequências corretas
+```
+
+Com `rodada % 5`, as capacidades iniciais vão de 0 a 4. A capacidade 0 parece estranha, mas é um caso especial que o `max(1, ...)` resolve.
+
+### Quanto custa
+
+| Operação | `list` com `pop(0)` | `FilaEncadeada` | `FilaArray` |
+|---|:-:|:-:|:-:|
+| Enfileirar | O(1) amortizado | O(1) | O(1) amortizado |
+| Desenfileirar | O(n) | O(1) | O(1) |
+| Consultar o primeiro | O(1) | O(1) | O(1) |
+
+: {tbl-colwidths="[27,27,22,24]"}
+
+Tempos em milissegundos para enfileirar n valores e depois desenfileirar todos, em uma execução de exemplo no Python 3.13:
+
+| n | `list` com `pop(0)` | `FilaEncadeada` | `FilaArray` |
+|--:|--:|--:|--:|
+| 10 mil | 101 | 4,7 | 4,1 |
+| 20 mil | 420 | 9,9 | 8,2 |
+| 40 mil | 1700 | 31 | 26 |
+
+: {tbl-colwidths="[16,32,26,26]"}
+
+Quando n dobra, a primeira coluna de tempos fica cerca de quatro vezes maior. As outras crescem bem menos. É a diferença entre O(n²) e O(n) para esvaziar a fila inteira.
+
+As duas implementações têm tempos parecidos. O array circular ocupa menos memória por elemento, e a lista encadeada nunca precisa copiar tudo. Na [seção 5.3](5-3-deques.qmd), veremos a estrutura pronta do Python, que é mais rápida do que as duas.
+
+### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-5-2).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O array é E, livre, C, D, com `ini` igual a 2. A e B saíram, D foi para a posição 3, e E deu a volta e foi para a 0.
+2. Sai o C. O próximo a entrar iria para a posição (2 + 3) % 4 = 1.
+3. Cheia: (2 + 4) % 4 = 2. Vazia: (2 + 0) % 4 = 2. A posição é a mesma nos dois casos. Por isso não basta guardar onde a fila começa e onde ela termina: o `tamanho` diferencia a cheia da vazia.
+4. A volta deixa de acontecer na posição 3. Depois do D, a fila procuraria o próximo na posição 4, que está livre, e não na posição 0, onde está o E. É preciso copiar na ordem da fila.
+:::
+
+## Pratique
+
+1. Uma fila vazia recebe: enfileirar 3, enfileirar 5, desenfileirar, enfileirar 8, enfileirar 1, desenfileirar. O que saiu e o que sobrou? E se fosse uma pilha, com as operações correspondentes?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Na fila, saem 3 e 5 e sobram 8 e 1. Na pilha, saem 5 e 1 e sobram 3 e 8, com o 8 no topo.
+:::
+
+2. Na [seção 4.3](4-3-listas-duplas-e-circulares.qmd), resolvemos o problema da roda com uma lista circular: conta-se até `k`, e quem recebe o número `k` sai. Resolva com uma fila.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Quem não sai volta para o fim da fila:
+
+```python
+def ultimo_da_roda(n, k):
+    roda = FilaArray(n)
+    for pessoa in range(1, n + 1):
+        roda.enfileirar(pessoa)
+    while len(roda) > 1:
+        for _ in range(k - 1):
+            roda.enfileirar(roda.desenfileirar())
+        roda.desenfileirar()
+    return roda.desenfileirar()
+
+print(ultimo_da_roda(7, 3))
+```
+
+```
+4
+```
+
+É a mesma resposta, com o mesmo custo O(n × k). O padrão "sai do início e volta para o fim" serve para qualquer rodízio.
+:::
+
+3. Um guichê atende uma pessoa de cada vez, e cada atendimento leva `duracao` minutos. Escreva `esperas(chegadas, duracao)`, que recebe os minutos de chegada, em ordem crescente, e devolve quanto cada pessoa esperou. Simule minuto a minuto, com uma fila.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+A fila guarda o minuto em que cada pessoa chegou:
+
+```python
+def esperas(chegadas, duracao):
+    fila = FilaArray()
+    resultado = []
+    livre_em = 0
+    minuto = 0
+    proxima = 0
+    while len(resultado) < len(chegadas):
+        while proxima < len(chegadas) and chegadas[proxima] == minuto:
+            fila.enfileirar(minuto)
+            proxima += 1
+        if not fila.esta_vazia() and minuto >= livre_em:
+            resultado.append(minuto - fila.desenfileirar())
+            livre_em = minuto + duracao
+        minuto += 1
+    return resultado
+
+print(esperas([0, 1, 2, 10], 4))
+```
+
+```
+[0, 3, 6, 2]
+```
+
+Os atendimentos começam nos minutos 0, 4, 8 e 12. Simulações como esta ajudam a decidir se vale a pena abrir um segundo guichê: basta sortear as chegadas e comparar as esperas médias.
+:::
+
+4. Construa uma fila usando só duas pilhas. Quanto custa cada operação?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Uma pilha recebe quem chega. A outra entrega quem sai. Quando a de saída está vazia, passamos tudo de uma para a outra, e a ordem se inverte:
+
+```python
+class FilaDuasPilhas:
+    def __init__(self):
+        self.entrada = PilhaArray()
+        self.saida = PilhaArray()
+
+    def enfileirar(self, dado):
+        self.entrada.empilhar(dado)
+
+    def desenfileirar(self):
+        if self.saida.esta_vazia():
+            while not self.entrada.esta_vazia():
+                self.saida.empilhar(self.entrada.desempilhar())
+        if self.saida.esta_vazia():
+            raise IndexError("fila vazia")
+        return self.saida.desempilhar()
+
+fila = FilaDuasPilhas()
+fila.enfileirar(7)
+fila.enfileirar(2)
+print(fila.desenfileirar())
+fila.enfileirar(9)
+print(fila.desenfileirar(), fila.desenfileirar())
+```
+
+```
+7
+2 9
+```
+
+Uma saída isolada pode custar O(n), quando há transferência. Mas cada elemento é transferido uma única vez, então n operações custam O(n) ao todo. O custo de cada uma é O(1) amortizado, como no array dinâmico.
+:::
+
+5. Escreva, na `FilaArray`, o método `para_lista()`, que devolve os elementos na ordem da fila, sem alterá-la.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class FilaArray:
+    # ... os métodos anteriores
+
+    def para_lista(self):
+        valores = []
+        for i in range(self.tamanho):
+            valores.append(self.itens[(self.ini + i) % len(self.itens)])
+        return valores
+```
+
+É a mesma conta do método `crescer`. Percorrer `self.itens` diretamente daria a ordem errada quando a fila dá a volta, e ainda incluiria as posições livres.
+:::
+
+## Resumo
+
+- Na fila, o primeiro a entrar é o primeiro a sair. Entra-se no fim e sai-se do início.
+- Com lista encadeada, insira no fim e elimine no início. As duas operações custam O(1).
+- Em uma `list`, `pop(0)` desloca todos os elementos e custa O(n). Para filas grandes, evite.
+- O array circular não desloca ninguém: `ini` avança, e o resto da divisão faz a volta.
+- A posição do próximo a entrar é a mesma com a fila cheia e com a vazia. O `tamanho` as diferencia.
+- Ao crescer, copie na ordem da fila, e não na ordem do array.

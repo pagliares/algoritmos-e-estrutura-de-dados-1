@@ -175,6 +175,17 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - A lista simples começa só com `inicio` e ganha a referência `fim` na análise de custo da aula 22. As filas do capítulo 5 dependem dela.
 - Depois da primeira versão de uma classe, o livro mostra só os métodos novos, com um comentário no lugar dos anteriores.
 
+## 2026-12-23 · Rascunho do capítulo 5
+
+**Em avaliação.** As seções 5.1 a 5.3 e os slides das aulas 25 a 28 seguem o formato dos capítulos anteriores. O capítulo não tem simulador próprio: a visualização usa figuras, tabelas e links para o Python Tutor e o VisuAlgo.
+
+- O professor confirmou os nomes `No`, `ListaEncadeada` e `ListaDupla`, do capítulo 4.
+- As classes se chamam `PilhaArray`, `PilhaEncadeada`, `FilaEncadeada` e `FilaArray`. As encadeadas guardam uma `ListaEncadeada` do capítulo 4 em um atributo, sem herança. A `ListaDupla` já serve de deque, sem classe nova.
+- Os métodos são `empilhar`, `desempilhar` e `topo`; `enfileirar`, `desenfileirar` e `primeiro`; e `esta_vazia` em todas. Os nomes em inglês aparecem nas tabelas.
+- As expressões da aula 26 usam a notação pós-fixa. A conversão a partir da notação comum fica como exercício desafio.
+- A seção 5.3 inclui médias e máximos em janelas que deslizam, por serem comuns em Ciência de Dados.
+- No Estudo da semana 14, a leitura da Parte 2 da seção 5.1 ganhou 30 minutos, tirados de outras duas atividades. O total continua em 3h20.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

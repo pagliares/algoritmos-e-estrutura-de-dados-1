@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Uma pilha em cinco momentos: vazia, com 7, com 7 e 2, com 7 de novo e com 7 e 9</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="820" height="270" rx="10" fill="#f4faf7"/>
+<text x="100" y="36" font-size="14" fill="#06231f" text-anchor="middle" font-weight="bold">vazia</text>
+<path d="M50 90 L50 226 L150 226 L150 90" fill="none" stroke="#06231f" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="255" y="36" font-size="14" fill="#06231f" text-anchor="middle" font-weight="bold">empilhar 7</text>
+<path d="M205 90 L205 226 L305 226 L305 90" fill="none" stroke="#06231f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="215" y="174" width="80" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="255.0" y="203.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<text x="255" y="160" font-size="13" fill="#56635f" text-anchor="middle">topo</text>
+<text x="410" y="36" font-size="14" fill="#06231f" text-anchor="middle" font-weight="bold">empilhar 2</text>
+<path d="M360 90 L360 226 L460 226 L460 90" fill="none" stroke="#06231f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="370" y="174" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="410.0" y="203.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="370" y="122" width="80" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="410.0" y="151.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<text x="410" y="108" font-size="13" fill="#56635f" text-anchor="middle">topo</text>
+<text x="565" y="36" font-size="14" fill="#06231f" text-anchor="middle" font-weight="bold">desempilhar</text>
+<path d="M515 90 L515 226 L615 226 L615 90" fill="none" stroke="#06231f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="525" y="174" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="565.0" y="203.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<text x="565" y="160" font-size="13" fill="#56635f" text-anchor="middle">topo</text>
+<text x="720" y="36" font-size="14" fill="#06231f" text-anchor="middle" font-weight="bold">empilhar 9</text>
+<path d="M670 90 L670 226 L770 226 L770 90" fill="none" stroke="#06231f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="680" y="174" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="720.0" y="203.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="680" y="122" width="80" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="720.0" y="151.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<text x="720" y="108" font-size="13" fill="#56635f" text-anchor="middle">topo</text>
+<text x="565" y="252" font-size="13" fill="#56635f" text-anchor="middle">devolve 2</text>
+</svg>

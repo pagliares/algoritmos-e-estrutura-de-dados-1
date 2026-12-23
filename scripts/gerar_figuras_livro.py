@@ -1,4 +1,4 @@
-"""Gera as figuras dos capítulos 1 a 4 do livro, usadas também nos slides.
+"""Gera as figuras dos capítulos 1 a 5 do livro, usadas também nos slides.
 
 Uso:  python3 scripts/gerar_figuras_livro.py
 Saída: livro/figuras/*.svg
@@ -712,6 +712,106 @@ def lista_circular():
     f.salvar("4-3-circular.svg")
 
 
+def pilha_momentos():
+    f = Figura(820, 270, "Uma pilha em cinco momentos: vazia, com 7, com 7 e 2, com 7 de novo e com 7 e 9")
+    momentos = [("vazia", []), ("empilhar 7", [7]), ("empilhar 2", [7, 2]),
+                ("desempilhar", [7]), ("empilhar 9", [7, 9])]
+    for k, (acao, itens) in enumerate(momentos):
+        x = 50 + 155 * k
+        f.texto(x + 50, 36, acao, 14, negrito=True)
+        f.curva(f"M{x} 90 L{x} 226 L{x + 100} 226 L{x + 100} 90", TINTA, 2.5, seta=False)
+        for i, valor in enumerate(itens):
+            novo = i == len(itens) - 1 and acao.startswith("empilhar")
+            f.celula(x + 10, 174 - 52 * i, valor, largura=80, fundo=DESTAQUE if novo else CELULA)
+        if itens:
+            f.texto(x + 50, 160 - 52 * (len(itens) - 1), "topo", 13, SUAVE)
+    f.texto(565, 252, "devolve 2", 13, SUAVE)
+    f.salvar("5-1-pilha.svg")
+
+
+def pilha_implementacoes():
+    f = Figura(760, 330, "A pilha com 7, 2 e 9 em um array, com o topo no fim, e em uma lista, com o topo no início")
+    f.texto(30, 34, "com array: o topo é a última posição ocupada", 15, ancora="start", negrito=True)
+    for i, valor in enumerate((7, 2, 9, "")):
+        fundo = VAZIA if valor == "" else DESTAQUE if i == 2 else CELULA
+        f.celula(130 + 72 * i, 84, valor, largura=72, fundo=fundo)
+        f.texto(166 + 72 * i, 150, i, 13, SUAVE)
+    f.texto(310, 74, "topo", 14, SUAVE)
+    f.texto(30, 206, "com lista encadeada: o topo é o primeiro nó", 15, ancora="start", negrito=True)
+    rotulo_nome(f, 30, 255, "inicio")
+    f.linha(110, 273, 167, 273)
+    encadeados(f, 170, 250, [9, 2, 7], destaque=(0,))
+    f.texto(200, 240, "topo", 14, SUAVE)
+    f.salvar("5-1-implementacoes.svg")
+
+
+def desfazer():
+    f = Figura(820, 330, "Ao desfazer, o texto atual vai para a pilha desfeitos, e o topo de feitos vira o texto atual")
+    momentos = [("antes", "Bom dia turma", ["", "Bom", "Bom dia"], []),
+                ("depois de desfazer", "Bom dia", ["", "Bom"], ["Bom dia turma"])]
+    for k, (titulo, texto, feitos, desfeitos) in enumerate(momentos):
+        x = 25 + 400 * k
+        f.texto(x + 185, 32, titulo, 15, negrito=True)
+        f.texto(x + 185, 66, "texto atual", 13, SUAVE)
+        f.celula(x + 95, 76, texto, largura=180, altura=38, fundo=DESTAQUE, tamanho=15)
+        for x0, nome_pilha, itens in ((x, "feitos", feitos), (x + 195, "desfeitos", desfeitos)):
+            f.curva(f"M{x0} 146 L{x0} 290 L{x0 + 175} 290 L{x0 + 175} 146", TINTA, 2.5, seta=False)
+            for i, item in enumerate(itens):
+                f.celula(x0 + 10, 246 - 42 * i, item or "(vazio)", largura=155, altura=38, tamanho=14)
+            f.texto(x0 + 87, 314, nome_pilha, 14, SUAVE)
+    f.salvar("5-1-desfazer.svg")
+
+
+def fila_encadeada():
+    f = Figura(760, 220, "Fila com 7, 2 e 9: sai o 7, no início, e o próximo a chegar entra depois do 9, no fim")
+    encadeados(f, 130, 100, [7, 2, 9], passo=170)
+    rotulo_nome(f, 120, 24, "inicio")
+    f.linha(160, 60, 160, 97)
+    rotulo_nome(f, 460, 24, "fim")
+    f.linha(500, 60, 500, 97)
+    f.texto(160, 180, "sai daqui", 14, SUAVE)
+    f.texto(520, 180, "entra aqui", 14, SUAVE)
+    f.salvar("5-2-fila.svg")
+
+
+def fila_circular():
+    f = Figura(760, 440, "Fila em array circular de capacidade 5 em três momentos; no último, o 6 ocupa a posição 0")
+    momentos = [("entram 7, 2 e 9", [7, 2, 9, "", ""], 0, (0, 1, 2)),
+                ("saem 7 e 2", ["", "", 9, "", ""], 2, ()),
+                ("entram 4, 1 e 6", [6, "", 9, 4, 1], 2, (0, 3, 4))]
+    for k, (texto, itens, ini, novos) in enumerate(momentos):
+        y = 62 + 128 * k
+        etapa(f, y + 29, k + 1, texto)
+        for i, valor in enumerate(itens):
+            fundo = VAZIA if valor == "" else DESTAQUE if i in novos else CELULA
+            f.celula(280 + 80 * i, y, valor, largura=80, fundo=fundo)
+            f.texto(320 + 80 * i, y + 64, i, 13, SUAVE)
+        f.texto(320 + 80 * ini, y - 30, "ini", 14, VERDE, negrito=True)
+        f.linha(320 + 80 * ini, y - 24, 320 + 80 * ini, y - 3)
+    y = 62 + 256
+    f.curva(f"M640 {y + 68} C 640 {y + 126}, 320 {y + 126}, 320 {y + 72}")
+    f.texto(480, y + 92, "depois da 4, volta à 0", 13, SUAVE)
+    f.salvar("5-2-circular.svg")
+
+
+def deque_pontas():
+    f = Figura(820, 220, "Deque com 7, 2 e 9: insere-se e elimina-se nas duas pontas")
+    for i, valor in enumerate((7, 2, 9)):
+        f.celula(290 + 80 * i, 86, valor, largura=80, altura=54)
+    f.linha(180, 98, 284, 98)
+    f.linha(284, 128, 180, 128)
+    f.linha(640, 98, 536, 98)
+    f.linha(536, 128, 640, 128)
+    f.texto(170, 103, "appendleft(x)", 15, ancora="end")
+    f.texto(170, 133, "popleft()", 15, ancora="end")
+    f.texto(650, 103, "append(x)", 15, ancora="start")
+    f.texto(650, 133, "pop()", 15, ancora="start")
+    f.texto(330, 66, "início", 14, SUAVE)
+    f.texto(490, 66, "fim", 14, SUAVE)
+    f.texto(410, 190, "as quatro operações custam O(1)", 14, SUAVE)
+    f.salvar("5-3-deque.svg")
+
+
 if __name__ == "__main__":
     for desenhar in (portaria, crescimento, referencias, copia_rasa,
                      memoria_contigua, insercao, array_dinamico, lista_python,
@@ -719,6 +819,8 @@ if __name__ == "__main__":
                      bubble, selection, insertion, estavel, intercalacao,
                      arvore_merge, particao, trechos,
                      array_e_nos, nos_encadeados, inserir_inicio, inserir_meio,
-                     eliminar, lista_dupla, eliminar_dupla, lista_circular):
+                     eliminar, lista_dupla, eliminar_dupla, lista_circular,
+                     pilha_momentos, pilha_implementacoes, desfazer,
+                     fila_encadeada, fila_circular, deque_pontas):
         desenhar()
     print("Figuras em", SAIDA)

@@ -1,0 +1,223 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 28 · Deques e aplicações"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Deques e aplicações {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 28
+:::
+
+::: {.secao-livro}
+Livro · seção 5.3
+:::
+
+## Roteiro da aula
+
+- Inserir e eliminar nas duas pontas
+- O `collections.deque`
+- Janelas que deslizam: média e máximo
+- Laboratório
+- Qual estrutura usar?
+
+::: {.notes}
+Sugestão de tempo: conceito e deque do Python, 20 min; janelas, 25 min; previsão, 10 min; laboratório, 25 min; escolha da estrutura, 15 min; resumo da unidade, 5 min.
+:::
+
+## As últimas 24 horas
+
+Uma estação envia uma temperatura por hora. O painel mostra dados das **últimas 24 horas**.
+
+- Para a **média**, qual estrutura serve?
+- E para a **maior** temperatura? Basta uma variável com o maior valor?
+
+::: {.notes}
+Para a média, uma fila. Para a maior, a variável não basta: quando o maior sai da janela, é preciso saber quem é o próximo.
+:::
+
+## O deque
+
+Do inglês *double-ended queue*: fila de duas pontas.
+
+| Estrutura | Inserir no início | Inserir no fim | Eliminar no início | Eliminar no fim |
+|---|:-:|:-:|:-:|:-:|
+| Pilha | | sim | | sim |
+| Fila | | sim | sim | |
+| Deque | sim | sim | sim | sim |
+
+Qual estrutura da unidade 4 já faz as quatro operações em O(1)?
+
+::: {.notes}
+A ListaDupla, com inserir_inicio, inserir_fim, eliminar_inicio e eliminar_fim.
+:::
+
+## O `collections.deque`
+
+![](../../livro/figuras/5-3-deque.svg){fig-alt="appendleft e popleft na ponta esquerda; append e pop na ponta direita." width="72%" fig-align="center"}
+
+- Por dentro: uma lista dupla de **blocos** de 64 referências.
+- As pontas custam O(1). O meio, `d[i]`, custa O(n).
+
+## O deque em uso
+
+```python
+from collections import deque
+
+d = deque([7, 2, 9])
+d.append(4)
+d.appendleft(5)
+print(d.pop(), d.popleft())
+
+recentes = deque(maxlen=3)
+for arquivo in ["aula.py", "notas.csv", "mapa.png", "texto.md"]:
+    recentes.append(arquivo)
+print(list(recentes))
+```
+
+```
+4 5
+['notas.csv', 'mapa.png', 'texto.md']
+```
+
+Com `maxlen`, quem é mais antigo sai sozinho.
+
+## Média móvel
+
+```python
+def medias_moveis(valores, k):
+    janela = deque()
+    soma = 0
+    medias = []
+    for valor in valores:
+        janela.append(valor)
+        soma += valor
+        if len(janela) > k:
+            soma -= janela.popleft()
+        if len(janela) == k:
+            medias.append(soma / k)
+    return medias
+```
+
+Quem entra soma, quem sai desconta: **O(n)**, qualquer que seja k.
+
+## Máximo da janela: a ideia
+
+Quando chega um valor, os **menores que vieram antes** podem ser esquecidos. Em `[5, 3, 4, 1, 2]`, com k = 3:
+
+| Chega | Sai do fim (menor) | Sai do início (fora da janela) | Candidatos | Máximo |
+|:-:|:-:|:-:|:-:|:-:|
+| 5 | | | 5 | |
+| 3 | | | 5 3 | |
+| 4 | 3 | | 5 4 | 5 |
+| 1 | | 5 | 4 1 | 4 |
+| 2 | 1 | | 4 2 | 4 |
+
+Os candidatos ficam em ordem decrescente, e o máximo está no início.
+
+## Previsão: responda no papel
+
+1. Um deque vazio recebe `append(1)`, `append(2)`, `appendleft(3)`, `pop()`, `appendleft(4)` e `popleft()`. O que sobra?
+2. Um deque com `maxlen=3` recebe 1, 2, 3, 4 e 5. O que ele contém?
+3. Faça a tabela dos candidatos para `[2, 6, 1, 4, 3]` e k = 3.
+
+## Conferindo
+
+1. 3 e 1, nessa ordem.
+2. 3, 4 e 5.
+3. Candidatos: 2; 6; 6 1; 6 4; 4 3. Máximos: 6, 6 e 4.
+
+## Implementação: máximo da janela {.codigo-compacto}
+
+```python
+def maximos_da_janela(valores, k):
+    candidatos = deque()
+    maximos = []
+    for i in range(len(valores)):
+        while candidatos and valores[candidatos[-1]] <= valores[i]:
+            candidatos.pop()
+        candidatos.append(i)
+        if candidatos[0] == i - k:
+            candidatos.popleft()
+        if i >= k - 1:
+            maximos.append(valores[candidatos[0]])
+    return maximos
+```
+
+O deque guarda **posições**. Há um laço dentro do outro: o custo é O(n × k)?
+
+::: {.notes}
+Não. Cada posição entra uma vez e sai no máximo uma vez: O(n) ao todo.
+:::
+
+## O que as medidas mostram
+
+Máximos de 100 mil valores, em milissegundos, em uma execução de exemplo no Python 3.13:
+
+| k | Recalculando com `max` | Com deque |
+|--:|--:|--:|
+| 10 | 35 | 31 |
+| 100 | 94 | 17 |
+| 1000 | 1384 | 24 |
+
+No pandas, essas contas estão prontas, com `rolling`.
+
+## No laboratório
+
+1. Escreva `palindromo(texto)` com a sua `ListaDupla`, comparando as duas pontas.
+2. Escreva `medias_moveis` e compare com a versão que recalcula cada janela.
+3. Escreva `maximos_da_janela` e teste com 1000 séries sorteadas.
+4. **Desafio:** acrescente `inserir_inicio` e `eliminar_fim` à `FilaArray`.
+
+::: {.notes}
+O desafio está resolvido no exercício 4 da seção 5.3. Em Python, (0 - 1) % 4 é 3.
+:::
+
+## Qual estrutura usar?
+
+Pergunte: **qual elemento vai sair primeiro?**
+
+| O problema precisa de | Estrutura | Em Python |
+|---|---|---|
+| O mais recente primeiro | pilha | `list` |
+| O mais antigo primeiro | fila | `deque` |
+| As duas pontas, ou só os últimos k | deque | `deque`, com ou sem `maxlen` |
+| Acesso por posição | array | `list` |
+| Eliminar do meio um nó já localizado | lista dupla | classe própria |
+
+## Escolha e justifique
+
+1. Os documentos enviados a uma impressora
+2. O botão voltar do navegador
+3. As 10 últimas buscas de um usuário
+4. As notas de uma turma, pelo número da chamada
+5. Os pacotes de um caminhão com uma só porta
+
+::: {.notes}
+Fila; pilha; deque com maxlen=10; array; pilha.
+:::
+
+## Fim da unidade 5
+
+- **Pilha:** o último a entrar é o primeiro a sair.
+- **Fila:** o primeiro a entrar é o primeiro a sair.
+- **Deque:** as duas pontas em O(1).
+- As três podem ser feitas com arrays ou com nós. O que muda é a constante, não a regra.
+
+Na próxima aula começa a unidade 6, com as **tabelas hash**: pesquisar sem percorrer.
+
+**Para estudar:** [seção 5.3 do livro](../../livro/5-3-deques.qmd) e o [Estudo da semana](../aula-29/index.qmd#estudo-da-semana).
