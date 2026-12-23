@@ -186,6 +186,13 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - A seção 5.3 inclui médias e máximos em janelas que deslizam, por serem comuns em Ciência de Dados.
 - No Estudo da semana 14, a leitura da Parte 2 da seção 5.1 ganhou 30 minutos, tirados de outras duas atividades. O total continua em 3h20.
 
+## 2026-12-23 · Página "Professor" passa para o site pessoal
+
+**Decidido.** A apresentação do professor fica só no site pessoal, <https://pagliares.github.io/>, em vez de repetida no site de cada disciplina. O item "Professor" do menu e o nome no rodapé levam para lá.
+
+- Sai o arquivo `professor.qmd`. No lugar dele, `professor.html` redireciona o endereço antigo para o site pessoal.
+- A foto e os dados do professor continuam na capa, no rodapé e nos slides.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
