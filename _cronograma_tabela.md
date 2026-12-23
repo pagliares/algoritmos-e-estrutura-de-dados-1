@@ -35,10 +35,10 @@
 | 29 | Ter 30/11 · 19h | [Funções e tabelas hash](aulas/aula-29/index.qmd) | 6. Tabelas hash | Da chave à posição; o que é uma boa função hash; inserção e pesquisa | — |
 | 30 | Seg 06/12 · 21h | [Colisões I: encadeamento](aulas/aula-30/index.qmd) | 6. Tabelas hash | Por que há colisões; uma lista em cada posição; eliminação | — |
 | 31 | Ter 07/12 · 19h | [Colisões II: endereçamento aberto](aulas/aula-31/index.qmd) | 6. Tabelas hash | Sondagem linear; fator de carga; redimensionamento; como funcionam `dict` e `set` | — |
-| 32 | Qua 08/12 · 21h [^rep] | [Revisão para a Prova 2](aulas/aula-32/index.qmd) | Avaliação | Resolução de questões e dúvidas sobre as aulas 21 a 31 | — |
+| 32 | Qua 08/12 · 21h\* | [Revisão para a Prova 2](aulas/aula-32/index.qmd) | Avaliação | Resolução de questões e dúvidas sobre as aulas 21 a 31 | — |
 | 33 | Seg 13/12 · 21h | [Prova 2](aulas/aula-33/index.qmd) | Avaliação | Conteúdo das aulas 21 a 31 | Prova 2 |
 | 34 | Ter 14/12 · 19h | [Projeto final: apresentações I](aulas/aula-34/index.qmd) | Projeto final | Apresentação dos projetos | — |
-| 35 | Qua 15/12 · 21h [^rep] | [Projeto final: apresentações II](aulas/aula-35/index.qmd) | Projeto final | Apresentação dos projetos | — |
-| 36 | Qui 16/12 · 19h [^rep] | [Retrospectiva](aulas/aula-36/index.qmd) | Encerramento | Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso | — |
+| 35 | Qua 15/12 · 21h\* | [Projeto final: apresentações II](aulas/aula-35/index.qmd) | Projeto final | Apresentação dos projetos | — |
+| 36 | Qui 16/12 · 19h\* | [Retrospectiva](aulas/aula-36/index.qmd) | Encerramento | Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso | — |
 
-[^rep]: Reposição prevista no calendário acadêmico: 08/12 e 15/12 (quartas) repõem segundas e 16/12 (quinta) repõe uma terça. Haverá aula em 08/12, mesmo sendo feriado municipal em Varginha.
+\* Reposição prevista no calendário acadêmico: 08/12 e 15/12 (quartas) repõem segundas e 16/12 (quinta) repõe uma terça. Haverá aula em 08/12, mesmo sendo feriado municipal em Varginha.

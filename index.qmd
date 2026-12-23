@@ -6,7 +6,7 @@ title-block-banner: recursos/capa/capa-listas.svg
 title-block-banner-color: "#ffffff"
 ---
 
-Bem-vindo ao site da disciplina. Aqui ficam o livro, o cronograma, os slides, os notebooks e os enunciados dos exercícios e do projeto final.
+Bem-vindo ao site da disciplina. Aqui ficam o livro, o cronograma, os slides, os notebooks, os exercícios e o enunciado do projeto final.
 
 ::: {.chamada-livro}
 **Algoritmos e Estruturas de Dados em Python** é o livro da disciplina. Escrevo e publico os capítulos aqui no site, ao longo do semestre.
@@ -29,7 +29,7 @@ Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estrutur
 | Semestre | 2027/02 (aulas de 2 de agosto a 16 de dezembro de 2027) |
 | Linguagem | Python |
 | Material | [Livro da disciplina](livro/index.qmd), escrito por mim e publicado aqui, capítulo a capítulo |
-| Avaliação | Duas provas, exercícios e projeto final ([detalhes](avaliacao.qmd)) |
+| Avaliação | Duas provas (45% cada) e projeto final (10%) ([detalhes](avaliacao.qmd)) |
 | Estudo em casa | No mínimo 3h20 por semana, o mesmo tempo das aulas ([detalhes](estudo.qmd)) |
 
 ## Por onde começar

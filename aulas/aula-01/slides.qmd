@@ -62,10 +62,10 @@ Aula 01
 
 ## Avaliação e datas
 
-- **Prova 1:** aula 20, terça 19/10, sobre as aulas 2 a 18.
-- **Prova 2:** aula 33, segunda 13/12, sobre as aulas 21 a 31.
-- **Projeto final:** apresentações nas aulas 34 e 35, em 14/12 e 15/12.
-- Os pesos e os critérios ficam na página **Avaliação** do site.
+- **Prova 1 (45%):** aula 20, terça 19/10, sobre as aulas 2 a 18.
+- **Prova 2 (45%):** aula 33, segunda 13/12, sobre as aulas 21 a 31.
+- **Projeto final (10%):** apresentações nas aulas 34 e 35, em 14/12 e 15/12.
+- Os exercícios **não valem nota**: servem para praticar.
 
 ## Estudo em casa
 

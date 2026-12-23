@@ -4,13 +4,16 @@ title: "Avaliação"
 
 | Componente | Quando | Peso |
 |---|---|:-:|
-| Prova 1 | Aula 20, Ter 19/10 · 19h (conteúdo das aulas 2 a 18) | A definir |
-| Prova 2 | Aula 33, Seg 13/12 · 21h (conteúdo das aulas 21 a 31) | A definir |
-| Exercícios | Ver [Exercícios](exercicios/index.qmd) | A definir |
-| [Projeto final](projeto/index.qmd) | Aulas 34 e 35, Ter 14/12 e Qua 15/12 | A definir |
+| Prova 1 | Aula 20, Ter 19/10 · 19h (conteúdo das aulas 2 a 18) | 45% |
+| Prova 2 | Aula 33, Seg 13/12 · 21h (conteúdo das aulas 21 a 31) | 45% |
+| [Projeto final](projeto/index.qmd) | Aulas 34 e 35, Ter 14/12 e Qua 15/12 | 10% |
+
+Nota final = 0,45 × Prova 1 + 0,45 × Prova 2 + 0,10 × Projeto final.
+
+Os [exercícios](exercicios/index.qmd) não valem nota: servem para praticar e para se preparar para as provas.
 
 ::: {.callout-note}
-Publicarei os pesos, a Prova Especial e o Instrumento de Recuperação de Aprendizagem junto com o programa de ensino.
+Publicarei as regras da Prova Especial e do Instrumento de Recuperação de Aprendizagem junto com o programa de ensino.
 :::
 
 ## Estudo em casa

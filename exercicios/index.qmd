@@ -2,10 +2,11 @@
 title: "Exercícios"
 ---
 
-Os exercícios avaliados da disciplina ficam nesta página, com o enunciado, a data de lançamento e a data de entrega de cada um.
+Os exercícios da disciplina **não valem nota**. Servem para praticar, descobrir o que ainda não ficou claro e se preparar para as provas (ver [Avaliação](../avaliacao.qmd)).
 
-::: {.callout-note}
-Em definição. Publicarei aqui a quantidade, os temas e as datas antes do início do semestre.
-:::
+Você os encontra em dois lugares:
 
-Cada capítulo do [livro](../livro/index.qmd) também termina com exercícios para praticar, que não valem nota.
+- no fim de cada capítulo do [livro](../livro/index.qmd), conforme eu publicar os capítulos;
+- no **Estudo da semana** das páginas das aulas, reunido em [Estudo em casa](../estudo.qmd).
+
+Se eu preparar listas extras, elas entram nesta página. Tire suas dúvidas comigo na aula.
