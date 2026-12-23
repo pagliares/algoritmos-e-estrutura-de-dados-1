@@ -127,6 +127,12 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Recuperação para quem não obtiver nota mínima 6,0, sobre todo o conteúdo. A nota final é a maior entre a nota do semestre e a média simples entre ela e a nota da recuperação.
 - O PDF do site não leva os logos da UNIFAL-MG, que não entram no repositório público.
 
+## 2026-12-23 · Piloto de simulador com previsão
+
+**Em avaliação.** O capítulo 9, Quick sort, é o piloto de um método em cinco etapas: conceito, visualização interativa, previsão do próximo passo, implementação em Python, testes e análise de complexidade. O simulador é próprio, fica em `simuladores/` e só avança depois que o aluno responde.
+
+- O resultado do piloto serve para decidir se haverá uma coleção de simuladores e se o método vale para os outros capítulos.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

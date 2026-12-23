@@ -41,7 +41,7 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 |---|:-:|:-:|
 | [7. Bubble, selection e insertion sort](07-ordenacao-simples.qmd) | 12⁠–⁠14 | [Em breve]{.selo .selo-breve} |
 | [8. Merge sort](08-merge-sort.qmd) | 15⁠–⁠16 | [Em breve]{.selo .selo-breve} |
-| [9. Quick sort](09-quick-sort.qmd) | 17 | [Em breve]{.selo .selo-breve} |
+| [9. Quick sort](09-quick-sort.qmd) | 17 | [Em construção]{.selo .selo-construcao} |
 | [10. Ordenação na prática](10-ordenacao-na-pratica.qmd) | 18 | [Em breve]{.selo .selo-breve} |
 
 : {tbl-colwidths="[62,16,22]"}
@@ -80,5 +80,6 @@ Encontrou um erro ou uma explicação confusa? Me avise na aula ou use o link **
 | Data | O que mudou |
 |:-:|---|
 | 23/12/2026 | Primeira versão do sumário |
+| 23/12/2026 | Rascunho do capítulo 9, Quick sort, com simulador |
 
 : {tbl-colwidths="[22,78]"}

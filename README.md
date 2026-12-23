@@ -17,6 +17,7 @@ livro/
   index.qmd               apresentação, sumário com a situação dos capítulos, registro de mudanças
   NN-nome.qmd             um arquivo por capítulo
   _modelo-capitulo.qmd    modelo para escrever um capítulo (não é publicado)
+simuladores/              simuladores interativos usados no livro (HTML, CSS e JavaScript, sem dependências)
 cronograma.qmd            cronograma do semestre
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 estudo.qmd                regra e plano do estudo em casa (3h20 por semana)
@@ -55,6 +56,25 @@ DECISOES.md               registro das decisões de planejamento da disciplina
 Para criar um capítulo novo, inclua o arquivo também no `sidebar` do `_quarto.yml`.
 
 O site mostra o código dos capítulos sem executá-lo. Escreva a saída num bloco à parte quando ela for importante.
+
+### Simulador de quick sort
+
+O simulador é usado no capítulo 9 e também tem uma página própria, para abrir em aula ou incorporar no Moodle: `simuladores/quick-sort.html`. O endereço da página escolhe o exercício:
+
+```
+simuladores/quick-sort.html?vetor=5,3,8,1&previsao=chave&pivo=meio
+```
+
+- `vetor`: de 2 a 10 números inteiros
+- `previsao`: `passo` (pergunta a cada passo), `chave` (só em pontos-chave) ou `nao` (só assistir)
+- `pivo`: `ultimo` ou `meio`
+
+Para incorporar numa página do Moodle:
+
+```html
+<iframe src="https://pagliares.github.io/algoritmos-e-estrutura-de-dados-1/simuladores/quick-sort.html"
+        title="Simulador de quick sort" width="100%" height="1150"></iframe>
+```
 
 ### Slides de uma aula
 
