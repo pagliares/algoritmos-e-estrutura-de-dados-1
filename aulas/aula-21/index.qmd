@@ -10,7 +10,8 @@ Revisão de classes e objetos em Python; o nó: um dado e uma referência ao pr�
 ## Materiais
 
 - Livro: [seção 4.1, Classes, objetos e nós](../../livro/4-1-classes-objetos-e-nos.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-21-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

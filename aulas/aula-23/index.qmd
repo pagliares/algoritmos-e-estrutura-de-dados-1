@@ -10,7 +10,8 @@ Pesquisa; inserção em uma posição; eliminação de um nó; casos especiais.
 ## Materiais
 
 - Livro: [seção 4.2, Listas simplesmente encadeadas](../../livro/4-2-listas-encadeadas.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-23-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

@@ -1,4 +1,4 @@
-"""Gera as figuras dos capítulos 1 a 3 do livro, usadas também nos slides.
+"""Gera as figuras dos capítulos 1 a 4 do livro, usadas também nos slides.
 
 Uso:  python3 scripts/gerar_figuras_livro.py
 Saída: livro/figuras/*.svg
@@ -533,11 +533,192 @@ def trechos():
     f.salvar("3-4-trechos.svg")
 
 
+LARGURA_NO, ALTURA_NO = 100, 46
+
+
+def caixa_no(f, x, y, dado, fundo=CELULA, vazio=False):
+    """Nó com duas partes: o dado e, à direita, a referência ao próximo."""
+    f.celula(x, y, dado, largura=60, fundo=fundo)
+    f.celula(x + 60, y, largura=LARGURA_NO - 60, fundo=fundo)
+    if not vazio:
+        f.ponto(x + 80, y + ALTURA_NO / 2)
+
+
+def nada(f, x, y):
+    f.texto(x, y + 29, "None", 15, SUAVE, "start")
+
+
+def encadeados(f, x0, y, dados, passo=150, destaque=()):
+    """Nós lado a lado, cada um com uma seta para o seguinte, e None no fim."""
+    for i, dado in enumerate(dados):
+        x = x0 + passo * i
+        caixa_no(f, x, y, dado, fundo=DESTAQUE if i in destaque else CELULA)
+        f.linha(x + 80, y + 23, x + passo - 3, y + 23)
+    nada(f, x0 + passo * len(dados) + 4, y)
+
+
+def rotulo_nome(f, x, y, texto, largura=80):
+    f.celula(x, y, texto, largura=largura, altura=36, fundo=VAZIA, tamanho=15)
+
+
+def array_e_nos():
+    f = Figura(760, 330, "Os valores 7, 2 e 9 em um array, em posições vizinhas, e em três nós espalhados na memória")
+    f.texto(30, 34, "array: posições vizinhas", 15, ancora="start", negrito=True)
+    for i, valor in enumerate([7, 2, 9]):
+        f.celula(30 + 72 * i, 50, valor, largura=72)
+        f.texto(66 + 72 * i, 116, 1000 + 8 * i, 13, SUAVE)
+    f.texto(30, 166, "nós: em qualquer lugar da memória", 15, ancora="start", negrito=True)
+    for x, valor, endereco in ((330, 7, 5200), (60, 2, 3040), (580, 9, 8816)):
+        caixa_no(f, x, 224, valor, fundo=DESTAQUE if valor == 7 else CELULA)
+        f.texto(x + (70 if valor == 9 else 30), 290, endereco, 13, SUAVE)
+    f.curva("M410 247 C 400 170, 180 170, 114 221")
+    f.curva("M140 247 C 230 330, 520 330, 602 273")
+    f.linha(660, 247, 696, 247)
+    nada(f, 700, 224)
+    f.texto(324, 252, "primeiro", 13, SUAVE, "end")
+    f.texto(30, 318, "os números menores são endereços", 13, SUAVE, "start")
+    f.salvar("4-1-array-e-nos.svg")
+
+
+def nos_encadeados():
+    f = Figura(760, 190, "Os nomes a, b e c apontam para três nós encadeados: 7, 2 e 9")
+    for i, letra in enumerate("abc"):
+        x = 60 + 200 * i
+        rotulo_nome(f, x, 24, letra, largura=60)
+        f.linha(x + 30, 60, x + 30, 91)
+    encadeados(f, 60, 94, [7, 2, 9], passo=200)
+    f.texto(90, 166, "dado", 13, SUAVE)
+    f.texto(140, 166, "proximo", 13, SUAVE, "middle")
+    f.salvar("4-1-nos.svg")
+
+
+def etapa(f, y, numero, texto):
+    f.texto(30, y, numero, 15, VERDE, "start", negrito=True)
+    f.texto(56, y, texto, 15, ancora="start")
+
+
+def inserir_inicio():
+    f = Figura(760, 440, "Inserção do 5 no início da lista 7, 2, 9, em três momentos")
+    linhas = ["a lista e o nó novo, ainda solto",
+              "novo.proximo passa a apontar para o primeiro nó",
+              "inicio passa a apontar para o nó novo"]
+    for k, texto in enumerate(linhas):
+        y = 56 + 136 * k
+        etapa(f, y - 24, k, texto)
+        caixa_no(f, 130, y + 44, 5, fundo=DESTAQUE, vazio=k == 0)
+        encadeados(f, 290, y, [7, 2, 9], passo=135)
+        rotulo_nome(f, 30, y, "inicio")
+        if k < 2:
+            f.linha(110, y + 18, 287, y + 18)
+        else:
+            f.curva(f"M70 {y + 36} C 70 {y + 66}, 90 {y + 67}, 127 {y + 67}")
+        if k > 0:
+            f.curva(f"M210 {y + 67} C 250 {y + 67}, 250 {y + 32}, 287 {y + 32}")
+    f.salvar("4-2-inserir-inicio.svg")
+
+
+def inserir_meio():
+    f = Figura(760, 300, "Inserção do 5 entre o 2 e o 9: duas referências mudam")
+    caixa_no(f, 40, 60, 7)
+    caixa_no(f, 210, 60, 2)
+    caixa_no(f, 480, 60, 9)
+    f.linha(120, 83, 207, 83)
+    f.curva("M290 83 L477 83", cor="#b9c6c1", seta=False)
+    f.texto(384, 74, "antes", 13, SUAVE)
+    f.linha(560, 83, 646, 83)
+    nada(f, 652, 60)
+    caixa_no(f, 340, 180, 5, fundo=DESTAQUE)
+    f.curva("M290 83 C 300 150, 310 203, 337 203")
+    f.curva("M420 203 C 470 203, 500 160, 508 109")
+    f.texto(500, 196, "1", 16, VERDE, negrito=True)
+    f.texto(286, 172, "2", 16, VERDE, negrito=True)
+    f.texto(240, 42, "anterior", 14, SUAVE)
+    f.texto(370, 250, "novo", 14, SUAVE)
+    f.texto(40, 282, "1: novo.proximo = anterior.proximo", 14, ancora="start")
+    f.texto(400, 282, "2: anterior.proximo = novo", 14, ancora="start")
+    f.salvar("4-2-inserir-meio.svg")
+
+
+def eliminar():
+    f = Figura(760, 210, "Eliminação do 9: a referência do nó anterior passa por cima dele")
+    for i, (dado, fundo) in enumerate(((7, CELULA), (2, CELULA), (9, VAZIA), (4, CELULA))):
+        x = 40 + 160 * i
+        caixa_no(f, x, 84, dado, fundo=fundo)
+        if i != 1:
+            f.linha(x + 80, 107, x + 157, 107, cor="#b9c6c1" if i == 2 else VERDE)
+    nada(f, 684, 84)
+    f.curva("M280 107 C 300 20, 500 20, 546 81")
+    f.texto(230, 160, "anterior", 14, SUAVE)
+    f.texto(390, 160, "atual", 14, SUAVE)
+    f.texto(40, 192, "anterior.proximo = atual.proximo", 14, ancora="start")
+    f.salvar("4-2-eliminar.svg")
+
+
+def caixa_dupla(f, x, y, dado, fundo=CELULA, largura=80):
+    """Nó com três partes: referência ao anterior, dado e referência ao próximo."""
+    f.celula(x, y, largura=32, altura=54, fundo=fundo)
+    f.celula(x + 32, y, dado, largura=largura, altura=54, fundo=fundo)
+    f.celula(x + 32 + largura, y, largura=32, altura=54, fundo=fundo)
+    f.ponto(x + 16, y + 38)
+    f.ponto(x + 48 + largura, y + 16)
+
+
+def lista_dupla():
+    f = Figura(820, 190, "Lista duplamente encadeada com 7, 2 e 9: cada nó aponta para o próximo e para o anterior")
+    for i, dado in enumerate((7, 2, 9)):
+        x = 110 + 220 * i
+        caixa_dupla(f, x, 86, dado)
+        if i < 2:
+            f.linha(x + 128, 102, x + 217, 102)
+            f.linha(x + 236, 124, x + 147, 124)
+    f.linha(126, 124, 74, 124)
+    f.texto(68, 129, "None", 15, SUAVE, "end")
+    f.linha(678, 102, 738, 102)
+    f.texto(744, 107, "None", 15, SUAVE, "start")
+    rotulo_nome(f, 142, 20, "inicio")
+    f.linha(182, 56, 182, 83)
+    rotulo_nome(f, 582, 20, "fim")
+    f.linha(622, 56, 622, 83)
+    f.texto(182, 168, "anterior · dado · proximo", 13, SUAVE)
+    f.salvar("4-3-dupla.svg")
+
+
+def eliminar_dupla():
+    f = Figura(820, 250, "Eliminação do 2 em uma lista dupla: os dois vizinhos passam a apontar um para o outro")
+    for i, dado in enumerate((7, 2, 9)):
+        caixa_dupla(f, 110 + 220 * i, 98, dado, fundo=VAZIA if i == 1 else CELULA)
+    f.linha(126, 136, 74, 136)
+    f.texto(68, 141, "None", 15, SUAVE, "end")
+    f.linha(678, 114, 738, 114)
+    f.texto(744, 119, "None", 15, SUAVE, "start")
+    f.curva("M238 114 C 290 30, 510 30, 566 95")
+    f.curva("M566 136 C 510 225, 290 225, 238 155")
+    f.texto(402, 42, "no.anterior.proximo = no.proximo", 14)
+    f.texto(402, 228, "no.proximo.anterior = no.anterior", 14)
+    f.salvar("4-3-eliminar-dupla.svg")
+
+
+def lista_circular():
+    f = Figura(760, 230, "Lista circular com Ana, Bia, Caio e Davi: o último nó aponta para o primeiro")
+    for i, dado in enumerate(("Ana", "Bia", "Caio", "Davi")):
+        x = 50 + 175 * i
+        caixa_no(f, x, 100, dado, fundo=DESTAQUE if i == 3 else CELULA)
+        if i < 3:
+            f.linha(x + 80, 123, x + 172, 123)
+    f.curva("M655 123 C 740 123, 720 200, 640 200 L 130 200 C 90 200, 80 185, 80 149")
+    rotulo_nome(f, 565, 28, "fim")
+    f.linha(605, 64, 605, 97)
+    f.texto(80, 84, "o primeiro é fim.proximo", 13, SUAVE, "start")
+    f.salvar("4-3-circular.svg")
+
+
 if __name__ == "__main__":
     for desenhar in (portaria, crescimento, referencias, copia_rasa,
                      memoria_contigua, insercao, array_dinamico, lista_python,
                      pilha_fatorial, arvore_fibonacci, sentinela, pesquisa_binaria,
                      bubble, selection, insertion, estavel, intercalacao,
-                     arvore_merge, particao, trechos):
+                     arvore_merge, particao, trechos,
+                     array_e_nos, nos_encadeados, inserir_inicio, inserir_meio,
+                     eliminar, lista_dupla, eliminar_dupla, lista_circular):
         desenhar()
     print("Figuras em", SAIDA)

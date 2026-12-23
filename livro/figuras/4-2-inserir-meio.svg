@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Inserção do 5 entre o 2 e o 9: duas referências mudam</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="760" height="300" rx="10" fill="#f4faf7"/>
+<rect x="40" y="60" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="70.0" y="89.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="100" y="60" width="40" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="120.0" y="89.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="120" cy="83.0" r="4.5" fill="#0f6b57"/>
+<rect x="210" y="60" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="240.0" y="89.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="270" y="60" width="40" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="290.0" y="89.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="290" cy="83.0" r="4.5" fill="#0f6b57"/>
+<rect x="480" y="60" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="510.0" y="89.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="540" y="60" width="40" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="560.0" y="89.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="560" cy="83.0" r="4.5" fill="#0f6b57"/>
+<line x1="120" y1="83" x2="207" y2="83" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<path d="M290 83 L477 83" fill="none" stroke="#b9c6c1" stroke-width="2" stroke-linejoin="round"/>
+<text x="384" y="74" font-size="13" fill="#56635f" text-anchor="middle">antes</text>
+<line x1="560" y1="83" x2="646" y2="83" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<text x="652" y="89" font-size="15" fill="#56635f" text-anchor="start">None</text>
+<rect x="340" y="180" width="60" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="370.0" y="209.48" font-size="18" fill="#06231f" text-anchor="middle">5</text>
+<rect x="400" y="180" width="40" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="420.0" y="209.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="420" cy="203.0" r="4.5" fill="#0f6b57"/>
+<path d="M290 83 C 300 150, 310 203, 337 203" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M420 203 C 470 203, 500 160, 508 109" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<text x="500" y="196" font-size="16" fill="#0f6b57" text-anchor="middle" font-weight="bold">1</text>
+<text x="286" y="172" font-size="16" fill="#0f6b57" text-anchor="middle" font-weight="bold">2</text>
+<text x="240" y="42" font-size="14" fill="#56635f" text-anchor="middle">anterior</text>
+<text x="370" y="250" font-size="14" fill="#56635f" text-anchor="middle">novo</text>
+<text x="40" y="282" font-size="14" fill="#06231f" text-anchor="start">1: novo.proximo = anterior.proximo</text>
+<text x="400" y="282" font-size="14" fill="#06231f" text-anchor="start">2: anterior.proximo = novo</text>
+</svg>

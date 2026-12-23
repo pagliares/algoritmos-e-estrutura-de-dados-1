@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" height="210" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Eliminação do 9: a referência do nó anterior passa por cima dele</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="760" height="210" rx="10" fill="#f4faf7"/>
+<rect x="40" y="84" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="70.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle">7</text>
+<rect x="100" y="84" width="40" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="120.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="120" cy="107.0" r="4.5" fill="#0f6b57"/>
+<line x1="120" y1="107" x2="197" y2="107" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="200" y="84" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="230.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle">2</text>
+<rect x="260" y="84" width="40" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="280.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="280" cy="107.0" r="4.5" fill="#0f6b57"/>
+<rect x="360" y="84" width="60" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="390.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle">9</text>
+<rect x="420" y="84" width="40" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="440.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="440" cy="107.0" r="4.5" fill="#0f6b57"/>
+<line x1="440" y1="107" x2="517" y2="107" stroke="#b9c6c1" stroke-width="2" marker-end="url(#ponta)"/>
+<rect x="520" y="84" width="60" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="550.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle">4</text>
+<rect x="580" y="84" width="40" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="600.0" y="113.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<circle cx="600" cy="107.0" r="4.5" fill="#0f6b57"/>
+<line x1="600" y1="107" x2="677" y2="107" stroke="#0f6b57" stroke-width="2" marker-end="url(#ponta)"/>
+<text x="684" y="113" font-size="15" fill="#56635f" text-anchor="start">None</text>
+<path d="M280 107 C 300 20, 500 20, 546 81" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<text x="230" y="160" font-size="14" fill="#56635f" text-anchor="middle">anterior</text>
+<text x="390" y="160" font-size="14" fill="#56635f" text-anchor="middle">atual</text>
+<text x="40" y="192" font-size="14" fill="#06231f" text-anchor="start">anterior.proximo = atual.proximo</text>
+</svg>

@@ -3,10 +3,445 @@ title: "4.1 Classes, objetos e nós"
 subtitle: "Capítulo 4 · Listas encadeadas"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [21](../aulas/aula-21/index.qmd).
 
-## O que vem nesta seção
+Na [seção 1.4](1-4-arrays.qmd), o nosso array dinâmico andava sempre com duas variáveis: `v`, com os elementos, e `n`, com o tamanho. Cada inserção precisava atualizar as duas:
 
-- Revisão de classes e objetos
-- O nó: um dado e uma referência
-- Encadear nós à mão
+```python
+v, n = acrescentar(v, n, 8)
+```
+
+Quem esquecer o `v, n =` à esquerda perde a inserção. Quem misturar o `v` de uma turma com o `n` de outra terá um erro difícil de achar. Os dois valores só fazem sentido juntos, e o programa deveria tratá-los como uma coisa só.
+
+Uma **classe** faz isso. Nesta seção, vamos revisar classes e objetos e usá-los para criar uma peça nova, o **nó**. Com ela, construiremos as estruturas dos próximos capítulos.
+
+## 1. O conceito
+
+### Classes e objetos
+
+Uma **classe** é um modelo que define um novo tipo de objeto. Ela descreve duas coisas:
+
+- os **atributos**, que são os dados que cada objeto guarda;
+- os **métodos**, que são as funções que trabalham com esses dados.
+
+Um **objeto** é criado a partir da classe. Dizemos também que ele é uma **instância** dela. Você já usa objetos desde o início do curso: `[7, 2, 9]` é uma instância da classe `list`, e `append` é um método dela.
+
+Aqui está o array dinâmico da seção 1.4 como uma classe:
+
+```python
+class Vetor:
+    def __init__(self):
+        self.itens = []
+        self.n = 0
+
+    def acrescentar(self, valor):
+        if self.n == len(self.itens):
+            novo = [None] * max(1, 2 * len(self.itens))
+            for i in range(self.n):
+                novo[i] = self.itens[i]
+            self.itens = novo
+        self.itens[self.n] = valor
+        self.n += 1
+```
+
+E o uso, sem carregar duas variáveis:
+
+```python
+notas = Vetor()
+notas.acrescentar(8)
+notas.acrescentar(6)
+notas.acrescentar(9)
+print(notas.n, notas.itens)
+```
+
+```
+3 [8, 6, 9, None]
+```
+
+### O que acontece em cada linha
+
+A linha `notas = Vetor()` cria um objeto na memória e chama o método `__init__`, que preenche os atributos iniciais. Depois, liga o nome `notas` ao objeto, como toda atribuição.
+
+O parâmetro `self` é o próprio objeto sobre o qual o método trabalha. Quem chama não o informa: em `notas.acrescentar(8)`, o Python passa `notas` como `self` e 8 como `valor`.
+
+Cada objeto tem os seus próprios atributos. Se criarmos `outra = Vetor()`, ela começa vazia, sem nenhuma relação com `notas`.
+
+As regras da [seção 1.3](1-3-memoria-e-referencias.qmd) continuam valendo. Os objetos das nossas classes são mutáveis, e a atribuição não os copia. Depois de `b = notas`, existem dois nomes e um só `Vetor`.
+
+### O nó
+
+O array guarda os elementos em posições vizinhas. Por isso o acesso é rápido, mas a inserção no início desloca todos os outros. E se os elementos **não** precisassem ser vizinhos?
+
+Nesse caso, seria preciso outro jeito de saber quem vem depois de quem. A saída é cada elemento informar onde está o seguinte. O objeto que guarda as duas informações se chama **nó**:
+
+- `dado`: o valor que nos interessa;
+- `proximo`: uma referência ao próximo nó, ou `None` se não houver próximo.
+
+```python
+class No:
+    def __init__(self, dado, proximo=None):
+        self.dado = dado
+        self.proximo = proximo
+```
+
+O `proximo=None` define um valor padrão. `No(7)` cria um nó sem próximo, e `No(7, outro)` cria um nó que já aponta para `outro`.
+
+![Os mesmos três valores em um array e em nós encadeados.](figuras/4-1-array-e-nos.svg){fig-alt="No array, 7, 2 e 9 ocupam os endereços vizinhos 1000, 1008 e 1016. Nos nós, o 7 está em 5200 e aponta para o 2, em 3040, que aponta para o 9, em 8816, que aponta para None." width="90%"}
+
+O nó não contém o próximo nó. Ele guarda uma **referência**, e por isso pode apontar para um objeto do seu próprio tipo. Em C, essa referência é um ponteiro declarado de forma explícita:
+
+```c
+struct no {
+    int dado;
+    struct no *proximo;
+};
+```
+
+Em C, a memória de cada nó é pedida com `malloc` e devolvida com `free`. Em Python, `No(7)` faz a alocação, e a memória é liberada quando ninguém mais se refere ao nó.
+
+## 2. Visualização
+
+Vamos criar três nós e encadeá-los:
+
+```python
+a = No(7)
+b = No(2)
+c = No(9)
+a.proximo = b
+b.proximo = c
+```
+
+![Três nós encadeados à mão.](figuras/4-1-nos.svg){fig-alt="Os nomes a, b e c apontam para os nós 7, 2 e 9. O proximo do 7 aponta para o 2, o do 2 aponta para o 9 e o do 9 aponta para None." width="90%"}
+
+Uma expressão como `a.proximo.proximo.dado` se lê da esquerda para a direita, seguindo uma seta de cada vez:
+
+| Expressão | Onde estamos |
+|---|---|
+| `a` | no nó 7 |
+| `a.proximo` | no nó 2 |
+| `a.proximo.proximo` | no nó 9 |
+| `a.proximo.proximo.dado` | no valor 9 |
+| `a.proximo.proximo.proximo` | em `None`: a sequência acabou |
+
+: {tbl-colwidths="[52,48]"}
+
+Um passo a mais causa o erro mais comum deste capítulo:
+
+```python
+print(a.proximo.proximo.proximo.dado)
+```
+
+```
+AttributeError: 'NoneType' object has no attribute 'dado'
+```
+
+A mensagem diz que tentamos ler o `dado` de `None`. Quando ela aparecer, pergunte qual seta terminou antes do que você esperava.
+
+Crie os nós passo a passo [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20No%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%2C%20proximo%3DNone%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20proximo%0A%0Aa%20%3D%20No%287%29%0Ab%20%3D%20No%282%29%0Ac%20%3D%20No%289%29%0Aa.proximo%20%3D%20b%0Ab.proximo%20%3D%20c%0Aprint%28a.proximo.proximo.dado%29&mode=display&py=311) e compare com a figura.
+
+## 3. Previsão do próximo passo {#sec-anote-4-1}
+
+Para cada programa, desenhe os nós e as setas. Depois anote o que será impresso.
+
+#### Programa A
+
+```python
+p = No(1)
+q = p
+q.dado = 5
+print(p.dado)
+```
+
+#### Programa B
+
+```python
+a = No(7)
+b = No(2, a)
+a = No(4)
+print(b.proximo.dado)
+```
+
+#### Programa C
+
+```python
+a = No(1, No(2, No(3)))
+a.proximo = a.proximo.proximo
+print(a.dado, a.proximo.dado)
+```
+
+#### Programa D
+
+```python
+a = No(1, No(2, No(3)))
+a = a.proximo
+print(a.dado, a.proximo.dado)
+```
+
+Nos programas C e D, diga também o que acontece com o nó que deixou de aparecer.
+
+## 4. Implementação em Python
+
+### Percorrer nós encadeados
+
+Dar um nome a cada nó só funciona com poucos nós. Para percorrer qualquer quantidade, usamos um único nome, que anda de nó em nó:
+
+```python
+def mostrar(inicio):
+    atual = inicio
+    while atual is not None:
+        print(atual.dado)
+        atual = atual.proximo
+
+mostrar(No(7, No(2, No(9))))
+```
+
+```
+7
+2
+9
+```
+
+A linha `atual = atual.proximo` não altera nenhum nó. Ela só religa o nome `atual` ao nó seguinte. Quando `atual` chega a `None`, todos já foram visitados.
+
+### Encadear a partir de uma lista do Python
+
+Os nomes também são desnecessários na criação. Esta função começa pelo **último** valor, e cada nó novo aponta para o que já está pronto:
+
+```python
+def encadear(valores):
+    inicio = None
+    for valor in reversed(valores):
+        inicio = No(valor, inicio)
+    return inicio
+```
+
+Acompanhe `encadear([7, 2, 9])`:
+
+| `valor` | O nó criado aponta para | Nós a partir de `inicio` |
+|:-:|:-:|---|
+| | | `None` |
+| 9 | `None` | 9 → `None` |
+| 2 | 9 | 2 → 9 → `None` |
+| 7 | 2 | 7 → 2 → 9 → `None` |
+
+: {tbl-colwidths="[18,34,48]"}
+
+A expressão `No(valor, inicio)` usa o `inicio` antigo. Só depois a atribuição religa o nome ao nó novo. Veja [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20No%3A%0A%20%20%20%20def%20__init__%28self%2C%20dado%2C%20proximo%3DNone%29%3A%0A%20%20%20%20%20%20%20%20self.dado%20%3D%20dado%0A%20%20%20%20%20%20%20%20self.proximo%20%3D%20proximo%0A%0Adef%20encadear%28valores%29%3A%0A%20%20%20%20inicio%20%3D%20None%0A%20%20%20%20for%20valor%20in%20reversed%28valores%29%3A%0A%20%20%20%20%20%20%20%20inicio%20%3D%20No%28valor%2C%20inicio%29%0A%20%20%20%20return%20inicio%0A%0Alista%20%3D%20encadear%28%5B7%2C%202%2C%209%5D%29&mode=display&py=311).
+
+Uma função que faz o caminho contrário vai ajudar nos testes:
+
+```python
+def para_lista(inicio):
+    valores = []
+    atual = inicio
+    while atual is not None:
+        valores.append(atual.dado)
+        atual = atual.proximo
+    return valores
+
+print(para_lista(encadear([7, 2, 9])))
+```
+
+```
+[7, 2, 9]
+```
+
+### Métodos especiais
+
+Alguns métodos têm nomes que começam e terminam com dois sublinhados. O Python os chama em situações definidas. Você já conhece o `__init__`. Mais dois serão úteis:
+
+| Método | Quando é chamado | O que devolve |
+|---|---|---|
+| `__init__` | ao criar o objeto | nada |
+| `__len__` | em `len(objeto)` | um inteiro |
+| `__str__` | em `print(objeto)` e `str(objeto)` | um texto |
+
+: {tbl-colwidths="[24,44,32]"}
+
+Vamos acrescentá-los ao `Vetor`. O comentário no lugar dos métodos anteriores quer dizer que eles continuam na classe, sem mudança:
+
+```python
+class Vetor:
+    # ... __init__ e acrescentar, como antes
+
+    def __len__(self):
+        return self.n
+
+    def __str__(self):
+        return str(self.itens[:self.n])
+```
+
+```python
+notas = Vetor()
+for nota in [8, 6, 9]:
+    notas.acrescentar(nota)
+print(len(notas), notas)
+```
+
+```
+3 [8, 6, 9]
+```
+
+Quem usa a classe não precisa saber que existe uma capacidade, nem ver as posições livres. Esse é um dos ganhos de juntar dados e funções: os detalhes ficam dentro da classe, e o resto do programa conversa com ela pelos métodos.
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+Se `encadear` e `para_lista` estão corretas, uma desfaz a outra:
+
+```python
+import random
+
+random.seed(42)
+casos = [[], [5], [4, 4, 4]]
+for _ in range(200):
+    n = random.randint(0, 30)
+    casos.append([random.randint(0, 99) for _ in range(n)])
+
+for caso in casos:
+    assert para_lista(encadear(caso)) == caso
+
+print("encadeamento correto em", len(casos), "casos")
+```
+
+```
+encadeamento correto em 203 casos
+```
+
+Falta conferir que dois objetos da mesma classe são independentes:
+
+```python
+turma_a, turma_b = Vetor(), Vetor()
+turma_a.acrescentar(10)
+assert len(turma_a) == 1 and len(turma_b) == 0
+print("objetos independentes")
+```
+
+```
+objetos independentes
+```
+
+### Quanto custa
+
+| Operação | Tempo | Por quê |
+|---|:-:|---|
+| Criar um nó | O(1) | guarda duas referências |
+| Ir de um nó ao próximo | O(1) | segue uma referência |
+| Mudar o `proximo` de um nó | O(1) | troca uma referência, sem deslocar nada |
+| Chegar ao nó de posição i | O(i) | segue i referências |
+| Percorrer n nós | O(n) | passa uma vez por nó |
+
+: {tbl-colwidths="[36,14,50]"}
+
+A terceira linha é a grande vantagem dos nós, e a quarta é o preço. No array, o endereço do elemento i sai de uma conta. Aqui, só o nó anterior sabe onde está o próximo.
+
+Há também um custo de memória: além do dado, cada nó guarda uma referência e ocupa o espaço de um objeto. Vamos medi-lo na [seção 4.3](4-3-listas-duplas-e-circulares.qmd).
+
+### Confira as suas previsões
+
+Compare com os [seus desenhos](#sec-anote-4-1).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+- **A:** `5`. Os nomes `p` e `q` se referem ao mesmo nó.
+- **B:** `7`. A última atribuição religa o nome `a`, mas o nó 7 continua onde estava, e `b.proximo` ainda aponta para ele.
+- **C:** `1 3`. O nó 1 passou a apontar direto para o 3. Ninguém mais se refere ao nó 2, e a memória dele é liberada. É assim que se elimina um nó.
+- **D:** `2 3`. O nome `a` andou um nó. Ninguém mais se refere ao nó 1, que se perdeu. Por isso percorremos com um nome auxiliar, `atual`, e nunca com o único nome que aponta para o início.
+:::
+
+## Pratique
+
+1. Acrescente ao `Vetor` o método `obter(i)`, que devolve o elemento de posição `i`. Ele deve recusar as posições livres da capacidade.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class Vetor:
+    # ... os métodos anteriores
+
+    def obter(self, i):
+        if not 0 <= i < self.n:
+            raise IndexError("posição inválida")
+        return self.itens[i]
+```
+
+A comparação é com `self.n`, o tamanho, e não com `len(self.itens)`, a capacidade.
+:::
+
+2. O que este programa imprime? Como corrigir?
+
+```python
+class Turma:
+    notas = []
+
+    def lancar(self, nota):
+        self.notas.append(nota)
+
+manha, noite = Turma(), Turma()
+manha.lancar(9)
+print(noite.notas)
+```
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Imprime `[9]`. A lista foi criada no corpo da classe, uma única vez, e é compartilhada por todos os objetos. É o aliasing da seção 1.3. Para cada turma ter a sua lista, crie-a no `__init__`:
+
+```python
+class Turma:
+    def __init__(self):
+        self.notas = []
+
+    def lancar(self, nota):
+        self.notas.append(nota)
+```
+:::
+
+3. Escreva `somar(inicio)`, que soma os dados de uma sequência de nós, em duas versões: com repetição e com recursão.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def somar(inicio):
+    total = 0
+    atual = inicio
+    while atual is not None:
+        total += atual.dado
+        atual = atual.proximo
+    return total
+
+def somar_rec(no):
+    if no is None:
+        return 0
+    return no.dado + somar_rec(no.proximo)
+
+print(somar(encadear([7, 2, 9])), somar_rec(encadear([7, 2, 9])))
+```
+
+```
+18 18
+```
+
+A versão recursiva é curta porque a própria estrutura é recursiva: um nó é um dado seguido de outra sequência de nós, que pode ser vazia. Mas ela usa O(n) de memória na pilha de chamadas e falha com milhares de nós, como vimos na [seção 2.1](2-1-recursao.qmd).
+:::
+
+4. Os nós `a` (7) e `b` (2) estão encadeados: `a.proximo` é `b`. Escreva as linhas que colocam um nó novo, com o dado 5, entre os dois, **sem usar o nome** `b`.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+novo = No(5)
+novo.proximo = a.proximo
+a.proximo = novo
+```
+
+A ordem importa. Se `a.proximo = novo` viesse antes, perderíamos o caminho até o nó 2. A próxima seção trata disso.
+:::
+
+## Resumo
+
+- Uma classe reúne dados, nos atributos, e funções, nos métodos. Um objeto é uma instância da classe.
+- `self` é o objeto sobre o qual o método trabalha.
+- Um nó guarda um dado e uma referência ao próximo nó. O último aponta para `None`.
+- Percorrer nós é repetir `atual = atual.proximo` até chegar a `None`.
+- Mudar uma ligação custa O(1), mas chegar ao nó de posição i exige passar pelos anteriores.
