@@ -1,0 +1,271 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 31 · Colisões II: endereçamento aberto"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Colisões II: endereçamento aberto {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 31
+:::
+
+::: {.secao-livro}
+Livro · seção 6.2
+:::
+
+## Roteiro da aula
+
+- Sondagem linear
+- Eliminar com uma marca
+- Fator de carga e redimensionamento
+- Laboratório
+- `dict` e `set` por dentro
+- Qual estrutura usar?
+
+::: {.notes}
+Sugestão de tempo: sondagem e marca, 20 min; previsão, 10 min; implementação e redimensionamento, 20 min; laboratório, 25 min; dict e set, 15 min; comparação final, 10 min.
+:::
+
+## Estacionar na rua
+
+Você quer parar na frente do cinema. A vaga está ocupada. O que você faz?
+
+- **Inserir:** siga até a primeira posição livre.
+- **Pesquisar:** refaça o mesmo caminho. Uma posição livre encerra a busca.
+- No fim do array, volte ao começo.
+
+É a **sondagem linear**: todos os pares ficam no próprio array.
+
+## Visualização
+
+![](../../livro/figuras/6-2-sondagem.svg){fig-alt="O 31 passa pelas posições 3, 4 e 5 e fica na 6. O 17 é eliminado e deixa uma marca. A pesquisa do 31 passa pela marca." width="60%" fig-align="center"}
+
+O que aconteceria no momento 3 se a posição 4 estivesse livre?
+
+::: {.notes}
+A pesquisa pararia nela e diria que o 31 não está na tabela. Por isso a marca. Notar também o bloco das posições 3 a 6: o 88 foi empurrado pelo 17.
+:::
+
+## Previsão: responda no papel
+
+Sondagem linear, 7 posições, sem redimensionar.
+
+1. Entram 10, 3, 24 e 6. Onde fica cada uma?
+2. Quantas posições são olhadas para saber que o 5 não está?
+3. Eliminamos o 3. Quantas são olhadas para achar o 24?
+4. Tabela grande, 90% ocupada: quantas são olhadas, em média, para saber que uma chave **não** está?
+
+## Conferindo
+
+1. Posições 3, 4, 5 e 6.
+2. Três: a 5, a 6 e a 0, que está livre.
+3. Três: a 3, a 4, com a marca, e a 5.
+4. Cerca de **50**.
+
+## Implementação: localizar {.codigo-compacto}
+
+```python
+ELIMINADO = object()
+
+class TabelaAberta:
+    # ... __init__, __len__ e posicao
+
+    def localizar(self, chave):
+        pos = self.posicao(chave)
+        for _ in range(len(self.pares)):
+            par = self.pares[pos]
+            if par is None:
+                return -1
+            if par is not ELIMINADO and par.chave == chave:
+                return pos
+            pos = (pos + 1) % len(self.pares)
+        return -1
+```
+
+Quais são as três formas de parar? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20Par%3A%0A%20%20%20%20def%20__init__%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20self.chave%20%3D%20chave%0A%20%20%20%20%20%20%20%20self.valor%20%3D%20valor%0A%0AELIMINADO%20%3D%20object%28%29%0A%0Aclass%20TabelaAberta%3A%0A%20%20%20%20def%20__init__%28self%2C%20m%3D7%29%3A%0A%20%20%20%20%20%20%20%20self.pares%20%3D%20%5BNone%5D%20%2A%20m%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20posicao%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20return%20hash%28chave%29%20%25%20len%28self.pares%29%0A%0A%20%20%20%20def%20localizar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.posicao%28chave%29%0A%20%20%20%20%20%20%20%20for%20_%20in%20range%28len%28self.pares%29%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20par%20%3D%20self.pares%5Bpos%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20par%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20-1%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20par%20is%20not%20ELIMINADO%20and%20par.chave%20%3D%3D%20chave%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20pos%0A%20%20%20%20%20%20%20%20%20%20%20%20pos%20%3D%20%28pos%20%2B%201%29%20%25%20len%28self.pares%29%0A%20%20%20%20%20%20%20%20return%20-1%0A%0A%20%20%20%20def%20pesquisar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.localizar%28chave%29%0A%20%20%20%20%20%20%20%20if%20pos%20%3D%3D%20-1%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20None%0A%20%20%20%20%20%20%20%20return%20self.pares%5Bpos%5D.valor%0A%0A%20%20%20%20def%20inserir%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.localizar%28chave%29%0A%20%20%20%20%20%20%20%20if%20pos%20%21%3D%20-1%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.pares%5Bpos%5D.valor%20%3D%20valor%0A%20%20%20%20%20%20%20%20%20%20%20%20return%0A%20%20%20%20%20%20%20%20if%20self.tamanho%20%3D%3D%20len%28self.pares%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20raise%20IndexError%28%22tabela%20cheia%22%29%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.posicao%28chave%29%0A%20%20%20%20%20%20%20%20while%20self.pares%5Bpos%5D%20is%20not%20None%20and%20self.pares%5Bpos%5D%20is%20not%20ELIMINADO%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20pos%20%3D%20%28pos%20%2B%201%29%20%25%20len%28self.pares%29%0A%20%20%20%20%20%20%20%20self.pares%5Bpos%5D%20%3D%20Par%28chave%2C%20valor%29%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20eliminar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.localizar%28chave%29%0A%20%20%20%20%20%20%20%20if%20pos%20%3D%3D%20-1%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20%20%20%20%20self.pares%5Bpos%5D%20%3D%20ELIMINADO%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20True%0A%0Atabela%20%3D%20TabelaAberta%287%29%0Afor%20codigo%20in%20%5B52%2C%2017%2C%2088%5D%3A%0A%20%20%20%20tabela.inserir%28codigo%2C%20%22ok%22%29%0Atabela.eliminar%2817%29%0Aprint%28tabela.pesquisar%2888%29%29&mode=display&py=311).
+
+::: {.notes}
+Posição livre, chave encontrada ou volta completa.
+:::
+
+## Implementação: eliminar
+
+```python
+class TabelaAberta:
+    # ... os métodos anteriores
+
+    def eliminar(self, chave):
+        pos = self.localizar(chave)
+        if pos == -1:
+            return False
+        self.pares[pos] = ELIMINADO
+        self.tamanho -= 1
+        return True
+```
+
+A inserção pode ocupar uma posição marcada. Por que ela precisa chamar `localizar` antes?
+
+::: {.notes}
+A chave pode já existir mais adiante, depois da marca. Sem localizar, ela seria guardada duas vezes.
+:::
+
+## O fator de carga {.codigo-compacto}
+
+Posições olhadas, em média, em uma tabela com 10007 posições:
+
+| Fator de carga | Chave presente | Chave ausente |
+|:-:|:-:|:-:|
+| 0,25 | 1,2 | 1,4 |
+| 0,50 | 1,5 | 2,5 |
+| 0,75 | 2,5 | 8,9 |
+| 0,90 | 5,4 | 53,3 |
+
+Os blocos crescem e se juntam. Por isso a tabela muda de tamanho **antes** de encher: no nosso caso, em **2/3**.
+
+## Redimensionar
+
+![](../../livro/figuras/6-2-redimensionar.svg){fig-alt="Uma tabela de 7 posições com 4 ocupadas passa para 13, e cada chave recebe uma posição nova." width="80%" fig-align="center"}
+
+A posição depende de `m`: cada chave é **inserida de novo**. Custa O(n), mas raramente. A inserção fica O(1) **amortizado**.
+
+## Implementação: inserir {.codigo-compacto}
+
+```python
+class TabelaAberta:
+    # ... os métodos anteriores
+
+    def inserir(self, chave, valor):
+        pos = self.localizar(chave)
+        if pos != -1:
+            self.pares[pos].valor = valor
+            return
+        if self.ocupadas + 1 > 2 * len(self.pares) / 3:
+            self.redimensionar()
+        pos = self.posicao(chave)
+        while self.pares[pos] is not None and self.pares[pos] is not ELIMINADO:
+            pos = (pos + 1) % len(self.pares)
+        if self.pares[pos] is None:
+            self.ocupadas += 1
+        self.pares[pos] = Par(chave, valor)
+        self.tamanho += 1
+```
+
+`ocupadas` conta os pares **e** as marcas. Por quê?
+
+::: {.notes}
+As marcas também alongam o caminho. E, sem posição livre, uma pesquisa sem sucesso daria a volta completa.
+:::
+
+## Implementação: redimensionar
+
+```python
+class TabelaAberta:
+    # ... os métodos anteriores
+
+    def redimensionar(self):
+        antigos = self.pares
+        self.pares = [None] * max(7, 3 * self.tamanho + 1)
+        self.tamanho = 0
+        self.ocupadas = 0
+        for par in antigos:
+            if par is not None and par is not ELIMINADO:
+                self.inserir(par.chave, par.valor)
+```
+
+O tamanho novo depende dos **pares**, e não do array antigo. O que acontece com as marcas?
+
+::: {.notes}
+Elas não são levadas. Com muitas marcas e poucos pares, a tabela pode até diminuir.
+:::
+
+## No laboratório
+
+1. Implemente a `TabelaAberta` com tamanho fixo e reproduza a figura da sondagem.
+2. Acrescente `ocupadas` e `redimensionar`.
+3. Teste contra um `dict`, com muitas eliminações.
+4. **Desafio:** `dois_produtos(precos, vale)`: ache dois preços que somam o vale, em O(n).
+
+::: {.notes}
+O desafio está resolvido no exercício 4 da seção 6.2, com um dict que guarda os preços já vistos.
+:::
+
+## `dict` e `set` em uso
+
+```python
+def contar(itens):
+    vezes = {}
+    for item in itens:
+        vezes[item] = vezes.get(item, 0) + 1
+    return vezes
+
+print(contar(["café", "pão", "café", "leite", "pão", "café"]))
+
+usados = {"VGA-81X", "VGA-07B"}
+print("VGA-81X" in usados)
+```
+
+```
+{'café': 3, 'pão': 2, 'leite': 1}
+True
+```
+
+É a portaria da aula 2, agora com qualquer código.
+
+## `dict` e `set` por dentro
+
+- Endereçamento aberto, com saltos no lugar da sondagem linear.
+- O `dict` cresce quando passaria de **2/3** das posições.
+- Cada par guarda o hash da chave, para não refazer a conta.
+- O `dict` mantém a **ordem de inserção**. O `set` não garante ordem.
+
+## O que as medidas mostram
+
+Milissegundos para mil pesquisas, em uma execução de exemplo no Python 3.13:
+
+| n | Pesquisa binária | `TabelaEncadeada`, n posições | `TabelaAberta` | `dict` |
+|--:|--:|--:|--:|--:|
+| mil | 0,70 | 0,16 | 0,30 | 0,023 |
+| 10 mil | 1,0 | 0,17 | 0,27 | 0,026 |
+| 100 mil | 1,4 | 0,20 | 0,30 | 0,026 |
+
+O `dict` faz o mesmo trabalho em C. Em um programa de verdade, use-o.
+
+## Qual estrutura usar?
+
+| Estrutura | Pesquisar | Inserir | Eliminar | Em ordem crescente? |
+|---|:-:|:-:|:-:|:-:|
+| Array fora de ordem | O(n) | O(1) amortizado, no fim | O(n) | não |
+| Array ordenado | O(log n) | O(n) | O(n) | sim |
+| Lista encadeada | O(n) | O(1) nas pontas | O(n) | não |
+| Tabela hash | O(1) em média | O(1) em média, amortizado | O(1) em média | não |
+
+"Quais vendas ficaram entre 100 e 200 reais?" Qual você escolheria?
+
+::: {.notes}
+Array ordenado: duas pesquisas binárias. A tabela hash teria de percorrer tudo.
+:::
+
+## Fim da unidade 6
+
+- **Encadeamento:** uma lista em cada posição.
+- **Endereçamento aberto:** a próxima posição livre, com marcas na eliminação.
+- O **fator de carga** decide quando redimensionar.
+- Pesquisar, inserir e eliminar: **O(1) em média**, O(n) no pior caso.
+
+Na próxima aula: revisão para a Prova 2, sobre as aulas 21 a 31. Traga as suas dúvidas.
+
+**Para estudar:** [seção 6.2 do livro](../../livro/6-2-colisoes.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" role="img" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace">
+<title>Sondagem linear: o 31 fica na posição 6, o 17 vira uma marca, e a pesquisa do 31 passa por ela</title>
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6b57"/></marker></defs>
+<rect width="820" height="440" rx="10" fill="#f4faf7"/>
+<text x="30" y="95" font-size="15" fill="#0f6b57" text-anchor="start" font-weight="bold">1</text>
+<text x="56" y="95" font-size="15" fill="#06231f" text-anchor="start">inserir 31</text>
+<rect x="220" y="66" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="260.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="260" y="130" font-size="13" fill="#56635f" text-anchor="middle">0</text>
+<rect x="300" y="66" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="340.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle">64</text>
+<text x="340" y="130" font-size="13" fill="#56635f" text-anchor="middle">1</text>
+<rect x="380" y="66" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="420.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="420" y="130" font-size="13" fill="#56635f" text-anchor="middle">2</text>
+<rect x="460" y="66" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="500.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle">52</text>
+<text x="500" y="130" font-size="13" fill="#56635f" text-anchor="middle">3</text>
+<rect x="540" y="66" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="580.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle">17</text>
+<text x="580" y="130" font-size="13" fill="#56635f" text-anchor="middle">4</text>
+<rect x="620" y="66" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="660.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle">88</text>
+<text x="660" y="130" font-size="13" fill="#56635f" text-anchor="middle">5</text>
+<rect x="700" y="66" width="80" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="740.0" y="95.48" font-size="18" fill="#06231f" text-anchor="middle">31</text>
+<text x="740" y="130" font-size="13" fill="#56635f" text-anchor="middle">6</text>
+<text x="500" y="26" font-size="14" fill="#56635f" text-anchor="end">31 % 7 = 3</text>
+<path d="M506 62 C 520 36, 558 36, 574 61" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M586 62 C 600 36, 638 36, 654 61" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M666 62 C 680 36, 718 36, 734 61" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<text x="30" y="227" font-size="15" fill="#0f6b57" text-anchor="start" font-weight="bold">2</text>
+<text x="56" y="227" font-size="15" fill="#06231f" text-anchor="start">eliminar 17</text>
+<rect x="220" y="198" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="260.0" y="227.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="260" y="262" font-size="13" fill="#56635f" text-anchor="middle">0</text>
+<rect x="300" y="198" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="340.0" y="227.48" font-size="18" fill="#06231f" text-anchor="middle">64</text>
+<text x="340" y="262" font-size="13" fill="#56635f" text-anchor="middle">1</text>
+<rect x="380" y="198" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="420.0" y="227.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="420" y="262" font-size="13" fill="#56635f" text-anchor="middle">2</text>
+<rect x="460" y="198" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="500.0" y="227.48" font-size="18" fill="#06231f" text-anchor="middle">52</text>
+<text x="500" y="262" font-size="13" fill="#56635f" text-anchor="middle">3</text>
+<rect x="540" y="198" width="80" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="580.0" y="226.4" font-size="15" fill="#06231f" text-anchor="middle">marca</text>
+<text x="580" y="262" font-size="13" fill="#56635f" text-anchor="middle">4</text>
+<rect x="620" y="198" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="660.0" y="227.48" font-size="18" fill="#06231f" text-anchor="middle">88</text>
+<text x="660" y="262" font-size="13" fill="#56635f" text-anchor="middle">5</text>
+<rect x="700" y="198" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="740.0" y="227.48" font-size="18" fill="#06231f" text-anchor="middle">31</text>
+<text x="740" y="262" font-size="13" fill="#56635f" text-anchor="middle">6</text>
+<text x="30" y="359" font-size="15" fill="#0f6b57" text-anchor="start" font-weight="bold">3</text>
+<text x="56" y="359" font-size="15" fill="#06231f" text-anchor="start">pesquisar 31</text>
+<rect x="220" y="330" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="260.0" y="359.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="260" y="394" font-size="13" fill="#56635f" text-anchor="middle">0</text>
+<rect x="300" y="330" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="340.0" y="359.48" font-size="18" fill="#06231f" text-anchor="middle">64</text>
+<text x="340" y="394" font-size="13" fill="#56635f" text-anchor="middle">1</text>
+<rect x="380" y="330" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="420.0" y="359.48" font-size="18" fill="#06231f" text-anchor="middle"></text>
+<text x="420" y="394" font-size="13" fill="#56635f" text-anchor="middle">2</text>
+<rect x="460" y="330" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="500.0" y="359.48" font-size="18" fill="#06231f" text-anchor="middle">52</text>
+<text x="500" y="394" font-size="13" fill="#56635f" text-anchor="middle">3</text>
+<rect x="540" y="330" width="80" height="46" fill="#ffffff" stroke="#06231f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="580.0" y="358.4" font-size="15" fill="#06231f" text-anchor="middle">marca</text>
+<text x="580" y="394" font-size="13" fill="#56635f" text-anchor="middle">4</text>
+<rect x="620" y="330" width="80" height="46" fill="#dcf5ec" stroke="#06231f" stroke-width="1.5"/>
+<text x="660.0" y="359.48" font-size="18" fill="#06231f" text-anchor="middle">88</text>
+<text x="660" y="394" font-size="13" fill="#56635f" text-anchor="middle">5</text>
+<rect x="700" y="330" width="80" height="46" fill="#ffc857" stroke="#06231f" stroke-width="1.5"/>
+<text x="740.0" y="359.48" font-size="18" fill="#06231f" text-anchor="middle">31</text>
+<text x="740" y="394" font-size="13" fill="#56635f" text-anchor="middle">6</text>
+<text x="500" y="290" font-size="14" fill="#56635f" text-anchor="end">31 % 7 = 3</text>
+<path d="M506 326 C 520 300, 558 300, 574 325" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M586 326 C 600 300, 638 300, 654 325" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+<path d="M666 326 C 680 300, 718 300, 734 325" fill="none" stroke="#0f6b57" stroke-width="2" stroke-linejoin="round" marker-end="url(#ponta)"/>
+</svg>

@@ -1,0 +1,186 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 30 · Colisões I: encadeamento"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Colisões I: encadeamento {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 30
+:::
+
+::: {.secao-livro}
+Livro · seção 6.2
+:::
+
+## Roteiro da aula
+
+- Por que há colisões
+- Uma lista em cada posição
+- Previsão no papel
+- Laboratório
+- O fator de carga
+
+::: {.notes}
+Sugestão de tempo: aniversários e motivos, 20 min; encadeamento, 20 min; previsão, 15 min; laboratório, 35 min; custo e resumo, 10 min.
+:::
+
+## Aniversários
+
+Quantas pessoas são necessárias para que seja mais provável do que improvável que duas façam aniversário no mesmo dia?
+
+Dê o seu palpite antes de conferirmos na turma.
+
+::: {.notes}
+A resposta é 23, com chance de 50,7%. Com 40 pessoas, 89,1%. Vale perguntar os aniversários da turma, só de quem quiser dizer.
+:::
+
+## Por que há colisões
+
+- Há **mais chaves possíveis** do que posições.
+- O **acaso** repete posições cedo.
+
+| Posições | Chaves para a chance passar de 50% |
+|--:|--:|
+| 365 | 23 |
+| 1 milhão | 1178 |
+
+Uma boa função hash diminui as colisões. Não acaba com elas.
+
+## A ideia: uma lista em cada posição
+
+Todas as chaves que caem na mesma posição vão para a mesma **lista encadeada**.
+
+1. Calcular a posição.
+2. Trabalhar na lista daquela posição, e só nela.
+
+O **fator de carga**, `n / m`, é o tamanho médio das listas.
+
+## Visualização
+
+![](../../livro/figuras/6-2-encadeamento.svg){fig-alt="Tabela com 7 listas. A 1 tem 64, a 3 tem 52, 17 e 31, a 4 tem 88. As outras estão vazias." width="58%" fig-align="center"}
+
+Quantos nós são visitados para achar o 31? E para saber que o 6 não está?
+
+::: {.notes}
+Três e zero. Se houver internet, mostrar o modo SC do VisuAlgo: visualgo.net/en/hashtable.
+:::
+
+## Previsão: responda no papel
+
+1. Entram o 10 e o 21. Em que listas ficam? Qual é o novo fator de carga?
+2. Na tabela original, quantos nós são visitados para saber que o 24 não está? E o 9?
+3. O que acontece se as listas forem criadas com `[ListaEncadeada()] * 7`?
+4. Quanto custa pesquisar se todas as chaves caírem na mesma posição?
+
+## Conferindo
+
+1. O 10 na lista 3, e o 21 na 0. O fator de carga é 7/7 = 1.
+2. Três para o 24. Nenhum para o 9.
+3. As sete posições apontam para a **mesma** lista.
+4. O(n), como em uma lista encadeada.
+
+## Implementação: criar e buscar {.codigo-compacto}
+
+```python
+class TabelaEncadeada:
+    def __init__(self, m=7):
+        self.listas = [ListaEncadeada() for _ in range(m)]
+        self.tamanho = 0
+
+    def posicao(self, chave):
+        return hash(chave) % len(self.listas)
+
+    def buscar_par(self, chave):
+        atual = self.listas[self.posicao(chave)].inicio
+        while atual is not None:
+            if atual.dado.chave == chave:
+                return atual.dado
+            atual = atual.proximo
+        return None
+```
+
+O dado de cada nó é um `Par`, com `chave` e `valor`.
+
+## Implementação: inserir e eliminar {.codigo-compacto}
+
+```python
+class TabelaEncadeada:
+    # ... os métodos anteriores
+
+    def inserir(self, chave, valor):
+        par = self.buscar_par(chave)
+        if par is not None:
+            par.valor = valor
+        else:
+            novo = Par(chave, valor)
+            self.listas[self.posicao(chave)].inserir_fim(novo)
+            self.tamanho += 1
+
+    def eliminar(self, chave):
+        par = self.buscar_par(chave)
+        if par is None:
+            return False
+        self.listas[self.posicao(chave)].eliminar(par)
+        self.tamanho -= 1
+        return True
+```
+
+Por que buscar antes de inserir?
+
+::: {.notes}
+Para trocar o valor se a chave já existe, em vez de guardá-la duas vezes. O eliminar da ListaEncadeada já trata início, meio e fim.
+:::
+
+## No laboratório
+
+1. Complete a `TabelaEncadeada` com `pesquisar` e `__len__`.
+2. Insira 52, 17, 88, 31 e 64 e mostre as sete listas. Confere com a figura?
+3. Compare a sua tabela com um `dict` em 300 sequências sorteadas de inserções e eliminações.
+4. **Desafio:** quando o fator de carga passar de 1, mude para `2 * m + 1` posições.
+
+::: {.notes}
+O desafio está resolvido no exercício 3 da seção 6.2. O redimensionamento é o assunto da próxima aula: quem terminar já chega adiantado.
+:::
+
+## Quanto custa
+
+Em média, **O(1 + n/m)**. No pior caso, O(n).
+
+Milissegundos para mil pesquisas, em uma execução de exemplo no Python 3.13:
+
+| n | `in` em uma `list` | 1009 posições | n posições |
+|--:|--:|--:|--:|
+| mil | 2,1 | 0,17 | 0,16 |
+| 10 mil | 21 | 0,39 | 0,17 |
+| 100 mil | 224 | 16 | 0,20 |
+
+Por que a terceira coluna cresce, e a quarta quase não?
+
+::: {.notes}
+Com 1009 posições fixas, 100 mil pares dão listas de cerca de 99. Na última coluna, o fator de carga é sempre 1.
+:::
+
+## Resumo
+
+- Colisões são inevitáveis e aparecem cedo.
+- Encadeamento: uma lista em cada posição.
+- O fator de carga controla o custo. Com ele limitado, a média é **O(1)**.
+
+Na próxima aula: e se todos os pares ficarem no próprio array?
+
+**Para estudar:** [seção 6.2 do livro, Parte 1](../../livro/6-2-colisoes.qmd), e o [Estudo da semana](../aula-31/index.qmd#estudo-da-semana).

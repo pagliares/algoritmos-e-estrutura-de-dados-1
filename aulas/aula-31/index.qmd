@@ -10,7 +10,8 @@ Sondagem linear; fator de carga; redimensionamento; como funcionam `dict` e `set
 ## Materiais
 
 - Livro: [seção 6.2, Colisões](../../livro/6-2-colisoes.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-31-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 
