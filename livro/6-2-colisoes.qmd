@@ -3,12 +3,788 @@ title: "6.2 Colisões"
 subtitle: "Capítulo 6 · Tabelas hash"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha as aulas [30](../aulas/aula-30/index.qmd) e [31](../aulas/aula-31/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha as aulas [30](../aulas/aula-30/index.qmd) e [31](../aulas/aula-31/index.qmd).
 
-## O que vem nesta seção
+Quantas pessoas são necessárias em uma sala para que seja mais provável do que improvável que duas façam aniversário no mesmo dia? Muita gente responde 183, a metade de 365. A resposta é **23**.
 
-- Por que há colisões
-- Encadeamento
-- Endereçamento aberto com sondagem linear
-- Fator de carga e redimensionamento
-- `dict` e `set` por dentro
+Troque pessoas por chaves e dias por posições. Com 23 chaves em 365 posições, a tabela está 94% vazia, e a chance de já ter havido uma colisão passa de 50%. Aumentar a tabela só adia o problema: com um milhão de posições, bastam 1178 chaves.
+
+A tabela da [seção 6.1](6-1-tabelas-hash.qmd) desistia na primeira colisão. Uma tabela de verdade precisa conviver com elas.
+
+A seção tem duas partes, uma para cada aula. A Parte 1 guarda em uma lista todas as chaves que caem na mesma posição. A Parte 2 procura outra posição livre, ajusta o tamanho da tabela e explica como funcionam o `dict` e o `set` do Python.
+
+## Parte 1 · Encadeamento
+
+### 1. O conceito
+
+#### Por que há colisões
+
+Há dois motivos:
+
+- **Há mais chaves possíveis do que posições.** Com 8 chaves em 7 posições, pelo menos duas ficam juntas, qualquer que seja a função hash.
+- **O acaso repete posições cedo.** É o caso dos aniversários. Mesmo com muito espaço livre e uma função excelente, as coincidências aparecem.
+
+Uma boa função hash diminui as colisões, mas não acaba com elas.
+
+#### Uma lista em cada posição
+
+No **encadeamento**, cada posição do array guarda uma lista encadeada, e não um par. Todas as chaves que caem na mesma posição vão para a mesma lista. As operações têm dois passos:
+
+1. calcular a posição, como antes;
+2. trabalhar na lista daquela posição, e só nela.
+
+É uma combinação das duas estruturas que você já conhece: o array dá o acesso direto, e a lista cresce conforme a necessidade.
+
+#### O fator de carga
+
+Se a tabela tem `n` pares e `m` posições, a lista de cada posição tem, em média, `n / m` pares. Essa razão se chama **fator de carga**. Com 5 pares em 7 posições, ele vale 5/7, cerca de 0,71. No encadeamento, ele pode passar de 1.
+
+### 2. Visualização
+
+Em uma tabela com 7 posições, entram os códigos 52, 17, 88, 31 e 64, nessa ordem. Como 52, 17 e 31 deixam resto 3 na divisão por 7, os três ficam na mesma lista:
+
+![Tabela com encadeamento.](figuras/6-2-encadeamento.svg){fig-alt="Um array de 7 posições. A posição 1 aponta para uma lista com 64. A posição 3 aponta para uma lista com 52, 17 e 31. A posição 4 aponta para uma lista com 88. As outras listas estão vazias." width="80%"}
+
+Para pesquisar o 31, olhamos três nós. Para pesquisar o 64, só um. Para descobrir que o 6 não está na tabela, nenhum: a lista da posição 6 está vazia.
+
+No [VisuAlgo, em Hash Table](https://visualgo.net/en/hashtable), escolha o modo **SC**, de *separate chaining*. Antes de cada inserção, faça a conta e diga em que lista a chave vai entrar.
+
+### 3. Previsão do próximo passo {#sec-anote-6-2a}
+
+Responda no papel, com a tabela da figura:
+
+1. Entram as chaves 10 e 21. Em que listas elas ficam? Qual é o novo fator de carga?
+2. Quantos nós são visitados para descobrir que o 24 não está na tabela original? E o 9?
+3. Um colega criou as sete listas com `[ListaEncadeada()] * 7`. O que acontece quando ele insere o 52?
+4. Todas as chaves caem, por azar, na mesma posição. Quanto custa pesquisar?
+
+### 4. Implementação em Python
+
+Traga a classe `Par`, da [seção 6.1](6-1-tabelas-hash.qmd), e a `ListaEncadeada`, da [seção 4.2](4-2-listas-encadeadas.qmd):
+
+```python
+class TabelaEncadeada:
+    def __init__(self, m=7):
+        self.listas = [ListaEncadeada() for _ in range(m)]
+        self.tamanho = 0
+
+    def __len__(self):
+        return self.tamanho
+
+    def posicao(self, chave):
+        return hash(chave) % len(self.listas)
+
+    def buscar_par(self, chave):
+        atual = self.listas[self.posicao(chave)].inicio
+        while atual is not None:
+            if atual.dado.chave == chave:
+                return atual.dado
+            atual = atual.proximo
+        return None
+
+    def pesquisar(self, chave):
+        par = self.buscar_par(chave)
+        if par is None:
+            return None
+        return par.valor
+
+    def inserir(self, chave, valor):
+        par = self.buscar_par(chave)
+        if par is not None:
+            par.valor = valor
+        else:
+            novo = Par(chave, valor)
+            self.listas[self.posicao(chave)].inserir_fim(novo)
+            self.tamanho += 1
+
+    def eliminar(self, chave):
+        par = self.buscar_par(chave)
+        if par is None:
+            return False
+        self.listas[self.posicao(chave)].eliminar(par)
+        self.tamanho -= 1
+        return True
+```
+
+O método `buscar_par` faz quase todo o trabalho, e os outros três partem dele. Antes de inserir, é preciso saber se a chave já existe, para não a guardar duas vezes.
+
+A eliminação reaproveita o `eliminar` da lista, com todos os casos especiais já resolvidos. Ele percorre a lista de novo, mas as listas são curtas.
+
+```python
+produtos = TabelaEncadeada()
+for codigo, nome in [(52, "café"), (17, "leite"), (88, "arroz"),
+                     (31, "feijão"), (64, "pão")]:
+    produtos.inserir(codigo, nome)
+for pos in range(7):
+    print(pos, [par.chave for par in produtos.listas[pos].para_lista()])
+```
+
+```
+0 []
+1 [64]
+2 []
+3 [52, 17, 31]
+4 [88]
+5 []
+6 []
+```
+
+```python
+print(produtos.pesquisar(31), produtos.pesquisar(24))
+produtos.inserir(17, "leite integral")
+print(produtos.pesquisar(17), len(produtos))
+print(produtos.eliminar(17), produtos.eliminar(17), len(produtos))
+print(produtos.pesquisar(31))
+```
+
+```
+feijão None
+leite integral 5
+True False 4
+feijão
+```
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+O `dict` continua como gabarito. Com chaves de 0 a 29 em poucas posições, as colisões acontecem o tempo todo:
+
+```python
+import random
+
+def testar(nova_tabela, sequencias=300):
+    random.seed(42)
+    for _ in range(sequencias):
+        tabela, gabarito = nova_tabela(), {}
+        for _ in range(100):
+            chave = random.randrange(30)
+            sorteio = random.random()
+            if sorteio < 0.5:
+                valor = random.randint(0, 99)
+                tabela.inserir(chave, valor)
+                gabarito[chave] = valor
+            elif sorteio < 0.8:
+                assert tabela.eliminar(chave) == (chave in gabarito)
+                gabarito.pop(chave, None)
+            assert tabela.pesquisar(chave) == gabarito.get(chave)
+            assert len(tabela) == len(gabarito)
+    return f"{sequencias} sequências corretas"
+
+print(testar(TabelaEncadeada))
+```
+
+```
+300 sequências corretas
+```
+
+A função recebe a **classe** como argumento. Na Parte 2, vamos testar outra tabela com ela.
+
+#### Quanto custa
+
+| Operação | Em média, com boa função hash | Pior caso |
+|---|:-:|:-:|
+| Pesquisar | O(1 + n/m) | O(n) |
+| Inserir | O(1 + n/m) | O(n) |
+| Eliminar | O(1 + n/m) | O(n) |
+
+: {tbl-colwidths="[24,46,30]"}
+
+O 1 é o cálculo da posição, e o n/m é a lista. Se o fator de carga fica abaixo de um limite fixo, como 1, o custo médio é **O(1)**.
+
+O pior caso acontece quando todas as chaves caem na mesma posição. A tabela vira uma lista encadeada. Com uma boa função hash, isso é tão improvável que quase sempre pensamos só na média.
+
+E se a tabela não cresce? Tempos em milissegundos para mil pesquisas de chaves que estão na tabela, em uma execução de exemplo no Python 3.13:
+
+| n | `in` em uma `list` | Tabela com 1009 posições | Tabela com n posições |
+|--:|--:|--:|--:|
+| mil | 2,1 | 0,17 | 0,16 |
+| 10 mil | 21 | 0,39 | 0,17 |
+| 100 mil | 224 | 16 | 0,20 |
+
+: {tbl-colwidths="[16,26,30,28]"}
+
+Com 1009 posições fixas, 100 mil pares dão listas com cerca de 99 pares cada uma. O tempo volta a crescer com n. A coluna da direita quase não muda, porque o fator de carga é sempre 1. Na Parte 2, a tabela vai ajustar o próprio tamanho.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-6-2a).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O 10 vai para a lista da posição 3, depois do 31. O 21 vai para a posição 0, que estava vazia. O fator de carga passa a 7/7 = 1.
+2. Para o 24, três nós, porque 24 % 7 = 3 e é preciso chegar ao fim da lista. Para o 9, nenhum: a lista da posição 2 está vazia.
+3. O 52 aparece em todas as posições. A multiplicação repete sete referências para a **mesma** lista, como vimos na [seção 1.3](1-3-memoria-e-referencias.qmd). A tabela dá as respostas certas, mas toda pesquisa percorre todas as chaves.
+4. O(n), como em uma lista encadeada.
+:::
+
+## Parte 2 · Endereçamento aberto
+
+### 1. O conceito
+
+#### A próxima posição livre
+
+O encadeamento cria um nó para cada par, e cada nó ocupa memória. O **endereçamento aberto** dispensa as listas: todos os pares ficam no próprio array, no máximo um por posição.
+
+Se a posição calculada está ocupada por outra chave, tentamos a seguinte, e a seguinte, até achar uma livre. No fim do array, voltamos ao começo, com a mesma conta do array circular da [seção 5.2](5-2-filas.qmd). Essa busca se chama **sondagem linear**.
+
+É como estacionar em uma rua: você quer parar na frente do cinema, a vaga está ocupada, e você segue até a primeira livre.
+
+A pesquisa repete o caminho. Ela começa na posição calculada e segue até achar a chave. Se encontra uma posição livre, para: se a chave estivesse na tabela, teria ficado ali.
+
+#### Eliminar deixa uma marca
+
+Essa regra cria um problema na eliminação. Se apenas esvaziarmos a posição, abrimos um buraco no caminho de outras chaves, e a pesquisa para antes da hora.
+
+A solução é deixar uma **marca** de posição eliminada. A pesquisa passa por ela e continua. A inserção pode ocupá-la.
+
+#### O fator de carga agora tem limite
+
+Cada posição guarda no máximo um par, então o fator de carga não passa de 1. Bem antes disso, a tabela fica lenta. As posições ocupadas formam **blocos**, e quem cai em qualquer ponto de um bloco precisa andar até o fim dele, o que aumenta o próprio bloco.
+
+Por isso, quando a ocupação passa de um limite, a tabela muda para um array maior. Usaremos **2/3**.
+
+#### Redimensionar
+
+Mudar de tamanho não é só copiar. A posição depende de `m`, então cada chave precisa ser **inserida de novo**, com a conta nova. Uma passagem dessas custa O(n), mas acontece raramente. É o mesmo raciocínio do array dinâmico da [seção 1.4](1-4-arrays.qmd): o custo de cada inserção é O(1) **amortizado**.
+
+### 2. Visualização
+
+Os mesmos códigos 52, 17, 88 e 64 já estão em uma tabela de 7 posições. O 17 queria a posição 3 e ficou na 4. O 88 queria a 4 e ficou na 5. Agora chega o 31:
+
+![Inserir, eliminar e pesquisar com sondagem linear.](figuras/6-2-sondagem.svg){fig-alt="Momento 1: o 31 passa pelas posições 3, 4 e 5, ocupadas, e fica na 6. Momento 2: o 17 é eliminado, e a posição 4 recebe uma marca. Momento 3: a pesquisa do 31 passa pelas posições 3, 4, com a marca, e 5, e encontra o 31 na 6." width="80%"}
+
+No terceiro momento, a pesquisa só chega ao 31 porque a posição 4 tem uma marca. Se estivesse livre, a busca pararia nela, e o programa diria que não há feijão.
+
+Repare também no bloco das posições 3 a 6. O 88 não colide com o 52 nem com o 17 na conta do resto, mas foi empurrado por eles.
+
+#### Ao redimensionar, tudo muda de lugar
+
+Com o limite de 2/3, a quinta chave não caberia em 7 posições. A tabela passa para 13, e cada chave recebe uma posição nova:
+
+![A tabela com 7 posições e, depois de redimensionar, com 13.](figuras/6-2-redimensionar.svg){fig-alt="Antes: 64, 52, 17 e 88 nas posições 1, 3, 4 e 5 de um array de 7. Depois: em um array de 13, 52 na posição 0, 17 na 4, a chave nova, 31, na 5, 88 na 10 e 64 na 12." width="95%"}
+
+O 31 vai para a 31 % 13 = 5. As colisões desapareceram.
+
+No [VisuAlgo, em Hash Table](https://visualgo.net/en/hashtable), o modo **LP**, de *linear probing*, mostra a sondagem linear.
+
+### 3. Previsão do próximo passo {#sec-anote-6-2b}
+
+Use sondagem linear, sem redimensionar:
+
+1. Em uma tabela vazia com 7 posições, entram 10, 3, 24 e 6. Onde fica cada uma?
+2. Nessa tabela, quantas posições são olhadas para descobrir que o 5 não está lá?
+3. Eliminamos o 3, e a posição recebe a marca. Quantas posições são olhadas para achar o 24? E se a posição ficasse livre?
+4. Em uma tabela grande, 90% das posições estão ocupadas. Dê um palpite: quantas são olhadas, em média, para descobrir que uma chave **não** está lá?
+
+### 4. Implementação em Python
+
+#### Com tamanho fixo
+
+A marca é um objeto que só serve para ser reconhecido com `is`. Não pode ser confundido com um par:
+
+```python
+ELIMINADO = object()
+
+class TabelaAberta:
+    def __init__(self, m=7):
+        self.pares = [None] * m
+        self.tamanho = 0
+
+    def __len__(self):
+        return self.tamanho
+
+    def posicao(self, chave):
+        return hash(chave) % len(self.pares)
+
+    def localizar(self, chave):
+        pos = self.posicao(chave)
+        for _ in range(len(self.pares)):
+            par = self.pares[pos]
+            if par is None:
+                return -1
+            if par is not ELIMINADO and par.chave == chave:
+                return pos
+            pos = (pos + 1) % len(self.pares)
+        return -1
+
+    def pesquisar(self, chave):
+        pos = self.localizar(chave)
+        if pos == -1:
+            return None
+        return self.pares[pos].valor
+
+    def inserir(self, chave, valor):
+        pos = self.localizar(chave)
+        if pos != -1:
+            self.pares[pos].valor = valor
+            return
+        if self.tamanho == len(self.pares):
+            raise IndexError("tabela cheia")
+        pos = self.posicao(chave)
+        while self.pares[pos] is not None and self.pares[pos] is not ELIMINADO:
+            pos = (pos + 1) % len(self.pares)
+        self.pares[pos] = Par(chave, valor)
+        self.tamanho += 1
+
+    def eliminar(self, chave):
+        pos = self.localizar(chave)
+        if pos == -1:
+            return False
+        self.pares[pos] = ELIMINADO
+        self.tamanho -= 1
+        return True
+```
+
+O método `localizar` tem o papel do `buscar_par` da Parte 1. Ele para em três casos: posição livre, chave encontrada ou volta completa.
+
+Uma função mostra o array por dentro, com `x` no lugar da marca e `.` nas posições livres:
+
+```python
+def mostrar(tabela):
+    textos = []
+    for par in tabela.pares:
+        if par is None:
+            textos.append(".")
+        elif par is ELIMINADO:
+            textos.append("x")
+        else:
+            textos.append(str(par.chave))
+    print(" ".join(textos))
+
+produtos = TabelaAberta(7)
+for codigo, nome in [(52, "café"), (17, "leite"), (88, "arroz"),
+                     (64, "pão"), (31, "feijão")]:
+    produtos.inserir(codigo, nome)
+mostrar(produtos)
+produtos.eliminar(17)
+mostrar(produtos)
+print(produtos.pesquisar(31))
+```
+
+```
+. 64 . 52 17 88 31
+. 64 . 52 x 88 31
+feijão
+```
+
+Acompanhe a sondagem [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20Par%3A%0A%20%20%20%20def%20__init__%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20self.chave%20%3D%20chave%0A%20%20%20%20%20%20%20%20self.valor%20%3D%20valor%0A%0AELIMINADO%20%3D%20object%28%29%0A%0Aclass%20TabelaAberta%3A%0A%20%20%20%20def%20__init__%28self%2C%20m%3D7%29%3A%0A%20%20%20%20%20%20%20%20self.pares%20%3D%20%5BNone%5D%20%2A%20m%0A%20%20%20%20%20%20%20%20self.tamanho%20%3D%200%0A%0A%20%20%20%20def%20posicao%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20return%20hash%28chave%29%20%25%20len%28self.pares%29%0A%0A%20%20%20%20def%20localizar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.posicao%28chave%29%0A%20%20%20%20%20%20%20%20for%20_%20in%20range%28len%28self.pares%29%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20par%20%3D%20self.pares%5Bpos%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20par%20is%20None%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20-1%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20par%20is%20not%20ELIMINADO%20and%20par.chave%20%3D%3D%20chave%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20pos%0A%20%20%20%20%20%20%20%20%20%20%20%20pos%20%3D%20%28pos%20%2B%201%29%20%25%20len%28self.pares%29%0A%20%20%20%20%20%20%20%20return%20-1%0A%0A%20%20%20%20def%20pesquisar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.localizar%28chave%29%0A%20%20%20%20%20%20%20%20if%20pos%20%3D%3D%20-1%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20None%0A%20%20%20%20%20%20%20%20return%20self.pares%5Bpos%5D.valor%0A%0A%20%20%20%20def%20inserir%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.localizar%28chave%29%0A%20%20%20%20%20%20%20%20if%20pos%20%21%3D%20-1%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20self.pares%5Bpos%5D.valor%20%3D%20valor%0A%20%20%20%20%20%20%20%20%20%20%20%20return%0A%20%20%20%20%20%20%20%20if%20self.tamanho%20%3D%3D%20len%28self.pares%29%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20raise%20IndexError%28%22tabela%20cheia%22%29%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.posicao%28chave%29%0A%20%20%20%20%20%20%20%20while%20self.pares%5Bpos%5D%20is%20not%20None%20and%20self.pares%5Bpos%5D%20is%20not%20ELIMINADO%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20pos%20%3D%20%28pos%20%2B%201%29%20%25%20len%28self.pares%29%0A%20%20%20%20%20%20%20%20self.pares%5Bpos%5D%20%3D%20Par%28chave%2C%20valor%29%0A%20%20%20%20%20%20%20%20self.tamanho%20%2B%3D%201%0A%0A%20%20%20%20def%20eliminar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.localizar%28chave%29%0A%20%20%20%20%20%20%20%20if%20pos%20%3D%3D%20-1%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20False%0A%20%20%20%20%20%20%20%20self.pares%5Bpos%5D%20%3D%20ELIMINADO%0A%20%20%20%20%20%20%20%20self.tamanho%20-%3D%201%0A%20%20%20%20%20%20%20%20return%20True%0A%0Atabela%20%3D%20TabelaAberta%287%29%0Afor%20codigo%20in%20%5B52%2C%2017%2C%2088%5D%3A%0A%20%20%20%20tabela.inserir%28codigo%2C%20%22ok%22%29%0Atabela.eliminar%2817%29%0Aprint%28tabela.pesquisar%2888%29%29&mode=display&py=311).
+
+#### Com redimensionamento
+
+As marcas também alongam o caminho, então contam para o limite. O atributo `ocupadas` soma os pares e as marcas:
+
+```python
+class TabelaAberta:
+    # ... os outros métodos, como antes
+
+    def __init__(self, m=7):
+        self.pares = [None] * m
+        self.tamanho = 0
+        self.ocupadas = 0
+
+    def inserir(self, chave, valor):
+        pos = self.localizar(chave)
+        if pos != -1:
+            self.pares[pos].valor = valor
+            return
+        if self.ocupadas + 1 > 2 * len(self.pares) / 3:
+            self.redimensionar()
+        pos = self.posicao(chave)
+        while self.pares[pos] is not None and self.pares[pos] is not ELIMINADO:
+            pos = (pos + 1) % len(self.pares)
+        if self.pares[pos] is None:
+            self.ocupadas += 1
+        self.pares[pos] = Par(chave, valor)
+        self.tamanho += 1
+
+    def redimensionar(self):
+        antigos = self.pares
+        self.pares = [None] * max(7, 3 * self.tamanho + 1)
+        self.tamanho = 0
+        self.ocupadas = 0
+        for par in antigos:
+            if par is not None and par is not ELIMINADO:
+                self.inserir(par.chave, par.valor)
+```
+
+O tamanho novo é calculado a partir dos **pares**, e não do array antigo. Logo depois da mudança, a tabela fica com cerca de um terço ocupado. Se havia muitas marcas e poucos pares, ela pode até diminuir. As marcas não são levadas.
+
+```python
+produtos = TabelaAberta()
+for codigo in [52, 17, 88, 64]:
+    produtos.inserir(codigo, "produto")
+mostrar(produtos)
+produtos.inserir(31, "produto")
+mostrar(produtos)
+```
+
+```
+. 64 . 52 17 88 .
+52 . . . 17 31 . . . . 88 . 64
+```
+
+#### O `dict` e o `set` do Python
+
+O `dict` é uma tabela hash com endereçamento aberto, pronta e muito rápida:
+
+| Nossa tabela | `dict` |
+|---|---|
+| `tabela.inserir(chave, valor)` | `d[chave] = valor` |
+| `tabela.pesquisar(chave)` | `d.get(chave)` |
+| `tabela.eliminar(chave)` | `del d[chave]` |
+| `len(tabela)` | `len(d)` |
+
+: {tbl-colwidths="[50,50]"}
+
+Com `d[chave]`, uma chave ausente causa um `KeyError`. Com `del`, também. O operador `in` responde se a chave está lá.
+
+O uso mais comum em Ciência de Dados é contar:
+
+```python
+def contar(itens):
+    vezes = {}
+    for item in itens:
+        vezes[item] = vezes.get(item, 0) + 1
+    return vezes
+
+vendas = ["café", "pão", "café", "leite", "pão", "café"]
+print(contar(vendas))
+```
+
+```
+{'café': 3, 'pão': 2, 'leite': 1}
+```
+
+O `set` guarda só as chaves, sem valores. Serve para eliminar repetições e para perguntar se algo já apareceu:
+
+```python
+usados = set()
+for ingresso in ["VGA-81X", "VGA-07B", "VGA-81X"]:
+    if ingresso in usados:
+        print(ingresso, "já entrou")
+    else:
+        usados.add(ingresso)
+print(len(usados))
+```
+
+```
+VGA-81X já entrou
+2
+```
+
+É a portaria da [seção 1.1](1-1-algoritmos-e-estruturas.qmd), agora com qualquer código e sem percorrer ninguém.
+
+Por dentro, no CPython 3.13:
+
+- o `dict` também usa o limite de **2/3** e também calcula o tamanho novo a partir de 3 vezes o número de pares. Depois arredonda para uma potência de 2;
+- em vez de andar de uma em uma posição, a sondagem do `dict` salta, e os saltos dependem do hash. Isso evita os blocos;
+- cada par guarda também o hash da chave. Assim, a tabela compara números antes de comparar textos e não refaz a conta ao redimensionar;
+- os pares ficam em um array à parte, na ordem de chegada. Por isso, ao percorrer um `dict`, as chaves aparecem na ordem em que foram inseridas. A linguagem garante isso desde o Python 3.7. O `set` não garante ordem nenhuma.
+
+O crescimento é visível:
+
+```python
+import sys
+
+d = {}
+bytes_antes = sys.getsizeof(d)
+for i in range(50):
+    d[i] = i
+    if sys.getsizeof(d) != bytes_antes:
+        bytes_antes = sys.getsizeof(d)
+        print(len(d), "pares:", bytes_antes, "bytes")
+```
+
+```
+1 pares: 224 bytes
+6 pares: 352 bytes
+11 pares: 632 bytes
+22 pares: 1168 bytes
+43 pares: 2264 bytes
+```
+
+A tabela com 8 posições aceita 5 pares, porque 2/3 de 8 é um pouco mais do que 5. O sexto faz a tabela crescer para 16. Os números podem mudar em outras versões do Python.
+
+### 5. Testes e análise de complexidade
+
+#### Testes
+
+A função `testar` da Parte 1 serve sem mudanças. As 30% de eliminações enchem a tabela de marcas:
+
+```python
+print(testar(TabelaAberta))
+```
+
+```
+300 sequências corretas
+```
+
+Acrescentamos um teste só desta tabela. Depois de muitas inserções e eliminações com poucos pares vivos, o array não pode crescer sem parar:
+
+```python
+tabela = TabelaAberta()
+for i in range(10000):
+    tabela.inserir(i, i)
+    if i >= 3:
+        assert tabela.eliminar(i - 3)
+    assert tabela.ocupadas <= 2 * len(tabela.pares) / 3
+print(len(tabela), len(tabela.pares))
+```
+
+```
+3 10
+```
+
+#### Quanto pesa o fator de carga
+
+A função abaixo enche parte de uma tabela com posições sorteadas e conta quantas são olhadas, em média, por uma pesquisa:
+
+```python
+def sondagens(carga, m=10007):
+    ocupada = [False] * m
+    n = int(carga * m)
+    total_presentes = 0
+    for _ in range(n):
+        pos = random.randrange(m)
+        olhadas = 1
+        while ocupada[pos]:
+            pos = (pos + 1) % m
+            olhadas += 1
+        ocupada[pos] = True
+        total_presentes += olhadas
+    total_ausentes = 0
+    for inicio in range(m):
+        pos = inicio
+        olhadas = 1
+        while ocupada[pos]:
+            pos = (pos + 1) % m
+            olhadas += 1
+        total_ausentes += olhadas
+    return total_presentes / n, total_ausentes / m
+
+random.seed(42)
+for carga in [0.25, 0.5, 0.75, 0.9]:
+    presente, ausente = sondagens(carga)
+    print(f"{carga:.2f} {presente:.1f} {ausente:.1f}")
+```
+
+```
+0.25 1.2 1.4
+0.50 1.5 2.5
+0.75 2.5 8.9
+0.90 5.4 53.3
+```
+
+| Fator de carga | Chave presente | Chave ausente |
+|:-:|:-:|:-:|
+| 0,25 | 1,2 | 1,4 |
+| 0,50 | 1,5 | 2,5 |
+| 0,75 | 2,5 | 8,9 |
+| 0,90 | 5,4 | 53,3 |
+
+: {tbl-colwidths="[34,33,33]"}
+
+Até a metade, quase não se nota. Perto de 1, o custo dispara. O limite de 2/3 troca memória por tempo: um terço das posições fica sempre livre.
+
+#### Quanto custa
+
+| Operação | Encadeamento, em média | Endereçamento aberto, em média | Pior caso |
+|---|:-:|:-:|:-:|
+| Pesquisar | O(1) | O(1) | O(n) |
+| Inserir | O(1) amortizado | O(1) amortizado | O(n) |
+| Eliminar | O(1) | O(1) | O(n) |
+
+: {tbl-colwidths="[18,28,34,20]"}
+
+As médias valem com uma boa função hash e com redimensionamento, que na `TabelaEncadeada` fica para os exercícios.
+
+Tempos em milissegundos para mil pesquisas de chaves presentes, na mesma execução da tabela da Parte 1:
+
+| n | Pesquisa binária | `TabelaEncadeada` com n posições | `TabelaAberta` | `dict` |
+|--:|--:|--:|--:|--:|
+| mil | 0,70 | 0,16 | 0,30 | 0,023 |
+| 10 mil | 1,0 | 0,17 | 0,27 | 0,026 |
+| 100 mil | 1,4 | 0,20 | 0,30 | 0,026 |
+
+: {tbl-colwidths="[15,20,29,20,16]"}
+
+O tempo da pesquisa binária cresce devagar, e o das tabelas quase não muda. O `dict` faz o mesmo trabalho em C, dentro do Python, e ganha com folga das nossas classes. Em um programa de verdade, use-o.
+
+Em C e em outras linguagens próximas da memória, o endereçamento aberto costuma ganhar, porque os pares ficam em posições vizinhas.
+
+#### Qual estrutura usar? {#sec-qual-estrutura-final}
+
+Este é o fim do livro, e já dá para comparar tudo o que construímos:
+
+| Estrutura | Pesquisar | Inserir | Eliminar | Em ordem crescente? |
+|---|:-:|:-:|:-:|:-:|
+| Array fora de ordem | O(n) | O(1) amortizado, no fim | O(n) | não |
+| Array ordenado | O(log n) | O(n) | O(n) | sim |
+| Lista encadeada | O(n) | O(1) nas pontas | O(n) | não |
+| Tabela hash | O(1) em média | O(1) em média, amortizado | O(1) em média | não |
+
+: {tbl-colwidths="[22,16,25,17,20]"}
+
+As pilhas, as filas e os deques ficam fora desta tabela, porque não servem para pesquisar. A pergunta delas é outra: qual elemento sai primeiro? Reveja a [comparação da seção 5.3](5-3-deques.qmd#sec-qual-estrutura).
+
+A tabela hash ganha em pesquisa, inserção e eliminação, mas não resolve tudo:
+
+- **Maior, menor ou intervalo.** "Quais vendas ficaram entre 100 e 200 reais?" exige percorrer a tabela toda. Um array ordenado responde com duas pesquisas binárias.
+- **Acesso por posição.** Se a chave já é 0, 1, 2 e assim por diante, use um array. É mais simples e ocupa menos memória.
+- **Poucos dados.** Com dez elementos, qualquer estrutura serve.
+
+#### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-6-2b).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O 10 fica na 3. O 3 também queria a 3 e fica na 4. O 24 queria a 3 e fica na 5. O 6 fica na 6.
+2. Três. O 5 % 7 = 5, que está ocupada pelo 24. Depois vêm a 6, ocupada, e a 0, livre.
+3. Três: a 3, a 4, com a marca, e a 5. Se a 4 ficasse livre, a pesquisa pararia nela e não acharia o 24.
+4. Cerca de 53, na nossa medida. A fórmula conhecida para a sondagem linear prevê 50,5. Se você pensou em 10, acertaria se não houvesse os blocos.
+:::
+
+## Pratique
+
+1. Insira 12, 5, 19, 26 e 8, nessa ordem, em uma tabela vazia com 7 posições. Desenhe o resultado com encadeamento e com sondagem linear, sem redimensionar.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+As quatro primeiras chaves deixam resto 5, e o 8 deixa resto 1.
+
+- **Encadeamento:** a lista da posição 5 tem 12, 5, 19 e 26. A da posição 1 tem 8.
+- **Sondagem linear:** o 12 fica na 5, o 5 na 6, o 19 dá a volta e fica na 0, o 26 fica na 1. O 8 encontra a 1 ocupada e fica na 2.
+:::
+
+2. Escreva `aniversarios(pessoas, dias=365)`, que estima por sorteio a chance de haver pelo menos uma coincidência. Confira o valor para 23 pessoas.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Um `set` diz se o dia já apareceu:
+
+```python
+def aniversarios(pessoas, dias=365):
+    coincidencias = 0
+    for _ in range(10000):
+        vistos = set()
+        for _ in range(pessoas):
+            dia = random.randrange(dias)
+            if dia in vistos:
+                coincidencias += 1
+                break
+            vistos.add(dia)
+    return coincidencias / 10000
+
+random.seed(42)
+print(aniversarios(23), aniversarios(40))
+```
+
+```
+0.5146 0.8901
+```
+
+Os valores exatos são 0,507 e 0,891.
+:::
+
+3. Acrescente à `TabelaEncadeada` o redimensionamento: quando o fator de carga passar de 1, a tabela muda para `2 * m + 1` posições.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+class TabelaEncadeada:
+    # ... os outros métodos, como antes
+
+    def inserir(self, chave, valor):
+        par = self.buscar_par(chave)
+        if par is not None:
+            par.valor = valor
+            return
+        if self.tamanho + 1 > len(self.listas):
+            self.redimensionar(2 * len(self.listas) + 1)
+        novo = Par(chave, valor)
+        self.listas[self.posicao(chave)].inserir_fim(novo)
+        self.tamanho += 1
+
+    def redimensionar(self, m):
+        antigas = self.listas
+        self.listas = [ListaEncadeada() for _ in range(m)]
+        for lista in antigas:
+            for par in lista.para_lista():
+                self.listas[self.posicao(par.chave)].inserir_fim(par)
+
+print(testar(TabelaEncadeada))
+```
+
+```
+300 sequências corretas
+```
+
+O método chama `self.posicao` depois de trocar `self.listas`, para que a conta use o tamanho novo.
+:::
+
+4. Uma lista tem os preços de vários produtos, e você tem um vale de valor exato. Escreva `dois_produtos(precos, vale)`, que devolve as posições de dois produtos cuja soma é o vale, ou `None`. Consegue fazer em O(n)?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+A solução direta compara todos os pares, em O(n²). Com um `dict`, guardamos cada preço e a sua posição. Para cada produto, perguntamos se o **complemento** já apareceu:
+
+```python
+def dois_produtos(precos, vale):
+    vistos = {}
+    for i in range(len(precos)):
+        falta = vale - precos[i]
+        if falta in vistos:
+            return vistos[falta], i
+        vistos[precos[i]] = i
+    return None
+
+print(dois_produtos([18, 5, 27, 9, 12], 21))
+print(dois_produtos([18, 5, 27, 9, 12], 20))
+```
+
+```
+(3, 4)
+None
+```
+
+É uma passagem só: O(n), em média, com O(n) de memória auxiliar. Trocamos memória por tempo, como na lista de marcas.
+:::
+
+5. **Desafio.** Uma tabela de vendas tem o código do produto, e outra tem o código e o nome. Escreva `juntar(vendas, produtos)`, que devolve uma lista com o nome e a quantidade de cada venda. As duas entradas são listas de tuplas, sem ordem. Compare o custo com o de procurar cada código na lista de produtos.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def juntar(vendas, produtos):
+    nomes = {}
+    for codigo, nome in produtos:
+        nomes[codigo] = nome
+    resultado = []
+    for codigo, quantidade in vendas:
+        if codigo in nomes:
+            resultado.append((nomes[codigo], quantidade))
+    return resultado
+
+produtos = [(52, "café"), (17, "leite"), (88, "arroz")]
+vendas = [(17, 3), (52, 1), (17, 2), (99, 5)]
+print(juntar(vendas, produtos))
+```
+
+```
+[('leite', 3), ('café', 1), ('leite', 2)]
+```
+
+Com v vendas e p produtos, o custo é O(v + p), em média. Procurar cada código na lista custaria O(v × p). É a ideia por trás de uma junção de tabelas, como o `merge` do pandas e o `JOIN` dos bancos de dados. A venda do código 99, sem produto, ficou de fora.
+:::
+
+## Resumo
+
+- Colisões são inevitáveis e aparecem cedo, mesmo com a tabela quase vazia.
+- No encadeamento, cada posição guarda uma lista com todas as chaves que caem nela.
+- No endereçamento aberto, a chave vai para a próxima posição livre. A eliminação deixa uma marca, para não interromper o caminho das outras.
+- O fator de carga, n/m, controla o custo. Quando ele passa do limite, a tabela muda de tamanho e insere tudo de novo.
+- Com boa função hash e redimensionamento, pesquisar, inserir e eliminar custam O(1) em média. O pior caso é O(n).
+- O `dict` e o `set` são tabelas hash. Use-os para contar, eliminar repetições, juntar tabelas e perguntar "já apareceu?".
+- Para dados em ordem ou intervalos, prefira um array ordenado.

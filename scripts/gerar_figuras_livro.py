@@ -1,4 +1,4 @@
-"""Gera as figuras dos capítulos 1 a 5 do livro, usadas também nos slides.
+"""Gera as figuras do livro, usadas também nos slides.
 
 Uso:  python3 scripts/gerar_figuras_livro.py
 Saída: livro/figuras/*.svg
@@ -812,6 +812,76 @@ def deque_pontas():
     f.salvar("5-3-deque.svg")
 
 
+def tabela_simples():
+    f = Figura(820, 330, "As chaves 52, 17, 88 e 31 vão para as posições 8, 6, 0 e 9 de uma tabela de 11 posições")
+    guardados = {0: (88, "arroz"), 6: (17, "leite"), 8: (52, "café"), 9: (31, "feijão")}
+    for x, chave, pos in ((90, 88, 0), (300, 17, 6), (510, 52, 8), (700, 31, 9)):
+        f.celula(x - 40, 24, chave, largura=80, altura=40, fundo=DESTAQUE)
+        f.texto(x, 92, f"{chave} % 11 = {pos}", 15)
+        f.linha(x, 104, 58 + 70.5 * pos, 187)
+    for i in range(11):
+        chave, valor = guardados.get(i, ("", ""))
+        x = 23 + 70.5 * i
+        f.celula(x, 190, largura=70.5, altura=66, fundo=CELULA if valor else VAZIA)
+        f.texto(x + 35, 217, chave, 18)
+        f.texto(x + 35, 243, valor, 14)
+        f.texto(x + 35, 278, i, 14, SUAVE)
+    f.texto(410, 310, "as posições tracejadas estão livres (None)", 13, SUAVE)
+    f.salvar("6-1-tabela.svg")
+
+
+def encadeamento():
+    f = Figura(760, 400, "Tabela de 7 posições com encadeamento: 64 na lista 1; 52, 17 e 31 na lista 3; 88 na lista 4")
+    listas = {1: [64], 3: [52, 17, 31], 4: [88]}
+    f.texto(100, 28, "listas", 14, SUAVE)
+    for i in range(7):
+        y = 40 + 49 * i
+        chaves = listas.get(i, [])
+        f.texto(42, y + 29, i, 14, SUAVE)
+        f.celula(60, y, largura=80, altura=49, fundo=CELULA if chaves else VAZIA)
+        if chaves:
+            f.ponto(100, y + 24)
+            f.linha(100, y + 24, 187, y + 24)
+            encadeados(f, 190, y + 1, chaves)
+        else:
+            f.texto(100, y + 29, "vazia", 13, SUAVE)
+    f.salvar("6-2-encadeamento.svg")
+
+
+def sondagem_linear():
+    f = Figura(820, 440, "Sondagem linear: o 31 fica na posição 6, o 17 vira uma marca, e a pesquisa do 31 passa por ela")
+    momentos = [("inserir 31", ["", 64, "", 52, 17, 88, 31], 6),
+                ("eliminar 17", ["", 64, "", 52, "marca", 88, 31], 4),
+                ("pesquisar 31", ["", 64, "", 52, "marca", 88, 31], 6)]
+    for k, (texto, itens, destaque) in enumerate(momentos):
+        y = 66 + 132 * k
+        etapa(f, y + 29, k + 1, texto)
+        for i, valor in enumerate(itens):
+            fundo = DESTAQUE if i == destaque else VAZIA if valor in ("", "marca") else CELULA
+            f.celula(220 + 80 * i, y, valor, largura=80, fundo=fundo, tamanho=15 if valor == "marca" else 18)
+            f.texto(260 + 80 * i, y + 64, i, 13, SUAVE)
+        if k != 1:
+            f.texto(500, y - 40, "31 % 7 = 3", 14, SUAVE, "end")
+            for i in (3, 4, 5):
+                x = 260 + 80 * i
+                f.curva(f"M{x + 6} {y - 4} C {x + 20} {y - 30}, {x + 58} {y - 30}, {x + 74} {y - 5}")
+    f.salvar("6-2-sondagem.svg")
+
+
+def redimensionar_tabela():
+    f = Figura(860, 300, "Antes, 64, 52, 17 e 88 em 7 posições; depois, em 13 posições, com a chave nova, 31")
+    linhas = [("antes: 7 posições, com 4 ocupadas", ["", 64, "", 52, 17, 88, ""], None),
+              ("depois: 13 posições, com o 31", [52, "", "", "", 17, 31, "", "", "", "", 88, "", 64], 5)]
+    for k, (texto, itens, novo) in enumerate(linhas):
+        y = 54 + 134 * k
+        f.texto(40, y - 16, texto, 15, ancora="start", negrito=True)
+        for i, valor in enumerate(itens):
+            fundo = VAZIA if valor == "" else DESTAQUE if i == novo else CELULA
+            f.celula(40 + 60 * i, y, valor, largura=60, fundo=fundo)
+            f.texto(70 + 60 * i, y + 66, i, 13, SUAVE)
+    f.salvar("6-2-redimensionar.svg")
+
+
 if __name__ == "__main__":
     for desenhar in (portaria, crescimento, referencias, copia_rasa,
                      memoria_contigua, insercao, array_dinamico, lista_python,
@@ -821,6 +891,8 @@ if __name__ == "__main__":
                      array_e_nos, nos_encadeados, inserir_inicio, inserir_meio,
                      eliminar, lista_dupla, eliminar_dupla, lista_circular,
                      pilha_momentos, pilha_implementacoes, desfazer,
-                     fila_encadeada, fila_circular, deque_pontas):
+                     fila_encadeada, fila_circular, deque_pontas,
+                     tabela_simples, encadeamento, sondagem_linear,
+                     redimensionar_tabela):
         desenhar()
     print("Figuras em", SAIDA)

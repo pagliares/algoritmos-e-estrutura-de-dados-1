@@ -10,7 +10,8 @@ Por que há colisões; uma lista em cada posição; eliminação.
 ## Materiais
 
 - Livro: [seção 6.2, Colisões](../../livro/6-2-colisoes.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-30-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

@@ -10,7 +10,8 @@ Da chave à posição; o que é uma boa função hash; inserção e pesquisa.
 ## Materiais
 
 - Livro: [seção 6.1, Funções e tabelas hash](../../livro/6-1-tabelas-hash.qmd)
-- Slides e notebook: em breve
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-29-slides.pdf"}
+- Notebook: em breve
 
 ## Entregas
 

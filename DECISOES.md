@@ -193,6 +193,16 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Sai o arquivo `professor.qmd`. No lugar dele, `professor.html` redireciona o endereço antigo para o site pessoal.
 - A foto e os dados do professor continuam na capa, no rodapé e nos slides.
 
+## 2026-12-23 · Rascunho do capítulo 6
+
+**Em avaliação.** As seções 6.1 e 6.2 e os slides das aulas 29 a 31 seguem o formato dos capítulos anteriores. O capítulo não tem simulador próprio: a visualização usa figuras, tabelas e links para o Python Tutor e o VisuAlgo. Com ele, termina a primeira passagem pelo livro.
+
+- As classes se chamam `Par`, `TabelaSimples`, `TabelaEncadeada` e `TabelaAberta`. A `TabelaEncadeada` guarda uma `ListaEncadeada` do capítulo 4 em cada posição.
+- Os métodos são `inserir`, `pesquisar` e `eliminar`. Pesquisar uma chave ausente devolve `None`, como o `get` do `dict`.
+- A `TabelaSimples`, da aula 29, só avisa quando há colisão. As duas soluções ficam nas aulas 30 e 31.
+- A `TabelaAberta` usa sondagem linear, marca de eliminação e limite de 2/3, o mesmo do `dict`. O redimensionamento da `TabelaEncadeada` fica como exercício.
+- A seção 6.2 termina com a comparação entre as estruturas do livro, que serve de base para a retrospectiva da aula 36.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

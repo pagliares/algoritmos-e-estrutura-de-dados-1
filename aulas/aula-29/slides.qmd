@@ -1,0 +1,211 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 29 · Funções e tabelas hash"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Funções e tabelas hash {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 29
+:::
+
+::: {.secao-livro}
+Livro · seção 6.1
+:::
+
+## Roteiro da aula
+
+- Pesquisar sem percorrer
+- Da chave à posição
+- O que é uma boa função hash
+- Previsão no papel
+- Laboratório
+
+::: {.notes}
+Sugestão de tempo: problema e conceito, 25 min; funções hash para textos, 20 min; previsão, 15 min; laboratório, 30 min; espalhamento e resumo, 10 min.
+:::
+
+## Cinquenta mil produtos
+
+A cada bipe do caixa, é preciso achar um produto pelo código.
+
+- Pesquisa sequencial: até 50 mil comparações.
+- Pesquisa binária: até 16, mas a lista precisa estar **ordenada**.
+- E se a loja cadastra e retira produtos o dia todo?
+
+E se o próprio código dissesse **onde** o produto está?
+
+::: {.notes}
+Lembrar a lista de marcas da aula 2: o número do ingresso servia de índice. O código "VGA-81X" não servia. Hoje resolvemos isso.
+:::
+
+## A tabela hash
+
+Guarda pares de **chave** e **valor**. Cada chave aparece uma vez só.
+
+| Operação | O que faz |
+|---|---|
+| `inserir(chave, valor)` | guarda o par ou troca o valor |
+| `pesquisar(chave)` | devolve o valor, ou `None` |
+| `eliminar(chave)` | elimina o par; devolve `True` ou `False` |
+
+No Python, ela se chama `dict`.
+
+## Da chave à posição
+
+1. A **função hash** transforma a chave em um inteiro.
+2. O **resto da divisão** por `m` leva o inteiro a uma posição.
+
+`posição = hash(chave) % m`
+
+A mesma conta que decide onde **guardar** diz onde **procurar**.
+
+## Visualização
+
+![](../../livro/figuras/6-1-tabela.svg){fig-alt="As chaves 88, 17, 52 e 31 vão para as posições 0, 6, 8 e 9 de uma tabela com 11 posições." width="80%" fig-align="center"}
+
+Agora chega o 64. O que acontece?
+
+::: {.notes}
+64 % 11 = 9, onde já está o 31. É uma colisão. Hoje a tabela só avisa; as soluções vêm nas duas próximas aulas.
+:::
+
+## Uma boa função hash
+
+- **Repetível:** a mesma chave dá sempre o mesmo resultado.
+- **Rápida:** é calculada em toda operação.
+- **Espalhada:** usa todas as posições, mesmo com chaves parecidas.
+
+Qual delas é obrigatória? O que acontece se faltar cada uma das outras?
+
+::: {.notes}
+A repetível é obrigatória: sem ela, não achamos o que guardamos. Sem as outras, a tabela funciona, mas fica lenta.
+:::
+
+## Implementação: hash de textos {.codigo-compacto}
+
+```python
+def hash_soma(texto):
+    total = 0
+    for letra in texto:
+        total += ord(letra)
+    return total
+
+def hash_polinomial(texto):
+    total = 0
+    for letra in texto:
+        total = (total * 31 + ord(letra)) % 2**32
+    return total
+```
+
+| Texto | `hash_soma` | `hash_polinomial` |
+|---|--:|--:|
+| `"amor"` | 431 | 2998031 |
+| `"roma"` | 431 | 3506321 |
+
+Por que a primeira dá o mesmo resultado para as duas palavras?
+
+## Previsão: responda no papel
+
+Tabela com 11 posições, com 88, 17, 52 e 31.
+
+1. Para onde vão o 40, o 75 e o 121? Quais colidem?
+2. Todos os códigos terminam em zero. Quantas posições são usadas com m = 10? E com m = 11?
+3. Se a tabela guardasse só o valor, o que `pesquisar(64)` responderia?
+4. Uma função hash que sorteia um número serve?
+
+## Conferindo
+
+1. Posições 7, 9 e 0. O 75 colide com o 31, e o 121 com o 88.
+2. Com 10, uma só. Com 11, todas: 11 é primo.
+3. "feijão", o valor do 31. Por isso guardamos também a **chave**.
+4. Não. Ela não é repetível.
+
+## Implementação: a primeira tabela {.codigo-compacto}
+
+```python
+class TabelaSimples:
+    def __init__(self, m=11):
+        self.pares = [None] * m
+
+    def posicao(self, chave):
+        return hash(chave) % len(self.pares)
+
+    def inserir(self, chave, valor):
+        pos = self.posicao(chave)
+        par = self.pares[pos]
+        if par is not None and par.chave != chave:
+            raise ValueError(f"colisão na posição {pos}")
+        self.pares[pos] = Par(chave, valor)
+
+    def pesquisar(self, chave):
+        par = self.pares[self.posicao(chave)]
+        if par is None or par.chave != chave:
+            return None
+        return par.valor
+```
+
+`Par` guarda `chave` e `valor`. Onde está o laço? [Veja no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20Par%3A%0A%20%20%20%20def%20__init__%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20self.chave%20%3D%20chave%0A%20%20%20%20%20%20%20%20self.valor%20%3D%20valor%0A%0Aclass%20TabelaSimples%3A%0A%20%20%20%20def%20__init__%28self%2C%20m%3D11%29%3A%0A%20%20%20%20%20%20%20%20self.pares%20%3D%20%5BNone%5D%20%2A%20m%0A%0A%20%20%20%20def%20posicao%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20return%20hash%28chave%29%20%25%20len%28self.pares%29%0A%0A%20%20%20%20def%20inserir%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.posicao%28chave%29%0A%20%20%20%20%20%20%20%20par%20%3D%20self.pares%5Bpos%5D%0A%20%20%20%20%20%20%20%20if%20par%20is%20not%20None%20and%20par.chave%20%21%3D%20chave%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20raise%20ValueError%28f%22colis%C3%A3o%20na%20posi%C3%A7%C3%A3o%20%7Bpos%7D%22%29%0A%20%20%20%20%20%20%20%20self.pares%5Bpos%5D%20%3D%20Par%28chave%2C%20valor%29%0A%0A%20%20%20%20def%20pesquisar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20par%20%3D%20self.pares%5Bself.posicao%28chave%29%5D%0A%20%20%20%20%20%20%20%20if%20par%20is%20None%20or%20par.chave%20%21%3D%20chave%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20None%0A%20%20%20%20%20%20%20%20return%20par.valor%0A%0A%0Aprodutos%20%3D%20TabelaSimples%28%29%0Aprodutos.inserir%2852%2C%20%22caf%C3%A9%22%29%0Aprodutos.inserir%2817%2C%20%22leite%22%29%0Aprodutos.inserir%2888%2C%20%22arroz%22%29%0Aprint%28produtos.pesquisar%2817%29%29%0Aprint%28produtos.pesquisar%2864%29%29&mode=display&py=311).
+
+::: {.notes}
+Não há laço: cada operação olha uma posição só.
+:::
+
+## A função `hash` do Python
+
+- Inteiros não muito grandes: devolve o próprio número.
+- Textos: o resultado muda **entre** execuções, mas não dentro de uma.
+- Listas: `TypeError: unhashable type: 'list'`.
+
+Por que uma lista não pode ser chave?
+
+::: {.notes}
+Ela é mutável. Se mudasse depois de guardada, o hash seria outro, e a procura iria para a posição errada. Uma tupla de números ou textos serve.
+:::
+
+## No laboratório
+
+1. Escreva `Par` e `TabelaSimples`, com o método `eliminar`.
+2. Escreva `hash_soma` e `hash_polinomial`.
+3. Distribua os códigos `"VGA-000"` a `"VGA-999"` em 1009 posições. Quantas são usadas por cada função?
+4. **Desafio:** quantas chaves sorteadas cabem em 1009 posições antes da primeira colisão? Dê um palpite antes.
+
+::: {.notes}
+O desafio está resolvido no exercício 5 da seção 6.1. A média é de cerca de 40, bem menos do que a maioria imagina. É o gancho da próxima aula.
+:::
+
+## O que as medidas mostram
+
+Mil códigos em 1009 posições:
+
+| Função | Posições usadas | Chaves na posição mais cheia |
+|---|:-:|:-:|
+| `hash_soma` | 28 | 75 |
+| `hash_polinomial` | 588 | 4 |
+
+A soma dos três algarismos só vai de 0 a 27.
+
+## Resumo
+
+- Chave, função hash, resto da divisão, posição.
+- Sem colisões, pesquisar, inserir e eliminar custam **O(1)**.
+- Em troca, a tabela **não** mantém os dados em ordem.
+- Guarde a chave junto com o valor.
+
+Na próxima aula: o que fazer quando duas chaves querem a mesma posição?
+
+**Para estudar:** [seção 6.1 do livro](../../livro/6-1-tabelas-hash.qmd) e o [Estudo da semana](index.qmd#estudo-da-semana).

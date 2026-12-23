@@ -3,10 +3,417 @@ title: "6.1 Funções e tabelas hash"
 subtitle: "Capítulo 6 · Tabelas hash"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a aula [29](../aulas/aula-29/index.qmd).
 
-## O que vem nesta seção
+Na [seção 2.2](2-2-pesquisa.qmd), a pesquisa binária achava um produto entre 50 mil com, no máximo, 16 comparações. O preço era manter os códigos em ordem: cada produto novo deslocava os seguintes. Em uma loja que cadastra e retira produtos o dia todo, isso pesa.
 
-- Da chave à posição
-- O que é uma boa função hash
-- Inserção, pesquisa e eliminação
+Na [seção 1.1](1-1-algoritmos-e-estruturas.qmd), a lista de marcas da portaria era ainda melhor: olhava **uma** posição, porque o número do ingresso servia de índice. Mas ela só funcionava com números inteiros pequenos. Para um código como `"VGA-81X"`, não havia posição para olhar.
+
+E se uma função transformasse qualquer código em uma posição? Essa é a ideia da **tabela hash**. Com ela, pesquisar, inserir e eliminar passam a custar, em média, O(1). É a estrutura por trás do `dict` e do `set` do Python.
+
+## 1. O conceito
+
+### Chave e valor
+
+A tabela hash guarda pares. A **chave** identifica o que procuramos, e o **valor** é a informação ligada a ela: código e produto, matrícula e aluno, palavra e número de vezes que ela aparece em um texto. Cada chave aparece uma vez só.
+
+| Operação | O que faz |
+|---|---|
+| `inserir(chave, valor)` | guarda o par; se a chave já existe, troca o valor |
+| `pesquisar(chave)` | devolve o valor, ou `None` se a chave não está na tabela |
+| `eliminar(chave)` | elimina o par; devolve `True` ou `False` |
+
+: {tbl-colwidths="[36,64]"}
+
+### Da chave à posição
+
+Os pares ficam em um array com `m` posições. Para saber onde fica cada um, damos dois passos:
+
+1. a **função hash** transforma a chave em um número inteiro, que pode ser enorme;
+2. o **resto da divisão** por `m` leva esse inteiro para uma posição entre 0 e `m - 1`.
+
+`posição = hash(chave) % m`
+
+Se a chave já é um número inteiro, o primeiro passo pode devolver o próprio número. Em uma tabela com 11 posições, o produto de código 52 vai para a posição 52 % 11 = 8.
+
+Repare que não há pesquisa. A mesma conta que decide onde guardar também diz onde procurar.
+
+### Duas chaves, uma posição
+
+O código 31 vai para 31 % 11 = 9. O código 64 também: 64 % 11 = 9. Quando duas chaves diferentes caem na mesma posição, há uma **colisão**.
+
+Não dá para evitar todas as colisões, porque há muito mais chaves possíveis do que posições. Nesta seção, a tabela apenas avisa quando uma delas acontece. As soluções ficam para a [seção 6.2](6-2-colisoes.qmd).
+
+### O que é uma boa função hash
+
+Uma função hash precisa ser:
+
+- **Repetível.** A mesma chave dá sempre o mesmo resultado enquanto o programa executa. Se mudasse, não acharíamos o que guardamos.
+- **Rápida.** Ela é calculada em todas as operações.
+- **Espalhada.** As chaves devem se distribuir por todas as posições, mesmo quando são parecidas entre si, como `"VGA-001"` e `"VGA-002"`.
+
+A primeira é obrigatória. As outras duas decidem se a tabela será rápida.
+
+O nome vem do inglês *to hash*, picar. A função pica a chave e mistura os pedaços. Em português, também se diz **função de espalhamento** e **tabela de espalhamento**.
+
+## 2. Visualização
+
+![Quatro produtos em uma tabela de 11 posições.](figuras/6-1-tabela.svg){fig-alt="As chaves 52, 17, 88 e 31 passam pela conta chave % 11 e vão para as posições 8, 6, 0 e 9 da tabela, onde ficam guardadas com os produtos café, leite, arroz e feijão." width="90%"}
+
+A ordem na tabela não é a de chegada nem a crescente. Quem percorre as posições encontra 88, 17, 52 e 31. Essa é uma troca importante: a tabela hash acha uma chave depressa, mas **não mantém os dados em ordem**.
+
+### Uma chave de texto
+
+Para textos, partimos do código numérico de cada letra, que a função `ord` do Python informa. A ideia mais simples é somar esses códigos:
+
+| Texto | Códigos | Soma |
+|---|---|:-:|
+| `"amor"` | 97 + 109 + 111 + 114 | 431 |
+| `"roma"` | 114 + 111 + 109 + 97 | 431 |
+
+: {tbl-colwidths="[20,56,24]"}
+
+A soma ignora a **ordem** das letras, e as duas palavras sempre colidem. Para que a ordem conte, multiplicamos o total por 31 antes de somar cada letra:
+
+| Letra | Conta em `"amor"` | Total |
+|:-:|---|--:|
+| a | 0 × 31 + 97 | 97 |
+| m | 97 × 31 + 109 | 3116 |
+| o | 3116 × 31 + 111 | 96707 |
+| r | 96707 × 31 + 114 | 2998031 |
+
+: {tbl-colwidths="[16,54,30]"}
+
+Para `"roma"`, o total é 3506321. As primeiras letras são multiplicadas mais vezes, então trocar a ordem muda o resultado.
+
+## 3. Previsão do próximo passo {#sec-anote-6-1}
+
+Use a tabela da figura, com 11 posições. Responda no papel:
+
+1. Para que posições vão os códigos 40, 75 e 121? Quais deles colidem com um produto já guardado?
+2. Uma loja só usa códigos que terminam em zero: 10, 20, 30 e assim por diante. Em uma tabela com 10 posições, quantas são usadas? E com 11?
+3. A tabela guarda o par inteiro, a chave e o valor. Suponha que ela guardasse só o valor. O que `pesquisar(64)` responderia?
+4. Um colega escreveu uma função hash que devolve um número sorteado. As chaves ficam muito bem espalhadas. Qual é o problema?
+
+## 4. Implementação em Python
+
+### Duas funções hash para textos
+
+```python
+def hash_soma(texto):
+    total = 0
+    for letra in texto:
+        total += ord(letra)
+    return total
+
+def hash_polinomial(texto):
+    total = 0
+    for letra in texto:
+        total = (total * 31 + ord(letra)) % 2**32
+    return total
+
+for palavra in ["amor", "roma", "VGA-81X"]:
+    print(palavra, hash_soma(palavra), hash_polinomial(palavra))
+```
+
+```
+amor 431 2998031
+roma 431 3506321
+VGA-81X 460 1109999842
+```
+
+O `% 2**32` impede que o total cresça sem parar em textos longos. Ele fica sempre com, no máximo, 32 bits. O segundo resto, por `m`, é feito pela tabela.
+
+### A função `hash` do Python
+
+O Python já traz a sua:
+
+```python
+print(hash(52), hash(2.0), hash(2))
+print(hash("amor") == hash("amor"), hash("amor") == hash("roma"))
+```
+
+```
+52 2 2
+True False
+```
+
+Para inteiros que não sejam muito grandes, ela devolve o próprio número. Valores iguais têm o mesmo hash, mesmo de tipos diferentes, como 2 e 2.0.
+
+::: {.callout-note}
+## O hash de um texto muda a cada execução
+Se você executar `print(hash("amor"))` duas vezes, verá números diferentes. Dentro de uma execução, o resultado não muda. Entre execuções, o Python sorteia um ingrediente da conta. Assim, ninguém consegue preparar de propósito uma lista de textos que colidam para travar um site. Por isso, não grave esses números em um arquivo.
+:::
+
+A chave também não pode mudar depois de guardada. Se mudasse, o hash seria outro, e a procura iria para a posição errada. O Python recusa listas como chave, porque são mutáveis:
+
+```python
+try:
+    hash([7, 2, 9])
+except TypeError as erro:
+    print(erro)
+```
+
+```
+unhashable type: 'list'
+```
+
+Números, textos e tuplas com elementos imutáveis servem.
+
+### A primeira tabela
+
+Um objeto simples guarda a chave e o valor juntos:
+
+```python
+class Par:
+    def __init__(self, chave, valor):
+        self.chave = chave
+        self.valor = valor
+```
+
+A tabela é um array de pares. As posições livres têm `None`:
+
+```python
+class TabelaSimples:
+    def __init__(self, m=11):
+        self.pares = [None] * m
+
+    def posicao(self, chave):
+        return hash(chave) % len(self.pares)
+
+    def inserir(self, chave, valor):
+        pos = self.posicao(chave)
+        par = self.pares[pos]
+        if par is not None and par.chave != chave:
+            raise ValueError(f"colisão na posição {pos}")
+        self.pares[pos] = Par(chave, valor)
+
+    def pesquisar(self, chave):
+        par = self.pares[self.posicao(chave)]
+        if par is None or par.chave != chave:
+            return None
+        return par.valor
+
+    def eliminar(self, chave):
+        pos = self.posicao(chave)
+        par = self.pares[pos]
+        if par is None or par.chave != chave:
+            return False
+        self.pares[pos] = None
+        return True
+```
+
+Não há nenhum laço. Cada operação calcula uma posição e olha só para ela. A comparação `par.chave != chave` confere se quem está ali é mesmo quem procuramos.
+
+```python
+produtos = TabelaSimples()
+produtos.inserir(52, "café")
+produtos.inserir(17, "leite")
+produtos.inserir(88, "arroz")
+produtos.inserir(31, "feijão")
+print(produtos.pesquisar(17), produtos.pesquisar(64))
+print(produtos.eliminar(17), produtos.pesquisar(17))
+try:
+    produtos.inserir(64, "pão")
+except ValueError as erro:
+    print(erro)
+```
+
+```
+leite None
+True None
+colisão na posição 9
+```
+
+Acompanhe as posições [no Python Tutor](https://pythontutor.com/visualize.html?via=ai#code=class%20Par%3A%0A%20%20%20%20def%20__init__%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20self.chave%20%3D%20chave%0A%20%20%20%20%20%20%20%20self.valor%20%3D%20valor%0A%0Aclass%20TabelaSimples%3A%0A%20%20%20%20def%20__init__%28self%2C%20m%3D11%29%3A%0A%20%20%20%20%20%20%20%20self.pares%20%3D%20%5BNone%5D%20%2A%20m%0A%0A%20%20%20%20def%20posicao%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20return%20hash%28chave%29%20%25%20len%28self.pares%29%0A%0A%20%20%20%20def%20inserir%28self%2C%20chave%2C%20valor%29%3A%0A%20%20%20%20%20%20%20%20pos%20%3D%20self.posicao%28chave%29%0A%20%20%20%20%20%20%20%20par%20%3D%20self.pares%5Bpos%5D%0A%20%20%20%20%20%20%20%20if%20par%20is%20not%20None%20and%20par.chave%20%21%3D%20chave%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20raise%20ValueError%28f%22colis%C3%A3o%20na%20posi%C3%A7%C3%A3o%20%7Bpos%7D%22%29%0A%20%20%20%20%20%20%20%20self.pares%5Bpos%5D%20%3D%20Par%28chave%2C%20valor%29%0A%0A%20%20%20%20def%20pesquisar%28self%2C%20chave%29%3A%0A%20%20%20%20%20%20%20%20par%20%3D%20self.pares%5Bself.posicao%28chave%29%5D%0A%20%20%20%20%20%20%20%20if%20par%20is%20None%20or%20par.chave%20%21%3D%20chave%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20None%0A%20%20%20%20%20%20%20%20return%20par.valor%0A%0A%0Aprodutos%20%3D%20TabelaSimples%28%29%0Aprodutos.inserir%2852%2C%20%22caf%C3%A9%22%29%0Aprodutos.inserir%2817%2C%20%22leite%22%29%0Aprodutos.inserir%2888%2C%20%22arroz%22%29%0Aprint%28produtos.pesquisar%2817%29%29%0Aprint%28produtos.pesquisar%2864%29%29&mode=display&py=311).
+
+## 5. Testes e análise de complexidade
+
+### Testes
+
+Com chaves de 0 a 10, a tabela de 11 posições não tem colisões. O `dict` do Python serve de gabarito:
+
+```python
+import random
+
+random.seed(42)
+for _ in range(300):
+    tabela, gabarito = TabelaSimples(11), {}
+    for _ in range(40):
+        chave = random.randrange(11)
+        if random.random() < 0.6:
+            valor = random.randint(0, 99)
+            tabela.inserir(chave, valor)
+            gabarito[chave] = valor
+        else:
+            assert tabela.eliminar(chave) == (chave in gabarito)
+            gabarito.pop(chave, None)
+        for c in range(11):
+            assert tabela.pesquisar(c) == gabarito.get(c)
+
+print("300 sequências corretas")
+```
+
+```
+300 sequências corretas
+```
+
+### Medir o espalhamento
+
+Uma função hash se avalia com chaves parecidas com as que serão usadas. Vamos distribuir mil códigos de ingresso, de `"VGA-000"` a `"VGA-999"`, em 1009 posições:
+
+```python
+def espalhamento(funcao, chaves, m):
+    contagem = [0] * m
+    for chave in chaves:
+        contagem[funcao(chave) % m] += 1
+    usadas = 0
+    for quantidade in contagem:
+        if quantidade > 0:
+            usadas += 1
+    return usadas, max(contagem)
+
+codigos = [f"VGA-{i:03d}" for i in range(1000)]
+print(espalhamento(hash_soma, codigos, 1009))
+print(espalhamento(hash_polinomial, codigos, 1009))
+```
+
+```
+(28, 75)
+(588, 4)
+```
+
+| Função | Posições usadas | Chaves na posição mais cheia |
+|---|:-:|:-:|
+| `hash_soma` | 28 | 75 |
+| `hash_polinomial` | 588 | 4 |
+
+: {tbl-colwidths="[36,28,36]"}
+
+A soma dos três algarismos vai só de 0 a 27. Por isso, os mil códigos se amontoam em 28 posições. A função polinomial usa 588. Um sorteio perfeito usaria cerca de 635, e não mil, porque algumas chaves coincidiriam por acaso.
+
+### A escolha de m
+
+O tamanho da tabela também conta. Se as chaves têm um padrão e `m` combina com ele, sobram posições vazias, como na segunda pergunta da etapa 3. Um **número primo** é uma escolha segura, porque só combina com chaves que sejam múltiplas dele. O 11 e o 1009 são primos.
+
+### Quanto custa
+
+| Operação | Lista fora de ordem | Lista ordenada | Tabela hash, sem colisões |
+|---|:-:|:-:|:-:|
+| Pesquisar | O(n) | O(log n) | O(1) |
+| Inserir | O(1) amortizado | O(n) | O(1) |
+| Eliminar | O(n) | O(n) | O(1) |
+
+: {tbl-colwidths="[18,26,24,32]"}
+
+O custo não depende de quantos pares a tabela guarda. Há um detalhe: calcular o hash de um texto passa por todas as letras. Com textos curtos, como códigos e nomes, tratamos esse custo como constante.
+
+A última coluna ainda tem uma condição, "sem colisões". Na [seção 6.2](6-2-colisoes.qmd), tiramos essa condição.
+
+### Confira as suas previsões
+
+Compare com as [suas anotações](#sec-anote-6-1).
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O 40 vai para a posição 7, o 75 para a 9 e o 121 para a 0. O 75 colide com o 31, e o 121 colide com o 88. O 40 encontra a posição livre.
+2. Com 10 posições, só uma: todos os códigos vão para a 0. Com 11, todas são usadas, porque 11 é primo e os códigos não são múltiplos dele.
+3. Responderia "feijão", que é o valor do 31. Sem a chave guardada, não há como perceber o engano.
+4. A função não é repetível. Na hora de pesquisar, o sorteio daria outra posição, e a chave não seria encontrada.
+:::
+
+## Pratique
+
+1. Avalie estas funções hash para nomes de alunos. Qual é o problema de cada uma? (a) o número de letras do nome; (b) o código da primeira letra; (c) o hash do nome mais a hora atual.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+- **(a)** Os nomes têm quase todos entre 3 e 30 letras. Poucas posições seriam usadas.
+- **(b)** Há 26 letras, e algumas são muito mais comuns do que outras. Todas as Marias e todos os Marcos colidiriam.
+- **(c)** Não é repetível: um segundo depois, o mesmo nome teria outra posição.
+:::
+
+2. Uma tabela com 31 posições usa a `hash_polinomial`. Com os mil códigos de ingresso, quantas posições são usadas? Execute, veja o resultado e explique.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+print(espalhamento(hash_polinomial, codigos, 31))
+```
+
+```
+(10, 100)
+```
+
+São só 10. Em cada passo, o total é multiplicado por 31, e um múltiplo de 31 deixa resto 0 na divisão por 31. Sobra só a última letra, que aqui é um dos 10 algarismos. O corte em 32 bits não ajuda: como os códigos começam iguais, ele desloca todos da mesma forma. O valor de `m` não pode combinar com o multiplicador, mesmo sendo primo.
+:::
+
+3. Duas palavras são **anagramas** se têm as mesmas letras em outra ordem, como "amor" e "roma". Se `hash_soma` dá resultados diferentes para duas palavras, elas podem ser anagramas? E se dá resultados iguais, elas são com certeza?
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Com resultados diferentes, não podem ser: as mesmas letras dariam a mesma soma. Com resultados iguais, pode ser coincidência. Por exemplo, "ad" e "bc" somam 197.
+
+É a mesma lógica da tabela. Hashes diferentes garantem que as chaves são diferentes. Hashes iguais pedem uma conferência, e é por isso que comparamos `par.chave` com a chave procurada.
+:::
+
+4. Escreva `hash_data(dia, mes, ano)` sem colisões entre datas válidas. Depois, descubra como usar uma data como chave com a função `hash` do Python.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+A ideia é a da função polinomial, com multiplicadores maiores do que qualquer dia e qualquer mês:
+
+```python
+def hash_data(dia, mes, ano):
+    return (ano * 13 + mes) * 32 + dia
+
+print(hash_data(30, 11, 2027), hash_data(11, 30, 2027))
+print(hash((30, 11, 2027)) == hash((30, 11, 2027)))
+```
+
+```
+843614 844203
+True
+```
+
+Com o mês abaixo de 13 e o dia abaixo de 32, datas diferentes dão números diferentes. No Python, basta usar uma **tupla** como chave: `hash((30, 11, 2027))`.
+:::
+
+5. **Desafio.** Quantos ingressos cabem na `TabelaSimples` antes da primeira colisão? Sorteie inteiros grandes como chaves, em uma tabela com 1009 posições, e calcule a média de mil experimentos. Antes de executar, dê um palpite.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+```python
+def ate_colidir(m):
+    tabela = TabelaSimples(m)
+    inseridos = 0
+    while True:
+        try:
+            tabela.inserir(random.randrange(10**12), "ingresso")
+        except ValueError:
+            return inseridos
+        inseridos += 1
+
+random.seed(42)
+total = 0
+for _ in range(1000):
+    total += ate_colidir(1009)
+print(total / 1000)
+```
+
+```
+40.013
+```
+
+Cerca de 40, com a tabela mais de 95% vazia. A maioria dos palpites é bem maior. A próxima seção começa por essa surpresa.
+:::
+
+## Resumo
+
+- A tabela hash guarda pares de chave e valor e acha uma chave sem percorrer os dados.
+- A função hash transforma a chave em um inteiro, e o resto da divisão por `m` dá a posição.
+- Uma boa função hash é repetível, rápida e espalha bem as chaves.
+- Em textos, a ordem das letras precisa contar. Somar os códigos não basta.
+- A chave não pode mudar depois de guardada. Por isso o Python só aceita chaves imutáveis dos tipos comuns.
+- Guarde a chave junto com o valor, para conferir se o par encontrado é o procurado.
+- A tabela não mantém os dados em ordem.
