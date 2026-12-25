@@ -231,6 +231,15 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Os exercícios de programação trazem um bloco **Para conferir**, com testes, e usam as classes e os métodos do livro. Se um nome mudar no livro, as listas precisam mudar junto.
 - As listas não trazem respostas. **Decidido:** o gabarito fica só com o professor, fora do site e do repositório.
 
+## 2026-12-25 · Slides das revisões e da retrospectiva
+
+**Em avaliação.** As aulas 19, 32 e 36 ganham slides, como as outras.
+
+- Cada revisão tem um aquecimento e nove questões novas para resolver no papel, na ordem das unidades. Elas não repetem as listas nem os exercícios do livro.
+- As respostas não estão nos slides nem nas notas do apresentador, porque o repositório é público. O gabarito fica só com o professor, como o das listas.
+- Na aula 36, a retrospectiva vai das 19h às 19h35, e o Instrumento de Recuperação de Aprendizagem, das 19h40 às 20h40. A divisão do tempo é uma proposta.
+- O slide sobre o que vem depois fala de assuntos, sem citar disciplinas do curso, porque o projeto pedagógico não foi encontrado no site da universidade.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

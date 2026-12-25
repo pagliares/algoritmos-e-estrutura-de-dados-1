@@ -13,7 +13,9 @@ Resolução de questões e dúvidas sobre as aulas 21 a 31.
 
 ## Materiais
 
-Em breve.
+- Livro: [capítulos 4 a 6](../../livro/index.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-32-slides.pdf"}
+- Listas de exercícios: [4](../../exercicios/lista-4.qmd), [5](../../exercicios/lista-5.qmd) e [6](../../exercicios/lista-6.qmd)
 
 ## Entregas
 

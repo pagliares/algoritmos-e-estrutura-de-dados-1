@@ -9,7 +9,9 @@ Resolução de questões e dúvidas sobre as aulas 2 a 18.
 
 ## Materiais
 
-Em breve.
+- Livro: [capítulos 1 a 3](../../livro/index.qmd)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-19-slides.pdf"}
+- Listas de exercícios: [1](../../exercicios/lista-1.qmd), [2](../../exercicios/lista-2.qmd) e [3](../../exercicios/lista-3.qmd)
 
 ## Entregas
 
