@@ -1,0 +1,175 @@
+---
+title: "Lista 3 · Ordenação"
+subtitle: "Capítulo 3 do livro · para fazer depois da aula 18"
+---
+
+Esta lista cobre as seções [3.1](../livro/3-1-ordenacao-simples.qmd) a [3.4](../livro/3-4-ordenacao-na-pratica.qmd). Resolva antes os exercícios do fim de cada seção. Aqui, as ideias aparecem misturadas, como nas provas.
+
+## No papel
+
+### 1. Quem é quem?
+
+*Seção 3.1*
+
+O vetor `[9, 4, 7, 1, 8, 3]` foi entregue ao bubble sort, ao selection sort e ao insertion sort do livro. Estes são os três vetores depois de **duas** passagens, rodadas ou inserções:
+
+- I: `[4, 7, 9, 1, 8, 3]`
+- II: `[1, 3, 7, 9, 8, 4]`
+- III: `[4, 1, 7, 3, 8, 9]`
+
+Descubra qual algoritmo produziu cada um e explique que pista você usou. Que parte de cada vetor já está na posição definitiva?
+
+### 2. A árvore do merge sort
+
+*Seção 3.2*
+
+Desenhe a árvore de chamadas do merge sort para `[38, 27, 43, 3, 9, 82, 10]`, com a divisão em `meio = len(v) // 2`. Depois escreva o resultado de cada intercalação e o número de comparações que ela faz. Qual é o total?
+
+### 3. Uma partição boa e uma ruim
+
+*Seção 3.3*
+
+a. Faça a partição de `[3, 9, 5, 1, 8, 4]`, com o último elemento como pivô. Mostre o vetor depois de cada troca e diga em que posição o pivô termina.
+b. Quantas comparações o quick sort faz ao todo para ordenar esse vetor?
+c. Coloque os valores de 1 a 7 em uma ordem que leve o quick sort ao **menor** número possível de comparações. Qual é esse número?
+d. Encontre uma ordem que leve ao **maior** número, diferente da crescente e da decrescente.
+
+### 4. Ordenar em duas etapas
+
+*Seções 3.1 a 3.3*
+
+Uma planilha de vendas está em ordem de data. Você quer ordená-la por cidade e, dentro de cada cidade, manter a ordem de data.
+
+a. Quais dos cinco algoritmos do capítulo resolvem o problema com uma única ordenação por cidade? Por quê?
+b. Dê um exemplo com três vendas em que o selection sort estraga a ordem das datas.
+c. Como resolver o problema com um algoritmo que não é estável, mudando só a chave da comparação?
+
+### 5. Escolha o algoritmo
+
+*Seção 3.4*
+
+Escolha um dos algoritmos que implementamos, ou nenhum deles, e justifique:
+
+a. Uma lista de 100 mil códigos em ordem recebeu 5 códigos novos no fim.
+b. É preciso ordenar 10 milhões de números em ordem aleatória, e não há memória para outro vetor desse tamanho.
+c. O tempo nunca pode crescer como n², qualquer que seja a entrada, e os empates devem manter a ordem.
+d. De um milhão de vendas, você só quer a maior.
+e. Mover um registro é muito caro, e comparar é barato. A tabela tem 500 registros.
+
+## No computador
+
+Escreva cada função e depois execute o bloco **Para conferir**. Se ele terminar sem erro, a função passou nesses casos. Acrescente outros seus.
+
+### 6. Negativos primeiro
+
+*Seção 3.3*
+
+Escreva `separar(v)`, que reorganiza o próprio vetor e deixa os negativos antes dos outros, em O(n) e com O(1) de memória auxiliar. A ordem dentro de cada grupo não importa. Devolva a quantidade de negativos. Dica: é uma partição sem pivô.
+
+```python
+# Para conferir
+v = [4, -1, 0, -7, 3, -2]
+assert separar(v) == 3
+assert sorted(v[:3]) == [-7, -2, -1] and sorted(v[3:]) == [0, 3, 4]
+assert separar([1, 2]) == 0 and separar([-1, -2]) == 2 and separar([]) == 0
+```
+
+### 7. Clientes em comum
+
+*Seção 3.2*
+
+Duas listas de códigos de clientes estão em ordem crescente e sem repetições. Escreva `em_comum(a, b)`, que devolve os códigos que aparecem nas duas, em ordem, em O(n), em que n é o total de elementos. Compare com o custo de usar `in` para cada código.
+
+```python
+# Para conferir
+assert em_comum([2, 5, 8, 12], [1, 5, 9, 12, 20]) == [5, 12]
+assert em_comum([1, 2], [3, 4]) == []
+assert em_comum([], [1]) == []
+assert em_comum([3, 6], [3, 6]) == [3, 6]
+```
+
+### 8. Dois preços que somam o vale
+
+*Seções 3.2 e 3.4*
+
+Escreva `par_com_soma(v, alvo)`, que recebe uma lista **ordenada** e devolve dois valores dela, em posições diferentes, cuja soma é o alvo, ou `None`. Faça em O(n), com O(1) de memória auxiliar. Dica: comece com um índice em cada ponta. Se a soma é grande demais, qual dos dois deve andar?
+
+```python
+# Para conferir
+assert par_com_soma([5, 9, 12, 18, 27], 21) == (9, 12)
+assert par_com_soma([5, 9, 12, 18, 27], 45) == (18, 27)
+assert par_com_soma([5, 9, 12, 18, 27], 24) is None
+assert par_com_soma([5, 5], 10) == (5, 5)
+assert par_com_soma([5], 10) is None
+```
+
+### 9. Merge sort com chave
+
+*Seções 3.2 e 3.4*
+
+Escreva `merge_sort_por(v, chave)`, que ordena o próprio vetor pelo valor de `chave(elemento)` e mantém a ordem dos empatados. Você pode mudar também a função `intercalar`.
+
+```python
+# Para conferir
+vendas = [("Lavras", 3), ("Alfenas", 1), ("Lavras", 1), ("Varginha", 2), ("Alfenas", 9)]
+merge_sort_por(vendas, lambda venda: venda[0])
+assert vendas == [("Alfenas", 1), ("Alfenas", 9), ("Lavras", 3), ("Lavras", 1), ("Varginha", 2)]
+merge_sort_por(vendas, lambda venda: -venda[1])
+assert vendas == [("Alfenas", 9), ("Lavras", 3), ("Varginha", 2), ("Alfenas", 1), ("Lavras", 1)]
+```
+
+### 10. A tabela do campeonato
+
+*Seção 3.4*
+
+Cada time é uma tupla com nome, pontos e saldo de gols. Escreva `classificar(times)`, que devolve uma lista nova com os nomes, do primeiro ao último colocado: mais pontos primeiro; no empate, maior saldo; se o empate continuar, ordem alfabética, sem que os acentos atrapalhem. Use `sorted` uma única vez.
+
+```python
+# Para conferir
+times = [("Zebra", 10, 4), ("Águia", 10, 4), ("Leão", 12, -1),
+         ("Bode", 10, 7), ("Cobra", 3, -10)]
+assert classificar(times) == ["Leão", "Bode", "Águia", "Zebra", "Cobra"]
+assert times[0] == ("Zebra", 10, 4)
+```
+
+## Desafios
+
+### 11. Quick sort com valores repetidos
+
+*Seção 3.3*
+
+Com muitos valores iguais, o quick sort do livro fica O(n²) e estoura a pilha. Escreva `particionar_tres(v, ini, fim)`, que divide o trecho em **três** partes: menores que o pivô, iguais a ele e maiores. Ela devolve a primeira e a última posição da parte dos iguais. Depois escreva `quick_sort_tres(v, ini=0, fim=None)`, que só chama a si mesma para as outras duas partes.
+
+```python
+# Para conferir
+import random
+
+v = [4, 7, 4, 1, 9, 4]
+primeira, ultima = particionar_tres(v, 0, 5)
+assert (primeira, ultima) == (1, 3)
+assert v[:4] == [1, 4, 4, 4] and sorted(v[4:]) == [7, 9]
+
+quick_sort_tres([7] * 5000)
+random.seed(42)
+for _ in range(200):
+    v = [random.randint(0, 9) for _ in range(random.randint(0, 40))]
+    esperado = sorted(v)
+    quick_sort_tres(v)
+    assert v == esperado
+```
+
+Qual é o custo quando todos os elementos são iguais? O pior caso O(n²) desapareceu?
+
+### 12. O k-ésimo menor
+
+*Seção 3.3*
+
+Para achar a mediana, não é preciso ordenar tudo. Depois de uma partição, você sabe a posição definitiva do pivô e pode continuar em **um** dos lados. Escreva `k_esimo(v, k)`, que devolve o elemento que ficaria na posição `k` do vetor ordenado, sem alterar o original. Qual é o custo se as partições dividem o trecho ao meio? E no pior caso?
+
+```python
+# Para conferir
+v = [6, 3, 8, 1, 9, 2, 7]
+assert [k_esimo(v, k) for k in range(7)] == [1, 2, 3, 6, 7, 8, 9]
+assert v == [6, 3, 8, 1, 9, 2, 7]
+assert k_esimo([5, 5, 2], 1) == 5
+```

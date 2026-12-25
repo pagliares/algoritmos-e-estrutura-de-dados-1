@@ -214,6 +214,14 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Apresentações de 15 minutos, com o próprio notebook, sem slides. Cabem 6 grupos por aula, ou 12 no total.
 - O projeto ocupa 5h30 de cada pessoa, nas semanas 13 a 17, dentro das 3h20 semanais. Para abrir esse tempo, o Estudo da semana perdeu três atividades (comparar as duas pilhas, verificar parênteses e resolver um problema com deque). Outras duas ficaram mais curtas, e a implementação da tabela hash passou a ser feita no projeto.
 
+## 2026-12-25 · Listas de exercícios por capítulo
+
+**Em avaliação.** São seis listas, uma por capítulo do livro, em `exercicios/`, com 11 ou 12 exercícios cada. Não valem nota e são opcionais: não entram nas 3h20 do Estudo da semana.
+
+- Complementam os exercícios do fim de cada seção, sem repeti-los. Cada lista tem uma parte no papel, uma no computador e desafios, e mistura as seções do capítulo, como nas provas.
+- Os exercícios de programação trazem um bloco **Para conferir**, com testes, e usam as classes e os métodos do livro. Se um nome mudar no livro, as listas precisam mudar junto.
+- As listas não trazem respostas. **Pendente:** o professor decide se haverá gabarito e onde ele ficará.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
