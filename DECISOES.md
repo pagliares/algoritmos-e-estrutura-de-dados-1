@@ -214,6 +214,15 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Apresentações de 15 minutos, com o próprio notebook, sem slides. Cabem 6 grupos por aula, ou 12 no total.
 - O projeto ocupa 5h30 de cada pessoa, nas semanas 13 a 17, dentro das 3h20 semanais. Para abrir esse tempo, o Estudo da semana perdeu três atividades (comparar as duas pilhas, verificar parênteses e resolver um problema com deque). Outras duas ficaram mais curtas, e a implementação da tabela hash passou a ser feita no projeto.
 
+## 2026-12-25 · Mapa de progresso para imprimir
+
+**Em avaliação.** O site ganha um mapa de progresso em PDF, como o de Introdução à Ciência de Dados: duas folhas A4 para o aluno imprimir e marcar com um X cada atividade concluída. O link está nas páginas Estudo em casa e Início.
+
+- Entram as atividades do Estudo da semana das 17 semanas (61 em 25/12/2026). A linha "Anotar as dúvidas", que se repete, fica de fora.
+- Provas, etapas do projeto final e apresentações aparecem com ícones na semana em que acontecem.
+- As dez estrelas, uma a cada 10% das atividades, formam uma lista encadeada, de `inicio` a `None`.
+- O PDF é gerado a cada publicação por `scripts/mapa-progresso-pdf.js`, a partir das páginas das aulas e do cronograma. Se o projeto final mudar na revisão, o mapa muda junto. A data nas folhas é a da última mudança no planejamento.
+
 ## 2026-12-25 · Listas de exercícios por capítulo
 
 **Em avaliação.** São seis listas, uma por capítulo do livro, em `exercicios/`, com 11 ou 12 exercícios cada. Não valem nota e são opcionais: não entram nas 3h20 do Estudo da semana.
@@ -226,4 +235,3 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
 - Enunciado do projeto final e semanas de preparação: proposta de 2026-12-25, à espera da revisão do professor.
-- Mapa de progresso, que existe no site de Introdução à Ciência de Dados e depende do item acima.

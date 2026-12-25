@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo: o mapa de progresso mostra a data da última mudança no planejamento
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Renderizar site
         run: quarto render
@@ -33,6 +35,8 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
           node scripts/slides-pdf.js _site
+      - name: Gerar o mapa de progresso em PDF
+        run: node scripts/mapa-progresso-pdf.js _site/mapa-de-progresso.pdf
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
