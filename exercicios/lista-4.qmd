@@ -1,0 +1,232 @@
+---
+title: "Lista 4 · Listas encadeadas"
+subtitle: "Capítulo 4 do livro · para fazer depois da aula 24"
+---
+
+Esta lista cobre as seções [4.1](../livro/4-1-classes-objetos-e-nos.qmd) a [4.3](../livro/4-3-listas-duplas-e-circulares.qmd). Resolva antes os exercícios do fim de cada seção. Aqui, as ideias aparecem misturadas, como nas provas.
+
+## No papel
+
+### 1. Siga as setas
+
+*Seção 4.1*
+
+Desenhe os nós depois de cada linha. O que o laço imprime?
+
+```python
+a = No(1)
+b = No(2, a)
+c = No(3, b)
+a.proximo = c
+b.proximo = None
+
+atual = a
+while atual is not None:
+    print(atual.dado)
+    atual = atual.proximo
+```
+
+O que aconteceria sem a linha `b.proximo = None`?
+
+### 2. Início, fim e tamanho
+
+*Seção 4.2*
+
+Uma `ListaEncadeada` começa vazia. Depois de cada operação, escreva a lista, o valor de `tamanho` e o dado dos nós a que `inicio` e `fim` se referem:
+
+`inserir_fim(4)` · `inserir_inicio(8)` · `inserir(1, 6)` · `eliminar(4)` · `inserir_fim(3)` · `eliminar_inicio()`
+
+Em quais delas a referência `fim` mudou?
+
+### 3. Eliminar os pares, com erros
+
+*Seção 4.2*
+
+Um colega escreveu este método para eliminar todos os números pares da lista:
+
+```python
+class ListaEncadeada:
+    # ... os métodos anteriores
+
+    def eliminar_pares(self):
+        atual = self.inicio
+        while atual.proximo is not None:
+            if atual.proximo.dado % 2 == 0:
+                atual.proximo = atual.proximo.proximo
+            atual = atual.proximo
+```
+
+Ele funciona com 1 → 2 → 3, se olharmos só os valores. Encontre quatro listas em que ele falha por **motivos diferentes** e descreva cada erro. E o que o método esquece de atualizar na própria lista 1 → 2 → 3?
+
+### 4. Qual lista?
+
+*Seção 4.3*
+
+Para cada tarefa, dê o custo no array dinâmico, na `ListaEncadeada` e na `ListaDupla`, e diga qual você escolheria:
+
+a. Mostrar os elementos do último para o primeiro.
+b. Trocar o valor do elemento da posição `k`.
+c. Juntar duas estruturas com n elementos cada, colocando a segunda no fim da primeira, quando a segunda não será mais usada.
+d. Eliminar os três últimos elementos.
+
+### 5. Memória em C
+
+*Seções 1.4 e 4.3*
+
+Em C, suponha que um inteiro ocupa 4 bytes, que um ponteiro ocupa 8 e que não há desperdício entre os campos de um nó. Quantos bytes são necessários para guardar 1000 inteiros em:
+
+a. um array com capacidade 1000;
+b. um array dinâmico cheio só até a metade;
+c. uma lista simplesmente encadeada;
+d. uma lista duplamente encadeada?
+
+Com essa conta, quantos dos 1000 elementos o array de capacidade 1000 precisa ter para gastar menos memória que a lista simples?
+
+## No computador
+
+Traga para o seu notebook as classes do livro e acrescente os métodos a elas. Depois execute o bloco **Para conferir**, que usa esta função para montar as listas e verificar as três regras da [seção 4.2](../livro/4-2-listas-encadeadas.qmd):
+
+```python
+def montar(classe, valores):
+    lista = classe()
+    for valor in valores:
+        lista.inserir_fim(valor)
+    return lista
+
+def conferir_lista(lista, esperado):
+    assert lista.para_lista() == esperado
+    assert len(lista) == len(esperado)
+    if esperado:
+        assert lista.fim.dado == esperado[-1] and lista.fim.proximo is None
+    else:
+        assert lista.inicio is None and lista.fim is None
+```
+
+### 6. A partir do fim
+
+*Seção 4.2*
+
+Escreva, na `ListaEncadeada`, o método `obter_do_fim(k)`, que devolve o k-ésimo dado a partir do fim: `obter_do_fim(1)` é o último. Faça em **uma** passagem, sem usar `tamanho` nem `para_lista`. Se a lista não tem k elementos, cause um `IndexError`. Dica: use dois nomes, com `k` nós de distância entre eles.
+
+```python
+# Para conferir
+lista = montar(ListaEncadeada, [7, 2, 9, 4])
+assert [lista.obter_do_fim(k) for k in [1, 2, 3, 4]] == [4, 9, 2, 7]
+for k in [0, 5]:
+    try:
+        lista.obter_do_fim(k)
+        print("deveria falhar com k =", k)
+    except IndexError:
+        pass
+```
+
+### 7. Eliminar todas as ocorrências
+
+*Seção 4.2*
+
+Escreva, na `ListaEncadeada`, o método `eliminar_todos(valor)`, que elimina todas as ocorrências em uma única passagem e devolve quantas eram. Chamar `eliminar` várias vezes funciona, mas quanto custa?
+
+```python
+# Para conferir
+for valores in [[], [5], [5, 5, 5], [1, 5, 5, 2], [5, 1, 5], [1, 2]]:
+    lista = montar(ListaEncadeada, valores)
+    assert lista.eliminar_todos(5) == valores.count(5)
+    conferir_lista(lista, [v for v in valores if v != 5])
+    lista.inserir_fim(9)
+    assert lista.para_lista()[-1] == 9
+```
+
+### 8. Intercalar duas listas
+
+*Seções 3.2 e 4.2*
+
+Escreva a função `intercalar_listas(a, b)`, que recebe duas `ListaEncadeada` em ordem crescente e devolve uma terceira, também em ordem, sem alterar as outras. O custo deve ser O(n), em que n é o total de elementos. Ande pelos nós, sem `para_lista`.
+
+```python
+# Para conferir
+a, b = montar(ListaEncadeada, [2, 7, 11]), montar(ListaEncadeada, [3, 7, 20, 25])
+conferir_lista(intercalar_listas(a, b), [2, 3, 7, 7, 11, 20, 25])
+conferir_lista(a, [2, 7, 11])
+vazia = ListaEncadeada()
+conferir_lista(intercalar_listas(vazia, a), [2, 7, 11])
+conferir_lista(intercalar_listas(vazia, vazia), [])
+```
+
+### 9. O mais recente na frente
+
+*Seção 4.3*
+
+Aplicativos mostram primeiro o que foi usado por último. Escreva, na `ListaDupla`, o método `mover_para_inicio(no)`, que passa um nó da lista para o início, em O(1), **sem criar outro nó**. Quem guarda uma referência a ele deve poder continuar a usá-la.
+
+```python
+# Para conferir
+lista = ListaDupla()
+a, b, c = [lista.inserir_fim(nome) for nome in ["mapa", "banco", "fotos"]]
+for no, esperado in [(c, ["fotos", "mapa", "banco"]), (a, ["mapa", "fotos", "banco"]),
+                     (a, ["mapa", "fotos", "banco"]), (b, ["banco", "mapa", "fotos"])]:
+    lista.mover_para_inicio(no)
+    assert lista.inicio is no
+    conferir_lista(lista, esperado)
+    assert lista.para_lista_inversa() == esperado[::-1]
+```
+
+### 10. Sair do rodízio
+
+*Seção 4.3*
+
+Escreva, na `ListaCircular`, o método `eliminar(valor)`, que elimina a primeira ocorrência a partir do início e devolve `True` ou `False`. Pense nos casos especiais antes de programar: lista vazia, um nó só, o primeiro, o último e um valor ausente. Neste último, o laço precisa terminar.
+
+```python
+# Para conferir
+rodizio = montar(ListaCircular, ["Ana", "Bia", "Caio", "Davi"])
+assert not rodizio.eliminar("Eva")
+for nome, esperado in [("Davi", ["Ana", "Bia", "Caio"]), ("Ana", ["Bia", "Caio"]),
+                       ("Caio", ["Bia"]), ("Bia", [])]:
+    assert rodizio.eliminar(nome)
+    assert rodizio.para_lista() == esperado and len(rodizio) == len(esperado)
+    assert esperado == [] or rodizio.fim.dado == esperado[-1]
+assert rodizio.fim is None and not rodizio.eliminar("Ana")
+```
+
+## Desafios
+
+### 11. Um vetor que encolhe
+
+*Seções 1.4 e 4.1*
+
+Escreva, na classe `Vetor`, o método `eliminar_fim()`, que elimina e devolve o último elemento. Quando só **um quarto** da capacidade estiver ocupado, ou menos, o vetor deve passar para um array com metade da capacidade. Se o vetor está vazio, cause um `IndexError`. Por que um quarto, e não metade? Veja o exercício 6 da [lista 1](lista-1.qmd).
+
+```python
+# Para conferir
+v = Vetor()
+for i in range(16):
+    v.acrescentar(i)
+assert [v.eliminar_fim() for _ in range(11)] == list(range(15, 4, -1))
+assert len(v.itens) == 16
+assert v.eliminar_fim() == 4 and len(v.itens) == 8
+assert str(v) == "[0, 1, 2, 3]"
+while len(v) > 0:
+    v.eliminar_fim()
+v.acrescentar(7)
+assert str(v) == "[7]"
+```
+
+### 12. Merge sort em uma lista encadeada
+
+*Seções 3.2 e 4.2*
+
+Escreva, na `ListaEncadeada`, o método `ordenar()`, que ordena a lista com o merge sort, religando os nós, sem criar outros e sem usar listas do Python. Você vai precisar de duas partes: achar o meio, com um nome que anda um nó e outro que anda dois, e intercalar duas sequências de nós.
+
+Por que o merge sort combina com listas encadeadas melhor do que o quick sort do livro? De quanta memória auxiliar ele precisa agora?
+
+```python
+# Para conferir
+import random
+
+random.seed(42)
+for n in list(range(12)) + [3000]:
+    valores = [random.randint(0, 50) for _ in range(n)]
+    lista = montar(ListaEncadeada, valores)
+    lista.ordenar()
+    conferir_lista(lista, sorted(valores))
+```

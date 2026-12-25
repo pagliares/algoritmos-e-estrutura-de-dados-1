@@ -1,0 +1,196 @@
+---
+title: "Lista 1 · Complexidade, arrays e memória"
+subtitle: "Capítulo 1 do livro · para fazer depois da aula 7"
+---
+
+Esta lista cobre as seções [1.1](../livro/1-1-algoritmos-e-estruturas.qmd) a [1.4](../livro/1-4-arrays.qmd). Resolva antes os exercícios do fim de cada seção. Aqui, as ideias aparecem misturadas, como nas provas.
+
+## No papel
+
+### 1. Quem cresce mais?
+
+*Seção 1.2*
+
+Os custos abaixo são o número de operações de cinco algoritmos para uma entrada de tamanho n:
+
+`300n` · `n²/2` · `8 log₂ n` · `5000` · `n log₂ n`
+
+a. Escreva a ordem de cada um na notação O e coloque-os em sequência, do que cresce menos para o que cresce mais.
+b. A partir de que valor de n o algoritmo de custo `n²/2` passa a fazer mais operações do que o de custo `300n`?
+c. Para n = 100, qual dos cinco faz mais operações? O que isso diz sobre escolher um algoritmo só pela notação O?
+
+### 2. Quatro repetições
+
+*Seção 1.2*
+
+Dê a ordem de crescimento de cada trecho, no pior caso, em que `valores` é uma lista com n elementos. Nos trechos A e B, diga também quantas vezes a linha marcada é executada quando n = 10.
+
+```python
+# Trecho A
+for i in range(n):
+    for j in range(i):
+        print(valores[i], valores[j])   # esta linha
+
+# Trecho B
+k = n
+while k > 0:
+    k = k - 2                           # esta linha
+
+# Trecho C
+for valor in valores:
+    k = 1
+    while k < n:
+        k = 2 * k
+
+# Trecho D
+for valor in valores:
+    if valor == max(valores):
+        print(valor)
+```
+
+O trecho D tem uma repetição só. Reescreva-o para custar menos.
+
+### 3. Adivinhe a ordem pelo tempo
+
+*Seção 1.2*
+
+Três programas foram medidos com entradas cada vez maiores. Os tempos estão em milissegundos:
+
+| n | Programa A | Programa B | Programa C |
+|--:|--:|--:|--:|
+| 1000 | 3 | 5 | 10 |
+| 2000 | 6 | 20 | 11 |
+| 4000 | 12 | 80 | 12 |
+| 8000 | 24 | 320 | 13 |
+
+: {tbl-colwidths="[25,25,25,25]"}
+
+a. Qual é a ordem de crescimento mais provável de cada um?
+b. Estime os três tempos para n = 16000.
+c. Para n = 1000, o programa C é o mais lento. Em que situação você ainda o escolheria?
+
+### 4. A lista que não esquece
+
+*Seção 1.3*
+
+O valor padrão de um parâmetro é criado uma única vez, quando o Python executa o `def`. Com essa informação, desenhe os nomes, os objetos e as setas, e diga o que o programa imprime:
+
+```python
+def registrar(venda, vendas=[]):
+    vendas.append(venda)
+    return vendas
+
+manha = registrar(10)
+tarde = registrar(20)
+print(manha, tarde, manha is tarde)
+```
+
+Depois corrija a função para que cada chamada sem o segundo argumento comece com uma lista nova.
+
+### 5. Contar deslocamentos
+
+*Seção 1.4*
+
+Um array de capacidade 8 guarda 5 elementos: `[4, 9, 1, 7, 3]`. Faça as operações abaixo, uma depois da outra. Em cada uma, desenhe o array inteiro, com as posições livres, e conte quantos elementos mudaram de lugar.
+
+a. Inserir o 6 na posição 2.
+b. Eliminar o elemento da posição 0.
+c. Inserir o 2 no fim.
+
+### 6. Crescer e encolher
+
+*Seção 1.4*
+
+Um array dinâmico começa vazio, com capacidade 0, e dobra quando enche. A primeira inserção cria a capacidade 1.
+
+a. Depois de 1000 inserções no fim, qual é a capacidade? Quantas posições estão livres? Quantas cópias foram feitas ao todo?
+b. Para economizar memória, um colega faz o array encolher: assim que uma eliminação no fim deixa metade das posições ocupadas, ou menos, a capacidade cai pela metade. Descubra uma sequência de inserções e eliminações no fim em que **todas** as operações custam O(n).
+c. Proponha uma regra para encolher que evite esse problema.
+
+## No computador
+
+Escreva cada função e depois execute o bloco **Para conferir**. Se ele terminar sem erro, a função passou nesses casos. Acrescente outros seus: uma função errada também pode passar em testes fáceis.
+
+### 7. Segundo maior
+
+*Seção 1.2*
+
+Escreva `segundo_maior(valores)`, que devolve o segundo maior valor **distinto** de uma lista, ou `None` se ele não existir. Percorra a lista uma única vez, sem ordenar e sem usar `max`.
+
+```python
+# Para conferir
+assert segundo_maior([5, 9, 7, 9]) == 7
+assert segundo_maior([9, 5]) == 5
+assert segundo_maior([-3, -8, -5]) == -5
+assert segundo_maior([4, 4, 4]) is None
+assert segundo_maior([]) is None
+```
+
+### 8. Acima da média
+
+*Seções 1.2 e 1.3*
+
+Escreva `acima_da_media(notas)`, que devolve uma **lista nova** com as notas maiores que a média da turma, na ordem original. A lista recebida não pode mudar, e o custo deve ser O(n). Em que linha seria fácil transformar a função em O(n²) sem perceber?
+
+```python
+# Para conferir
+notas = [6, 9, 4, 8, 3]
+assert acima_da_media(notas) == [9, 8]
+assert notas == [6, 9, 4, 8, 3]
+assert acima_da_media([7, 7]) == []
+assert acima_da_media([]) == []
+```
+
+### 9. Repetidos em um array ordenado
+
+*Seção 1.4*
+
+Um array `v` tem `n` elementos em ordem crescente, seguidos de posições livres com `None`. Escreva `compactar(v, n)`, que elimina os repetidos no próprio array, limpa as posições que sobraram e devolve o novo tamanho.
+
+Chamar a função `eliminar` do livro para cada repetido funciona, mas custa O(n²) no pior caso. Faça em O(n), sem criar outra lista.
+
+```python
+# Para conferir
+v = [2, 2, 3, 5, 5, 5, 8, None]
+assert compactar(v, 7) == 4
+assert v == [2, 3, 5, 8, None, None, None, None]
+v = [1, 1, 1]
+assert compactar(v, 3) == 1 and v == [1, None, None]
+assert compactar([None, None], 0) == 0
+```
+
+### 10. A melhor sequência de dias
+
+*Seção 1.2*
+
+Uma loja anotou o lucro de cada dia, com valores negativos nos dias de prejuízo. Escreva `melhor_periodo(lucros)`, que devolve a maior soma possível de um ou mais dias **seguidos**.
+
+Comece por uma versão que teste todos os inícios e todos os fins. Ela precisa ser O(n²), e não O(n³): cuidado com a soma. A lista tem pelo menos um dia.
+
+```python
+# Para conferir
+assert melhor_periodo([3, -5, 4, -1, 6, -8, 2]) == 9
+assert melhor_periodo([2, 3, 1]) == 6
+assert melhor_periodo([-4, -2, -7]) == -2
+```
+
+## Desafios
+
+### 11. A melhor sequência, em uma passagem
+
+Resolva o exercício 10 em O(n). Dica: ao chegar a um dia, a melhor sequência que **termina nele** ou continua a anterior ou começa ali. Compare os tempos das duas versões com a função `medir` da [seção 1.2](../livro/1-2-analise-de-algoritmos.qmd).
+
+### 12. Girar um array
+
+Escreva `girar(v, k)`, que passa os `k` primeiros elementos para o fim, mantendo a ordem, em O(n) de tempo e O(1) de memória auxiliar. Dica: o que acontece se você inverter um trecho, inverter o outro e depois inverter tudo?
+
+```python
+# Para conferir
+v = [1, 2, 3, 4, 5, 6, 7]
+girar(v, 3)
+assert v == [4, 5, 6, 7, 1, 2, 3]
+girar(v, 0)
+assert v == [4, 5, 6, 7, 1, 2, 3]
+girar(v, 7)
+assert v == [4, 5, 6, 7, 1, 2, 3]
+```

@@ -4,9 +4,33 @@ title: "Exercícios"
 
 Os exercícios da disciplina **não valem nota**. Servem para praticar, descobrir o que ainda não ficou claro e se preparar para as provas (ver [Avaliação](../avaliacao.qmd)).
 
-Você os encontra em dois lugares:
+Você os encontra em três lugares:
 
-- no fim de cada seção do [livro](../livro/index.qmd), conforme eu publicar as seções;
-- no **Estudo da semana** das páginas das aulas, reunido em [Estudo em casa](../estudo.qmd).
+- no fim de cada seção do [livro](../livro/index.qmd), com respostas;
+- no **Estudo da semana** das páginas das aulas, reunido em [Estudo em casa](../estudo.qmd);
+- nas listas desta página, uma para cada capítulo do livro.
 
-Se eu preparar listas extras, elas entram nesta página. Tire suas dúvidas comigo na aula.
+## Listas por capítulo
+
+Faça a lista quando terminar o capítulo, depois dos exercícios do livro. Ela mistura as seções, como nas provas.
+
+| Lista | Depois da aula | Prova |
+|---|:-:|:-:|
+| [1 · Complexidade, arrays e memória](lista-1.qmd) | [7](../aulas/aula-07/index.qmd) | 1 |
+| [2 · Recursão e pesquisa](lista-2.qmd) | [11](../aulas/aula-11/index.qmd) | 1 |
+| [3 · Ordenação](lista-3.qmd) | [18](../aulas/aula-18/index.qmd) | 1 |
+| [4 · Listas encadeadas](lista-4.qmd) | [24](../aulas/aula-24/index.qmd) | 2 |
+| [5 · Pilhas e filas](lista-5.qmd) | [28](../aulas/aula-28/index.qmd) | 2 |
+| [6 · Tabelas hash](lista-6.qmd) | [31](../aulas/aula-31/index.qmd) | 2 |
+
+: {tbl-colwidths="[60,22,18]"}
+
+Cada lista tem três partes:
+
+- **No papel:** simular, contar operações, encontrar erros e escolher estruturas, sem executar nada.
+- **No computador:** escrever funções e métodos em Python. Cada exercício traz um bloco **Para conferir**, com testes para você executar depois.
+- **Desafios:** para quem quer ir além. Não se preocupe se travar neles.
+
+Não é preciso fazer tudo. Se o tempo for curto, comece pela parte no papel.
+
+As listas não trazem respostas. Compare as suas com as de um colega e traga as dúvidas para a aula.
