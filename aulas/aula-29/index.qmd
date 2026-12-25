@@ -24,9 +24,9 @@ Nesta aula não há nada para me entregar.
 | Atividade | Tempo |
 |---|:-:|
 | Ler a [seção 5.3](../../livro/5-3-deques.qmd) do livro | 30 min |
-| Resolver um problema curto com `collections.deque` | 40 min |
 | Ler a [seção 6.1](../../livro/6-1-tabelas-hash.qmd) do livro | 50 min |
-| Escrever duas funções hash para textos e comparar como distribuem cem palavras | 1h |
+| Escrever duas funções hash para textos e comparar como distribuem cem palavras | 30 min |
+| Fazer a parte 3 do [projeto final](../../projeto/index.qmd): pilha, fila ou deque; planejar a comparação | 1h10 |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |
 

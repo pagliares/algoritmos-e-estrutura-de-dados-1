@@ -26,10 +26,10 @@
 | 22 | Ter 26/10 · 19h | [Lista encadeada I: criar, visitar e inserir](aulas/aula-22/index.qmd) | 4. Listas encadeadas | Lista simplesmente encadeada; visita aos nós; inserção no início e no fim | — |
 |  | Seg 01/11<br>Ter 02/11 | *Recesso e Finados: sem aula* |  |  |  |
 | 23 | Seg 08/11 · 21h | [Lista encadeada II: pesquisar e eliminar](aulas/aula-23/index.qmd) | 4. Listas encadeadas | Pesquisa; inserção em uma posição; eliminação de um nó; casos especiais | — |
-| 24 | Ter 09/11 · 19h | [Listas duplamente encadeadas e circulares](aulas/aula-24/index.qmd) | 4. Listas encadeadas | Referência ao anterior; lista circular; comparação com arrays | — |
+| 24 | Ter 09/11 · 19h | [Listas duplamente encadeadas e circulares](aulas/aula-24/index.qmd) | 4. Listas encadeadas | Referência ao anterior; lista circular; comparação com arrays | Lançamento do projeto final |
 |  | Seg 15/11 | *Proclamação da República: sem aula* |  |  |  |
 | 25 | Ter 16/11 · 19h | [Pilhas](aulas/aula-25/index.qmd) | 5. Pilhas e filas | O último a entrar é o primeiro a sair; implementação com array e com lista encadeada | — |
-| 26 | Seg 22/11 · 21h | [Aplicações de pilhas](aulas/aula-26/index.qmd) | 5. Pilhas e filas | Parênteses balanceados; desfazer e refazer; avaliação de expressões | — |
+| 26 | Seg 22/11 · 21h | [Aplicações de pilhas](aulas/aula-26/index.qmd) | 5. Pilhas e filas | Parênteses balanceados; desfazer e refazer; avaliação de expressões | Proposta do projeto final (sem nota) |
 | 27 | Ter 23/11 · 19h | [Filas](aulas/aula-27/index.qmd) | 5. Pilhas e filas | O primeiro a entrar é o primeiro a sair; implementação com lista encadeada e com array circular | — |
 | 28 | Seg 29/11 · 21h | [Deques e aplicações](aulas/aula-28/index.qmd) | 5. Pilhas e filas | Inserção e eliminação nas duas pontas; `collections.deque`; escolha da estrutura para cada problema | — |
 | 29 | Ter 30/11 · 19h | [Funções e tabelas hash](aulas/aula-29/index.qmd) | 6. Tabelas hash | Da chave à posição; o que é uma boa função hash; inserção e pesquisa | — |
@@ -37,7 +37,7 @@
 | 31 | Ter 07/12 · 19h | [Colisões II: endereçamento aberto](aulas/aula-31/index.qmd) | 6. Tabelas hash | Sondagem linear; fator de carga; redimensionamento; como funcionam `dict` e `set` | — |
 | 32 | Qua 08/12 · 21h\* | [Revisão para a Prova 2](aulas/aula-32/index.qmd) | Avaliação | Resolução de questões e dúvidas sobre as aulas 21 a 31 | — |
 | 33 | Seg 13/12 · 21h | [Prova 2](aulas/aula-33/index.qmd) | Avaliação | Conteúdo das aulas 21 a 31 | Prova 2 |
-| 34 | Ter 14/12 · 19h | [Projeto final: apresentações I](aulas/aula-34/index.qmd) | Projeto final | Apresentação dos projetos | — |
+| 34 | Ter 14/12 · 19h | [Projeto final: apresentações I](aulas/aula-34/index.qmd) | Projeto final | Apresentação dos projetos | Notebook do projeto final |
 | 35 | Qua 15/12 · 21h\* | [Projeto final: apresentações II](aulas/aula-35/index.qmd) | Projeto final | Apresentação dos projetos | — |
 | 36 | Qui 16/12 · 19h\* | [Retrospectiva](aulas/aula-36/index.qmd) | Encerramento | Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso; Instrumento de Recuperação de Aprendizagem | — |
 

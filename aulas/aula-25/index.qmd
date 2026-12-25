@@ -25,7 +25,7 @@ Nesta aula não há nada para me entregar.
 |---|:-:|
 | Ler a [seção 5.1](../../livro/5-1-pilhas.qmd) do livro, a Parte 1 | 1h |
 | Implementar a pilha com array e com lista encadeada | 1h20 |
-| Comparar o custo das duas versões e anotar as conclusões | 40 min |
+| Começar o [projeto final](../../projeto/index.qmd): formar o grupo, escolher o tema, abrir os dados e escrever as perguntas | 40 min |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |
 

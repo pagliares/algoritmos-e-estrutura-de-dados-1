@@ -10,6 +10,8 @@ title: "Avaliação"
 
 Nota final = 0,45 × Prova 1 + 0,45 × Prova 2 + 0,10 × Projeto final.
 
+O enunciado do [projeto final](projeto/index.qmd#critérios-de-avaliação) traz os critérios de avaliação: 8 pontos do grupo e 2 individuais.
+
 Os [exercícios](exercicios/index.qmd) não valem nota: servem para praticar e para se preparar para as provas.
 
 ## Prova Especial e recuperação

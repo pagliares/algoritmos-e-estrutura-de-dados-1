@@ -24,9 +24,9 @@ Nesta aula não há nada para me entregar.
 | Atividade | Tempo |
 |---|:-:|
 | Terminar a [seção 5.1](../../livro/5-1-pilhas.qmd) do livro, a Parte 2 | 30 min |
-| Escrever um verificador de parênteses, colchetes e chaves balanceados | 40 min |
 | Ler a [seção 5.2](../../livro/5-2-filas.qmd) do livro | 40 min |
-| Implementar uma fila com array circular e testar quando ela enche e esvazia | 1h10 |
+| Implementar uma fila com array circular e testar quando ela enche e esvazia | 50 min |
+| Fazer a parte 2 do [projeto final](../../projeto/index.qmd): ordenar e pesquisar um intervalo | 1h |
 | Anotar as dúvidas para levar à próxima aula | 20 min |
 | **Total** | **3h20** |
 

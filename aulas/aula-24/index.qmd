@@ -15,7 +15,7 @@ Referência ao anterior; lista circular; comparação com arrays.
 
 ## Entregas
 
-Nesta aula não há nada para me entregar.
+Nesta aula não há nada para me entregar. Apresento o enunciado do [projeto final](../../projeto/index.qmd), e você pode começar a formar o grupo.
 
 ## Estudo da semana
 

@@ -1,16 +1,184 @@
 ---
 title: "Projeto final"
+subtitle: "Resolver um problema com as estruturas de dados da disciplina · 10% da nota"
 ---
 
-O projeto final encerra o semestre: você usa as estruturas de dados da disciplina para resolver um problema e apresenta a solução à turma. Vale **10% da nota** (ver [Avaliação](../avaliacao.qmd)).
-
 ::: {.callout-note}
-Em definição. Publicarei aqui o enunciado, as etapas, o tamanho dos grupos e os critérios de avaliação.
+Rascunho do enunciado. Pode mudar até o lançamento, na aula 24.
 :::
 
-## Datas previstas
+## Objetivo
 
-| Etapa | Aula | Data |
-|---|:-:|:-:|
-| Apresentações, primeira parte | [34](../aulas/aula-34/index.qmd) | Ter 14/12 · 19h |
-| Apresentações, segunda parte | [35](../aulas/aula-35/index.qmd) | Qua 15/12 · 21h |
+Em grupos de **até 4 integrantes**, escolher um conjunto de dados, responder a perguntas sobre ele com as estruturas e os algoritmos que você implementou na disciplina e mostrar, com medidas, por que as escolhas do grupo são boas.
+
+O programa precisa funcionar, mas isso é só o começo. Explicar **por que esta estrutura, e não outra**, conta tanto quanto o código.
+
+## Etapas
+
+| Etapa | Aula | Data | O que fazer |
+|---|:-:|:-:|---|
+| Lançamento | [24](../aulas/aula-24/index.qmd) | Ter 09/11 · 19h | Conhecer o enunciado e começar a formar o grupo |
+| Proposta | [26](../aulas/aula-26/index.qmd) | Seg 22/11 · 21h | Me informar os integrantes, o tema e as perguntas (não vale nota) |
+| Entrega | [34](../aulas/aula-34/index.qmd) | Ter 14/12 · 19h | Enviar o notebook pelo Moodle, **todos os grupos** |
+| Apresentações, primeira parte | [34](../aulas/aula-34/index.qmd) | Ter 14/12 · 19h | Primeira metade dos grupos |
+| Apresentações, segunda parte | [35](../aulas/aula-35/index.qmd) | Qua 15/12 · 21h | Segunda metade dos grupos |
+
+: {tbl-colwidths="[24,8,22,46]"}
+
+A Prova 2 é na véspera da entrega. Deixe o notebook pronto na semana anterior.
+
+## O que o programa precisa fazer
+
+São quatro partes, iguais para todos os temas:
+
+1. **Consultar por chave.** Guardar os registros em uma tabela hash, `TabelaEncadeada` ou `TabelaAberta`, e encontrar um registro pela chave. Mostrar também a consulta a uma chave que não existe.
+2. **Ordenar e pesquisar um intervalo.** Ordenar os dados por um valor com merge sort ou quick sort e usar a pesquisa binária para responder a perguntas como "quais ficam entre 100 e 200?".
+3. **Respeitar uma ordem de chegada.** Usar uma pilha, uma fila ou um deque em uma tarefa que faça sentido no tema.
+4. **Comparar duas soluções.** Medir a mesma tarefa com duas estruturas ou dois algoritmos, com a entrada crescendo.
+
+### O que pode e o que não pode usar
+
+- **Pode** partir do código do [livro](../livro/index.qmd) e adaptá-lo. Diga de que seção ele veio e o que o grupo mudou.
+- **Pode** usar a `list` do Python como array e o pandas para ler e limpar os dados.
+- **Não pode** resolver as partes 1 a 3 com `dict`, `set`, `collections.deque`, `sorted`, `sort`, `bisect` ou a ordenação do pandas. Eles servem de gabarito nos testes e podem entrar na comparação da parte 4.
+
+### Testes
+
+Teste as partes 1, 2 e 3 como no livro: compare as respostas com as de um gabarito e inclua os casos extremos, como estrutura vazia, um só elemento, chave ausente e valores repetidos.
+
+### A comparação da parte 4
+
+Ela tem quatro passos:
+
+1. **Pergunta:** qual tarefa e quais as duas soluções.
+2. **Previsão:** o custo de cada uma em notação O, escrito **antes** de medir.
+3. **Medida:** o tempo ou o número de operações, para pelo menos quatro tamanhos, cada um o dobro do anterior.
+4. **Conclusão:** a medida confirma a previsão? Qual solução o grupo usaria, e a partir de que tamanho?
+
+Use a função `medir` da [seção 1.2](../livro/1-2-analise-de-algoritmos.qmd). Se os seus dados forem poucos para os tamanhos maiores, complete com dados sorteados e avise no texto.
+
+::: {.callout-tip collapse="true"}
+## Um exemplo
+**Pergunta:** para encontrar um registro pela chave, percorro uma lista ou uso a `TabelaAberta`?
+
+**Previsão:** a lista custa O(n) por pesquisa. A tabela custa O(1), em média. Quando n dobra, o tempo da lista deve dobrar, e o da tabela deve ficar quase igual.
+
+**Medida:** milissegundos para 200 pesquisas de chaves presentes, em uma execução de exemplo no Python 3.13:
+
+| n | Lista | `TabelaAberta` |
+|--:|--:|--:|
+| 1000 | 1,5 | 0,06 |
+| 2000 | 3,0 | 0,07 |
+| 4000 | 5,7 | 0,07 |
+| 8000 | 12,0 | 0,07 |
+| 16000 | 22,4 | 0,06 |
+
+**Conclusão:** a medida confirma a previsão. A tabela já ganha com mil registros. A lista ainda serviria para poucas consultas, porque dispensa montar a tabela.
+:::
+
+O grupo escolhe **outra** comparação. Algumas ideias:
+
+- insertion sort e merge sort, com os dados na ordem original e quase ordenados;
+- pesquisa sequencial e pesquisa binária, contando o tempo de ordenar;
+- `TabelaEncadeada` com número fixo de posições e com redimensionamento;
+- `FilaArray` e uma `list` com `pop(0)`;
+- o máximo de cada janela, percorrendo a janela e com deque.
+
+## Temas
+
+Cada grupo escolhe um tema da tabela ou propõe outro, combinado comigo. O conjunto precisa ter pelo menos mil registros e uma chave que não se repete.
+
+| Tema | 1. Consulta por chave | 2. Ordem e intervalo | 3. Ordem de chegada |
+|---|---|---|---|
+| **Municípios do Brasil** | código do município: nome e população | os maiores; os que têm entre 100 e 200 mil habitantes | botões voltar e avançar entre os municípios consultados, com duas pilhas |
+| **Tempo e clima** | data: chuva e temperatura | os dias mais quentes; os que ficaram entre 30 e 35 graus | média e máximo de cada 7 dias seguidos, com deque |
+| **Palavras de um livro** | palavra: número de vezes que aparece | as mais comuns; as que aparecem de 50 a 100 vezes | as últimas palavras antes de cada ocorrência de um termo, com fila |
+| **Pronto atendimento** | senha: chegada e tempo de espera | as maiores esperas; as que ficaram entre 30 e 60 minutos | simulação do atendimento com um e com dois guichês, com fila |
+| **Filmes** | código do filme: título e nota média | os mais bem avaliados; os que têm média entre 4 e 4,5 | desfazer e refazer em uma lista de filmes para ver, com duas pilhas |
+
+: {tbl-colwidths="[17,24,29,30]"}
+
+Onde encontrar os dados:
+
+- **Municípios:** [população estimada, do IBGE](https://apisidra.ibge.gov.br/values/t/6579/n6/all/v/9324/p/last), em JSON. O primeiro item traz os nomes das colunas.
+- **Tempo e clima:** [dados históricos do INMET](https://portal.inmet.gov.br/dadoshistoricos). Escolha uma estação e junte as medidas por dia.
+- **Palavras:** um livro em domínio público, como [*Dom Casmurro*, no Projeto Gutenberg](https://www.gutenberg.org/ebooks/55752).
+- **Pronto atendimento:** o próprio grupo sorteia as chegadas e as durações. Use `random.seed`, para que o resultado se repita.
+- **Filmes:** [MovieLens, versão pequena](https://grouplens.org/datasets/movielens/latest/), em inglês. Leia as condições de uso e cite a fonte.
+
+::: {.callout-tip}
+## Duas dicas para a parte 2
+- **Ordene pares** `(valor, chave)`, como `(população, código)`. O `merge_sort` do livro funciona com eles sem mudanças, e a tabela hash da parte 1 devolve o resto do registro. Se o segundo item for um dicionário, um empate no valor causa erro.
+- **Cuidado com valores repetidos no quick sort.** Com muitos valores iguais, ele fica lento e pode causar `RecursionError`, como explica a [seção 3.3](../livro/3-3-quick-sort.qmd).
+:::
+
+## O que entregar
+
+Um único notebook (`.ipynb`), enviado pelo Moodle por um dos integrantes, com:
+
+1. nomes dos integrantes, tema, fonte dos dados e as perguntas do grupo;
+2. as quatro partes, com código, resultados e testes;
+3. para cada estrutura, um parágrafo com o motivo da escolha e o custo das operações;
+4. o que cada integrante fez, em uma linha por pessoa;
+5. as fontes consultadas, incluindo ferramentas de inteligência artificial e para que foram usadas.
+
+Antes de enviar, use **Ambiente de execução → Reiniciar e executar tudo** no Colab. O notebook precisa rodar do começo ao fim. Se ele lê um arquivo, envie o arquivo junto ou carregue os dados por um link.
+
+### Inteligência artificial
+
+Você pode usar essas ferramentas para tirar dúvidas e encontrar erros, desde que diga como usou. A regra é a mesma do código do livro: o grupo responde por tudo o que entrega, e cada integrante precisa saber explicar qualquer parte.
+
+## Apresentação
+
+Cada grupo tem **15 minutos**: 10 para apresentar e 5 para perguntas. Mostre o próprio notebook, já executado. Não é preciso fazer slides.
+
+- Todos os integrantes falam.
+- Mostrem o problema, uma consulta de cada parte e a comparação da parte 4.
+- Nas perguntas, escolho quem responde, e a pergunta pode ser sobre a parte de outro colega. Por exemplo: "o que muda aqui se a chave não existir?" ou "e se os dados já estivessem em ordem?".
+
+Vou divulgar a ordem dos grupos antes da semana das apresentações.
+
+## Critérios de avaliação
+
+O projeto vale 10 pontos: 8 do grupo e 2 individuais.
+
+| Critério | Pontos | Para receber todos os pontos |
+|---|:-:|---|
+| Estruturas e algoritmos | 3,0 | As partes 1, 2 e 3 funcionam (1 ponto cada), com as estruturas da disciplina adaptadas ao tema |
+| Escolhas e custo | 1,5 | Cada escolha é justificada pelo custo das operações que o problema exige, com a notação O correta |
+| Comparação | 1,5 | Há previsão, medida com pelo menos quatro tamanhos e uma conclusão que os números sustentam |
+| Testes | 1,0 | As partes 1, 2 e 3 são comparadas com um gabarito e testadas em casos extremos |
+| Notebook | 1,0 | Roda do começo ao fim, está bem organizado e cita as fontes |
+| Apresentação e respostas (individual) | 2,0 | A pessoa apresenta com clareza (1 ponto) e explica o código e as escolhas do grupo (1 ponto) |
+
+: {tbl-colwidths="[27,11,62]"}
+
+Em cada critério, um resultado incompleto recebe parte dos pontos:
+
+| Situação | Parte dos pontos |
+|---|:-:|
+| Atende a tudo | 100% |
+| Atende com falhas pequenas | 75% |
+| Atende em parte, ou com um erro importante | 50% |
+| Há só um começo | 25% |
+| Não foi feito | 0% |
+
+: {tbl-colwidths="[65,35]"}
+
+Uma previsão errada **não** tira pontos na comparação, desde que o grupo perceba a diferença e procure explicá-la.
+
+## Tempo previsto
+
+O projeto ocupa cerca de **5h30 de cada pessoa**, dentro das 3h20 semanais do [Estudo em casa](../estudo.qmd). A ordem das partes acompanha as aulas:
+
+| Semana | Período | O que fazer no projeto | Tempo |
+|:-:|---|---|:-:|
+| 13 | 15/11 a 21/11 | Formar o grupo, escolher o tema, abrir os dados e escrever as perguntas | 40 min |
+| 14 | 22/11 a 28/11 | Parte 2: ordenar e pesquisar um intervalo, com testes | 1h |
+| 15 | 29/11 a 05/12 | Parte 3: pilha, fila ou deque, com testes; planejar a comparação | 1h10 |
+| 16 | 06/12 a 12/12 | Parte 1: tabela hash, com testes; fazer a comparação e fechar o notebook | 1h |
+| 17 | 13/12 a 14/12 | Revisar o notebook e ensaiar a apresentação | 1h40 |
+
+: {tbl-colwidths="[11,20,55,14]"}
+
+A parte 1 fica por último porque as tabelas hash são o assunto das aulas 29 a 31. Dividam o trabalho, mas reservem um tempo para cada um explicar a sua parte aos outros.

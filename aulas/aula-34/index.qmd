@@ -9,11 +9,11 @@ Apresentação dos projetos.
 
 ## Materiais
 
-Em breve.
+- Enunciado e critérios de avaliação do [projeto final](../../projeto/index.qmd)
 
 ## Entregas
 
-As regras de entrega estão em definição na página do [projeto final](../../projeto/index.qmd).
+Notebook do [projeto final](../../projeto/index.qmd), enviado pelo Moodle até o início da aula. O prazo vale para todos os grupos, inclusive os que apresentam na aula 35.
 
 ## Estudo da semana
 

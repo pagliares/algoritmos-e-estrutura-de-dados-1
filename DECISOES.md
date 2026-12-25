@@ -203,8 +203,19 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - A `TabelaAberta` usa sondagem linear, marca de eliminação e limite de 2/3, o mesmo do `dict`. O redimensionamento da `TabelaEncadeada` fica como exercício.
 - A seção 6.2 termina com a comparação entre as estruturas do livro, que serve de base para a retrospectiva da aula 36.
 
+## 2026-12-25 · Proposta de projeto final
+
+**Em avaliação.** O enunciado está em `projeto/index.qmd`. O peso de 10% e as apresentações nas aulas 34 e 35 já estavam decididos. O resto é proposta:
+
+- Grupos de até 4 integrantes, como em Introdução à Ciência de Dados. Lançamento na aula 24, proposta sem nota na aula 26 e entrega única do notebook até o início da aula 34, para todos os grupos.
+- Quatro partes iguais para todos os temas: tabela hash, ordenação com pesquisa binária, pilha, fila ou deque, e uma comparação medida entre duas soluções. Há cinco temas sugeridos, e o grupo pode propor outro.
+- As estruturas são as do livro, adaptadas. As prontas do Python servem de gabarito nos testes.
+- São 8 pontos do grupo e 2 individuais, pela apresentação e pelas respostas. O uso de inteligência artificial é permitido, se for declarado.
+- Apresentações de 15 minutos, com o próprio notebook, sem slides. Cabem 6 grupos por aula, ou 12 no total.
+- O projeto ocupa 5h30 de cada pessoa, nas semanas 13 a 17, dentro das 3h20 semanais. Para abrir esse tempo, o Estudo da semana perdeu três atividades (comparar as duas pilhas, verificar parênteses e resolver um problema com deque). Outras duas ficaram mais curtas, e a implementação da tabela hash passou a ser feita no projeto.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
-- Enunciado do projeto final e semanas de preparação, que não podem ficar só na semana 17, a da Prova 2.
+- Enunciado do projeto final e semanas de preparação: proposta de 2026-12-25, à espera da revisão do professor.
 - Mapa de progresso, que existe no site de Introdução à Ciência de Dados e depende do item acima.
