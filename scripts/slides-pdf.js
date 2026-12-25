@@ -11,6 +11,9 @@ const { pathToFileURL } = require('node:url');
 
 const site = resolve(process.argv[2] ?? '_site');
 const aulasDir = join(site, 'aulas');
+// Endereço público do site, para os links do PDF.
+const endereco = readFileSync(join(__dirname, '..', '_quarto.yml'), 'utf8')
+  .match(/^\s*site-url:\s*"([^"]+?)\/?"/m)[1];
 // Todo .html de uma pasta de aula que seja uma apresentação reveal.js
 // (a página da aula e os notebooks não são).
 const decks = readdirSync(aulasDir, { withFileTypes: true })
@@ -66,6 +69,12 @@ for (const html of decks) {
       }
       return n;
     });
+    // Links relativos virariam caminhos do computador que gerou o PDF (file://).
+    await page.evaluate(({ local, publico }) => {
+      for (const a of document.querySelectorAll('.reveal a[href]')) {
+        if (a.href.startsWith(local)) a.href = publico + a.href.slice(local.length);
+      }
+    }, { local: pathToFileURL(site).href, publico: endereco });
     if (reduzidos) console.log(`  ${reduzidos} slide(s) reduzido(s) para caber na página`);
     await page.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true });
     console.log('PDF gerado:', pdf.replace(site + '/', ''));

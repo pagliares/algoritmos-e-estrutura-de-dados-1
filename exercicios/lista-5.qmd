@@ -1,0 +1,185 @@
+---
+title: "Lista 5 · Pilhas e filas"
+subtitle: "Capítulo 5 do livro · para fazer depois da aula 28"
+---
+
+Esta lista cobre as seções [5.1](../livro/5-1-pilhas.qmd) a [5.3](../livro/5-3-deques.qmd). Resolva antes os exercícios do fim de cada seção. Aqui, as ideias aparecem misturadas, como nas provas.
+
+## No papel
+
+### 1. Da pilha para a fila e de volta
+
+*Seções 5.1 e 5.2*
+
+Uma pilha recebe 1, 2, 3 e 4, nessa ordem. Depois, todos os elementos são desempilhados e enfileirados em uma fila vazia. Por fim, todos são desenfileirados e empilhados de novo na pilha.
+
+a. Qual é a ordem na fila, do primeiro ao último? E na pilha, no fim, do topo ao fundo?
+b. O que acontece com a ordem se a fila do meio for trocada por outra **pilha**?
+c. Quantas operações são feitas ao todo para n elementos, sem contar as n inserções iniciais? Qual é a ordem do custo?
+
+### 2. A fila dá a volta
+
+*Seção 5.2*
+
+Uma `FilaArray` começa vazia, com capacidade 5. Depois de **cada** linha, desenhe o array e anote `ini` e `tamanho`:
+
+1. enfileirar A, B, C e D;
+2. desenfileirar três vezes;
+3. enfileirar E, F, G e H;
+4. desenfileirar uma vez;
+5. enfileirar I e J, na versão que cresce quando enche.
+
+### 3. Da notação comum à pós-fixa
+
+*Seção 5.1*
+
+Escreva cada expressão na notação pós-fixa e calcule o valor, desenhando a pilha:
+
+a. `( 8 - 3 ) * ( 2 + 4 )`
+b. `10 - 4 - 3`
+c. `6 / ( 1 + 2 ) + 5`
+
+Depois faça o caminho contrário: escreva `2 3 1 - * 4 2 / +` na notação comum, com o mínimo de parênteses.
+
+### 4. Voltar e avançar
+
+*Seção 5.1*
+
+Um navegador usa duas pilhas, `voltar` e `avancar`, com as regras do `Editor`: visitar uma página nova esvazia a pilha `avancar`. Você visita A, B e C, volta duas vezes, visita D e volta uma vez.
+
+a. Depois de cada ação, escreva a página atual e o conteúdo das duas pilhas.
+b. Ainda é possível chegar à página C pelos botões?
+c. O navegador passa a guardar só as 50 últimas páginas em `voltar`. Que estrutura deve substituir a pilha?
+
+### 5. Qual estrutura?
+
+*Seção 5.3*
+
+Escolha entre pilha, fila, deque e lista dupla, e justifique:
+
+a. Um programa sai de um labirinto andando enquanto pode e, quando não há saída, desfaz os últimos passos.
+b. Uma lanchonete prepara os pedidos por ordem de chegada, e um cliente pode cancelar um pedido que ainda está no meio da espera.
+c. Um sensor manda uma leitura por segundo, e o painel mostra a média do último minuto.
+d. Um servidor recebe arquivos para converter e tem três programas iguais trabalhando ao mesmo tempo.
+
+## No computador
+
+Use as classes do livro. Escreva cada função e depois execute o bloco **Para conferir**. Se ele terminar sem erro, a função passou nesses casos. Acrescente outros seus.
+
+### 6. Onde está o erro?
+
+*Seção 5.1*
+
+A função `balanceado` só responde `True` ou `False`. Um editor de código precisa mostrar **onde** está o problema. Escreva `posicao_do_erro(texto)`, que devolve:
+
+- −1, se o texto está balanceado;
+- a posição do primeiro símbolo que fecha sem par ou com o par errado;
+- se todos os fechamentos estão certos, mas algo ficou aberto, a posição do símbolo aberto **mais recente** que não foi fechado.
+
+O que a pilha precisa guardar agora?
+
+```python
+# Para conferir
+assert posicao_do_erro("v[f(2)] = {1: (3, 4)}") == -1
+assert posicao_do_erro("") == -1
+assert posicao_do_erro("(a + b))") == 7
+assert posicao_do_erro("(a + b]") == 6
+assert posicao_do_erro("((a + b)") == 0
+assert posicao_do_erro("x = [1, (2") == 8
+```
+
+### 7. Pares que somem
+
+*Seção 5.1*
+
+Em um jogo, duas letras iguais e vizinhas desaparecem, e isso pode juntar outras duas. Em `abbaca`, some o `bb`, depois o `aa`, e sobra `ca`. Escreva `reduzir(texto)`, que devolve o que sobra, em O(n).
+
+```python
+# Para conferir
+assert reduzir("abbaca") == "ca"
+assert reduzir("abccba") == ""
+assert reduzir("aaa") == "a"
+assert reduzir("abc") == "abc"
+assert reduzir("") == ""
+```
+
+### 8. Atendimento com prioridade
+
+*Seção 5.2*
+
+Um posto tem duas filas: a prioritária e a comum. A cada duas pessoas da prioritária, chama uma da comum. Se uma das filas está vazia, chama da outra. Escreva `ordem_de_atendimento(prioritaria, comum)`, que esvazia as duas filas e devolve uma lista com a ordem das chamadas. Funciona com `FilaEncadeada` e com `FilaArray`? Por quê?
+
+Quando a prioritária está vazia e alguém da comum é chamado, a contagem de duas pessoas recomeça.
+
+```python
+# Para conferir
+def encher(classe, valores):
+    fila = classe()
+    for valor in valores:
+        fila.enfileirar(valor)
+    return fila
+
+for classe in [FilaEncadeada, FilaArray]:
+    p, c = encher(classe, ["P1", "P2", "P3"]), encher(classe, ["C1", "C2", "C3"])
+    assert ordem_de_atendimento(p, c) == ["P1", "P2", "C1", "P3", "C2", "C3"]
+    assert p.esta_vazia() and c.esta_vazia()
+    assert ordem_de_atendimento(p, encher(classe, ["C1"])) == ["C1"]
+    assert ordem_de_atendimento(encher(classe, ["P1", "P2", "P3"]), c) == ["P1", "P2", "P3"]
+```
+
+### 9. Inverter o começo da fila
+
+*Seções 5.1 e 5.2*
+
+Escreva `inverter_primeiros(fila, k)`, que inverte a ordem dos `k` primeiros elementos e deixa os outros como estavam. Use só os métodos da fila e **uma** pilha auxiliar. Suponha que `k` não passa do tamanho da fila.
+
+```python
+# Para conferir
+def esvaziar(fila):
+    valores = []
+    while not fila.esta_vazia():
+        valores.append(fila.desenfileirar())
+    return valores
+
+for k, esperado in [(3, [3, 2, 1, 4, 5]), (0, [1, 2, 3, 4, 5]), (5, [5, 4, 3, 2, 1])]:
+    fila = FilaEncadeada()
+    for valor in [1, 2, 3, 4, 5]:
+        fila.enfileirar(valor)
+    inverter_primeiros(fila, k)
+    assert esvaziar(fila) == esperado
+```
+
+## Desafios
+
+### 10. Quantos dias até esquentar?
+
+*Seção 5.1*
+
+Para cada dia, queremos saber quantos dias se passam até uma temperatura **maior**. Se ela não aparece, a resposta é 0. Escreva `dias_ate_esquentar(temperaturas)`, em O(n). Dica: percorra os dias com uma pilha que guarda as posições dos dias que ainda esperam resposta. Quais deles um dia quente resolve?
+
+```python
+# Para conferir
+assert dias_ate_esquentar([22, 24, 21, 19, 23, 26]) == [1, 4, 2, 1, 1, 0]
+assert dias_ate_esquentar([30, 25, 20]) == [0, 0, 0]
+assert dias_ate_esquentar([20, 20, 21]) == [2, 1, 0]
+assert dias_ate_esquentar([]) == []
+```
+
+Há um laço dentro de outro. Por que o custo não é O(n²)?
+
+### 11. O maior trecho estável
+
+*Seção 5.3*
+
+Uma câmara fria está estável enquanto a diferença entre a maior e a menor temperatura de um trecho não passa de um limite. Escreva `maior_trecho_estavel(temperaturas, limite)`, que devolve o tamanho do maior trecho de leituras **seguidas** que respeita o limite, em O(n).
+
+Comece por uma versão simples, que serve de gabarito. Na versão rápida, a janela não tem tamanho fixo: ela cresce pela direita e, quando passa do limite, diminui pela esquerda. Use dois deques, um para os candidatos a máximo e outro para os candidatos a mínimo.
+
+```python
+# Para conferir
+assert maior_trecho_estavel([8, 2, 4, 7], 4) == 2
+assert maior_trecho_estavel([10, 1, 2, 4, 7, 2], 5) == 4
+assert maior_trecho_estavel([4, 2, 2, 2, 4, 4, 2, 2], 0) == 3
+assert maior_trecho_estavel([5], 0) == 1
+assert maior_trecho_estavel([], 3) == 0
+```

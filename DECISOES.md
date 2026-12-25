@@ -223,6 +223,14 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - As dez estrelas, uma a cada 10% das atividades, formam uma lista encadeada, de `inicio` a `None`.
 - O PDF é gerado a cada publicação por `scripts/mapa-progresso-pdf.js`, a partir das páginas das aulas e do cronograma. Se o projeto final mudar na revisão, o mapa muda junto. A data nas folhas é a da última mudança no planejamento.
 
+## 2026-12-25 · Listas de exercícios por capítulo
+
+**Em avaliação.** São seis listas, uma por capítulo do livro, em `exercicios/`, com 11 ou 12 exercícios cada. Não valem nota e são opcionais: não entram nas 3h20 do Estudo da semana.
+
+- Complementam os exercícios do fim de cada seção, sem repeti-los. Cada lista tem uma parte no papel, uma no computador e desafios, e mistura as seções do capítulo, como nas provas.
+- Os exercícios de programação trazem um bloco **Para conferir**, com testes, e usam as classes e os métodos do livro. Se um nome mudar no livro, as listas precisam mudar junto.
+- As listas não trazem respostas. **Decidido:** o gabarito fica só com o professor, fora do site e do repositório.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
