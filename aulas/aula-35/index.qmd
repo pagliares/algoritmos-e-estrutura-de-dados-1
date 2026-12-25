@@ -13,11 +13,11 @@ Apresentação dos projetos.
 
 ## Materiais
 
-Em breve.
+- Enunciado e critérios de avaliação do [projeto final](../../projeto/index.qmd)
 
 ## Entregas
 
-As regras de entrega estão em definição na página do [projeto final](../../projeto/index.qmd).
+Nesta aula não há nada para me entregar: o prazo do notebook do [projeto final](../../projeto/index.qmd) é o início da aula 34.
 
 ## Estudo da semana
 

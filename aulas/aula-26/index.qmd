@@ -15,7 +15,7 @@ Parênteses balanceados; desfazer e refazer; avaliação de expressões.
 
 ## Entregas
 
-Nesta aula não há nada para me entregar.
+Proposta do [projeto final](../../projeto/index.qmd): integrantes, tema e perguntas do grupo. Não vale nota.
 
 ## Estudo da semana
 

@@ -24,7 +24,7 @@ Nesta aula não há nada para me entregar.
 | Atividade | Tempo |
 |---|:-:|
 | Ler a [seção 6.2](../../livro/6-2-colisoes.qmd) do livro | 1h |
-| Implementar uma tabela hash com encadeamento | 1h |
+| Fazer a parte 1 do [projeto final](../../projeto/index.qmd), com a tabela hash, e a comparação da parte 4 | 1h |
 | Refazer, sem consulta, a eliminação em lista encadeada e a fila circular | 40 min |
 | Fazer um resumo de uma página com o custo das operações de cada estrutura | 40 min |
 | **Total** | **3h20** |

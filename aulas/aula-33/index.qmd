@@ -17,6 +17,13 @@ Prova 2.
 
 ## Estudo da semana
 
-**Semana 17** · Seg 13/12 a Dom 19/12 · aulas 33 a 36
+**Semana 17** · Seg 13/12 a Dom 19/12 · aulas 33 a 36 · total: **3h20**
 
-É a semana da Prova 2 e das apresentações do projeto final. O plano desta semana sai junto com o enunciado do [projeto final](../../projeto/index.qmd).
+| Atividade | Tempo |
+|---|:-:|
+| Até terça: revisar o notebook do [projeto final](../../projeto/index.qmd) com o grupo e ensaiar a apresentação | 1h40 |
+| Fazer um resumo de uma página: qual estrutura usar em cada situação, para a retrospectiva da aula 36 | 1h |
+| Refazer, sem consulta, as operações que deram mais trabalho no semestre | 40 min |
+| **Total** | **3h20** |
+
+A regra do estudo em casa está na página [Estudo em casa](../../estudo.qmd).
