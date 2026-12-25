@@ -220,7 +220,7 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 - Complementam os exercícios do fim de cada seção, sem repeti-los. Cada lista tem uma parte no papel, uma no computador e desafios, e mistura as seções do capítulo, como nas provas.
 - Os exercícios de programação trazem um bloco **Para conferir**, com testes, e usam as classes e os métodos do livro. Se um nome mudar no livro, as listas precisam mudar junto.
-- As listas não trazem respostas. **Pendente:** o professor decide se haverá gabarito e onde ele ficará.
+- As listas não trazem respostas. **Decidido:** o gabarito fica só com o professor, fora do site e do repositório.
 
 ## 2026-12-23 · Pendências
 
