@@ -14,6 +14,14 @@ Os tempos são estimativas. Se uma atividade levar muito mais do que o previsto,
 
 A semana de estudo começa na segunda, com a primeira aula, e vai até o domingo. O semestre tem 17 semanas com aula. As semanas de 6/9, 11/10 e 1/11 não têm aula na segunda nem na terça, por causa dos feriados e recessos, e servem para pôr o estudo em dia.
 
+## Mapa de progresso
+
+Preparei um mapa para você acompanhar o seu estudo no papel, com as atividades das 17 semanas, as provas e as datas do projeto final. Imprima as duas folhas, fixe-as perto de onde você estuda e marque um X em cada atividade concluída. A cada 10% do caminho, pinte uma estrela da constelação.
+
+[Baixar o mapa de progresso em PDF](mapa-de-progresso.pdf){.btn .btn-primary .botao-livro download="aed1-mapa-de-progresso.pdf"}
+
+O mapa acompanha as mudanças no planejamento e traz a data da última atualização no alto das folhas.
+
 ## Semana a semana
 
 | Semana | Período | Aulas | Foco das 3h20 | Onde está o Estudo da semana |

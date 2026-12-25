@@ -32,6 +32,7 @@ Estruturas de dados lineares: listas, pilhas, filas; algoritmos afins a estrutur
 | Programa de ensino | [Baixar em PDF](programa-de-ensino.pdf) |
 | Avaliação | Duas provas (45% cada) e projeto final (10%) ([detalhes](avaliacao.qmd)) |
 | Estudo em casa | No mínimo 3h20 por semana, o mesmo tempo das aulas ([detalhes](estudo.qmd)) |
+| Mapa de progresso | [Baixar em PDF](mapa-de-progresso.pdf){download="aed1-mapa-de-progresso.pdf"}, para imprimir e marcar as atividades concluídas |
 
 ## Por onde começar
 

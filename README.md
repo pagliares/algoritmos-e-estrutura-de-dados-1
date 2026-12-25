@@ -34,7 +34,7 @@ aulas/aula-NN/
 exercicios/               página dos exercícios (sem nota)
 projeto/                  enunciado do projeto final
 recursos/                 estilos do site e dos slides, capa e fundos
-scripts/                  geração da capa, dos fundos, das figuras do livro, dos slides em PDF e do livro em PDF
+scripts/                  geração da capa, dos fundos, das figuras do livro, dos slides em PDF, do mapa de progresso e do livro em PDF
 DECISOES.md               registro das decisões de planejamento da disciplina
 .github/workflows/        publicação automática do site
 ```
@@ -144,6 +144,21 @@ Salve como `aulas/aula-NN/notebook.ipynb`, com o botão do Colab na primeira cé
 ### Estudo da semana
 
 A página da última aula de cada semana traz a seção `## Estudo da semana`, com atividades que somam 3h20. Ao mudar uma delas, confira também a tabela de [estudo.qmd](estudo.qmd).
+
+### Mapa de progresso
+
+Na publicação, o GitHub Actions gera `mapa-de-progresso.pdf` na raiz do site: duas folhas A4 em paisagem, com uma caixa para cada atividade do Estudo da semana e uma estrela a cada 10% do total. Não é preciso editar o mapa:
+
+- as atividades vêm das tabelas **Estudo da semana** das páginas das aulas, menos a linha "Anotar as dúvidas";
+- as semanas vêm da tabela de `estudo.qmd`;
+- as provas e as datas do projeto final vêm de `_cronograma_tabela.md`.
+
+Para gerar no seu computador:
+
+```
+npm install --no-save playwright && npx playwright install chromium
+node scripts/mapa-progresso-pdf.js mapa.pdf
+```
 
 ### Pré-visualizar o site
 
