@@ -240,7 +240,19 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Na aula 36, a retrospectiva vai das 19h às 19h35, e o Instrumento de Recuperação de Aprendizagem, das 19h40 às 20h40. A divisão do tempo é uma proposta.
 - O slide sobre o que vem depois fala de assuntos, sem citar disciplinas do curso, porque o projeto pedagógico não foi encontrado no site da universidade.
 
+## 2026-12-26 · Projeto final confirmado
+
+**Decidido.** O professor confirmou a proposta de projeto final. Substitui a situação "em avaliação" da entrada "Proposta de projeto final".
+
+## 2026-12-26 · Atraso e falta no projeto final
+
+**Em avaliação.** Regras sugeridas a pedido do professor (atraso) e por iniciativa da proposta (falta), para ele conferir:
+
+- Notebook entregue com até 24 horas de atraso perde 2 dos 8 pontos do grupo. Depois de 15/12 às 19h, não é aceito. O atraso não muda o dia da apresentação.
+- A falta à apresentação afeta só os 2 pontos individuais de quem faltou. Com justificativa, a pessoa responde às perguntas na aula 35 ou antes do início da aula 36. Sem justificativa, fica com zero nesses pontos.
+- Os prazos são curtos porque a nota do projeto entra no cálculo de quem faz a recuperação, na aula 36.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
-- Enunciado do projeto final e semanas de preparação: proposta de 2026-12-25, à espera da revisão do professor.
+- Regras de atraso e de falta do projeto final: à espera da revisão do professor.
