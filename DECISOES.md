@@ -240,6 +240,12 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Na aula 36, a retrospectiva vai das 19h às 19h35, e o Instrumento de Recuperação de Aprendizagem, das 19h40 às 20h40. A divisão do tempo é uma proposta.
 - O slide sobre o que vem depois fala de assuntos, sem citar disciplinas do curso, porque o projeto pedagógico não foi encontrado no site da universidade.
 
+## 2026-12-26 · Duração da recuperação na aula 36
+
+**Decidido.** O Instrumento de Recuperação de Aprendizagem dura 80 minutos. Substitui a duração proposta na entrada "Slides das revisões e da retrospectiva".
+
+- **Em avaliação:** a prova vai das 19h20 às 20h40, e a retrospectiva fica com os 20 minutos iniciais. Os slides que não cabem nesse tempo ficam no fim, para rever em casa.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

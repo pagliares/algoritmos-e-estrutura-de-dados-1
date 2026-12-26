@@ -17,7 +17,7 @@ Os [exercícios](exercicios/index.qmd) não valem nota: servem para praticar e p
 ## Prova Especial e recuperação
 
 - **Prova Especial:** prevista para Qua 15/12.
-- **Instrumento de Recuperação de Aprendizagem:** previsto para a [aula 36](aulas/aula-36/index.qmd), Qui 16/12 · 19h. Quem não obtiver nota mínima 6,0 tem direito a ele. A prova cobre todo o conteúdo do semestre, e a nota final é a maior entre a nota do semestre e a média simples entre a nota do semestre e a nota da recuperação.
+- **Instrumento de Recuperação de Aprendizagem:** previsto para a [aula 36](aulas/aula-36/index.qmd), Qui 16/12, das 19h20 às 20h40. Quem não obtiver nota mínima 6,0 tem direito a ele. A prova cobre todo o conteúdo do semestre, e a nota final é a maior entre a nota do semestre e a média simples entre a nota do semestre e a nota da recuperação.
 
 As datas podem mudar, em comum acordo com a turma. As regras também estão no [programa de ensino](programa-de-ensino.pdf).
 
