@@ -1,0 +1,179 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 36 · Retrospectiva"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Retrospectiva {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 36
+:::
+
+::: {.secao-livro}
+Livro · capítulos 1 a 6
+:::
+
+## A aula de hoje
+
+| Horário | O que acontece | Para quem |
+|:-:|---|---|
+| 19h às 19h35 | Retrospectiva do semestre | Toda a turma |
+| 19h35 às 19h40 | Preparação da sala | |
+| 19h40 às 20h40 | Instrumento de Recuperação de Aprendizagem | Quem não obteve nota mínima 6,0 |
+
+Tenha à mão o seu resumo de uma página: qual estrutura usar em cada situação.
+
+::: {.notes}
+A divisão do tempo é uma proposta. Sugestão para os 35 min: a portaria e as ideias, 10 min; tabelas e perguntas, 8 min; situações em dupla, 10 min; próximos passos e encerramento, 7 min.
+:::
+
+## A portaria, de novo
+
+> Este ingresso já foi usado?
+
+![](../../livro/figuras/1-1-portaria.svg){fig-alt="Uma lista com os ingressos 4, 1 e 6 e uma lista de oito marcas, com True nas posições 1, 4 e 6." width="62%" fig-align="center"}
+
+Na aula 2, tínhamos duas soluções. Quantas você conhece agora?
+
+::: {.notes}
+Deixe a turma lembrar as soluções antes de avançar.
+:::
+
+## O mesmo problema, quatro estruturas
+
+| Estrutura | Conferir um ingresso | Registrar a entrada | Limite |
+|---|:-:|:-:|---|
+| Lista de usados | O(n) | O(1) amortizado | Fica lenta com o público |
+| Lista de marcas | O(1) | O(1) | Só números inteiros pequenos |
+| Array ordenado | O(log n) | O(n) | Cada entrada desloca elementos |
+| Tabela hash | O(1) em média | O(1) em média, amortizado | Não mantém a ordem crescente |
+
+O ingresso `"VGA-81X"`, da aula 2, só não serve em uma delas. Qual?
+
+## As seis unidades em uma frase
+
+| Unidade | O que ficou |
+|---|---|
+| 1. Complexidade, arrays e memória | O custo depende de como os dados estão na memória |
+| 2. Recursão e pesquisa | Dados em ordem deixam descartar metade a cada passo |
+| 3. Ordenação | Dividir e juntar custa n log n, e não n² |
+| 4. Listas encadeadas | Mudar referências evita deslocar elementos |
+| 5. Pilhas e filas | Limitar as operações deixa claro quem sai primeiro |
+| 6. Tabelas hash | A própria chave diz onde procurar |
+
+Que frase você escreveria no lugar de uma destas?
+
+## Quatro ideias que sempre voltaram
+
+- **Trocar memória por tempo:** a lista de marcas, o vetor auxiliar do merge sort, a tabela hash.
+- **Dividir ao meio:** a pesquisa binária, a potência, o merge sort.
+- **Pagar caro, mas raramente:** o array dinâmico, a fila circular que cresce, a tabela que se redimensiona.
+- **Testar os extremos:** vazio, um elemento, cheio, repetido, ausente.
+
+Elas valem também para estruturas que você ainda não conhece.
+
+## Quanto custa cada estrutura
+
+| Estrutura | Pesquisar | Inserir | Eliminar | Em ordem crescente? |
+|---|:-:|:-:|:-:|:-:|
+| Array fora de ordem | O(n) | O(1) amortizado, no fim | O(n) | não |
+| Array ordenado | O(log n) | O(n) | O(n) | sim |
+| Lista encadeada | O(n) | O(1) nas pontas | O(n) | não |
+| Tabela hash | O(1) em média | O(1) em média, amortizado | O(1) em média | não |
+
+E as pilhas, as filas e os deques? Neles, inserir e eliminar nas pontas custa O(1). A pergunta é outra: **quem sai primeiro?**
+
+## Qual estrutura usar?
+
+| O que o problema pede | Estrutura |
+|---|---|
+| Encontrar pela chave; saber se já apareceu | tabela hash |
+| Intervalos, ou o maior e o menor, com poucas mudanças | array ordenado |
+| Acesso pela posição | array |
+| O mais recente primeiro | pilha |
+| O mais antigo primeiro | fila |
+| As duas pontas, ou só os últimos k | deque |
+| Eliminar do meio um nó já localizado | lista dupla |
+
+Com poucos dados, qualquer uma serve. Escolha a mais simples.
+
+## Compare com o seu resumo
+
+**Em duplas, 6 minutos:** o que vocês usariam, e por quê?
+
+1. Conferir se cada placa que entra é de um mensalista.
+2. Desmontar um móvel, com os passos ao contrário.
+3. Consultar, muitas vezes, quem tirou entre 5 e 6 em uma turma já encerrada.
+4. Ir para a música anterior ou a próxima e tirar da lista a que está tocando.
+5. Digitalizar documentos na ordem em que chegam.
+6. Achar o maior preço de um arquivo que será lido uma única vez.
+
+::: {.notes}
+Peça a duas ou três duplas que defendam escolhas diferentes para a mesma situação. O critério é a justificativa pelo custo. No item 6, pergunte se é mesmo preciso guardar os dados.
+:::
+
+## Em Python, no dia a dia
+
+| Você construiu | No trabalho, use |
+|---|---|
+| Array dinâmico e pilha | `list` |
+| Fila e deque | `collections.deque` |
+| Tabela hash | `dict` e `set` |
+| Merge sort e insertion sort | `sorted` e `sort`, com `key` |
+| Pesquisa binária | `bisect` |
+
+Para que construir, se já existe? Para saber **qual** usar, prever **quanto** vai custar e entender o que deu errado quando o programa ficar lento.
+
+## O que vem depois
+
+- **Árvores:** dados em ordem, com pesquisa, inserção e eliminação em O(log n). São nós com mais de um próximo.
+- **Filas de prioridade:** sai primeiro o mais urgente, e não o mais antigo.
+- **Grafos:** redes de pessoas, cidades e páginas. Visitá-las usa pilhas e filas.
+- **Bancos de dados:** os índices usam árvores e tabelas hash.
+- **Análise de dados:** agrupar e juntar tabelas grandes depende de hash e de ordenação.
+
+::: {.notes}
+Aqui cabe dizer em quais disciplinas do curso cada assunto aparece.
+:::
+
+## Para não esquecer
+
+- Refaça uma estrutura por mês, sem consulta, com os testes.
+- Escolha um desafio das [listas de exercícios](../../exercicios/index.qmd) que você pulou.
+- Guarde o notebook do projeto final: ele mostra o que você sabe fazer.
+- O [livro](../../livro/index.qmd) continua no site. Achou um erro? Me avise.
+
+**Antes de sair:** o que mais ajudou você neste semestre? O que eu deveria mudar?
+
+Obrigado pela companhia!
+
+## Recuperação
+
+**Instrumento de Recuperação de Aprendizagem**, das 19h40 às 20h40, para quem não obteve nota mínima 6,0. Cobre todo o conteúdo do semestre.
+
+A nota final é a **maior** entre a nota do semestre e a média simples das duas notas:
+
+| Nota do semestre | Nota da recuperação | Média | Nota final |
+|:-:|:-:|:-:|:-:|
+| 5,0 | 8,0 | 6,5 | **6,5** |
+| 5,0 | 4,0 | 4,5 | **5,0** |
+
+Fazer a prova nunca diminui a sua nota. As regras estão em [Avaliação](../../avaliacao.qmd).
+
+::: {.notes}
+Quem não vai fazer a recuperação pode sair. Deixe este slide na tela enquanto a sala se organiza.
+:::

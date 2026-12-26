@@ -1,0 +1,205 @@
+---
+title: "Algoritmos e Estruturas de Dados I"
+subtitle: "Bacharelado em Ciência de Dados · 2027/02"
+pagetitle: "Aula 32 · Revisão para a Prova 2"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-listas.svg
+  data-background-size: cover
+  data-background-color: "#06231f"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site da disciplina](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Revisão para a Prova 2 {.titulo-aula background-color="#06231f"}
+
+::: {.aula-numero}
+Aula 32
+:::
+
+::: {.secao-livro}
+Livro · capítulos 4 a 6
+:::
+
+## Roteiro da aula
+
+- Aquecimento: verdadeiro ou falso
+- Listas encadeadas: questões 1 e 2
+- Pilhas e filas: questões 3 a 5
+- Tabelas hash: questões 6 a 8
+- Juntando tudo: questão 9
+- Dúvidas e como estudar até a prova
+
+Resolva no papel, sem executar nada. Desenhe os nós, as filas e as tabelas.
+
+::: {.notes}
+Sugestão de tempo: aquecimento, 10 min; unidade 4, 20 min; unidade 5, 25 min; unidade 6, 25 min; questão 9, 10 min; dúvidas e encerramento, 10 min. Se o tempo apertar, deixe a questão 4 ou a 8 para casa.
+:::
+
+## O que revisar
+
+| Unidade | Você precisa conseguir | Livro |
+|---|---|:-:|
+| 4. Listas encadeadas | Desenhar os nós; mudar as referências na ordem certa; tratar os casos especiais | [4.1](../../livro/4-1-classes-objetos-e-nos.qmd) a [4.3](../../livro/4-3-listas-duplas-e-circulares.qmd) |
+| 5. Pilhas e filas | Simular as operações; fazer a conta do array circular; escolher entre pilha, fila e deque | [5.1](../../livro/5-1-pilhas.qmd) a [5.3](../../livro/5-3-deques.qmd) |
+| 6. Tabelas hash | Calcular posições; tratar colisões das duas formas; explicar o fator de carga | [6.1](../../livro/6-1-tabelas-hash.qmd) e [6.2](../../livro/6-2-colisoes.qmd) |
+
+A notação O e as referências, do capítulo 1, continuam valendo aqui.
+
+## Aquecimento: verdadeiro ou falso?
+
+Justifique cada resposta em uma frase.
+
+1. Pesquisar em uma lista duplamente encadeada custa menos que em uma simples, porque dá para andar nos dois sentidos.
+2. Em uma pilha, `empilhar` custa O(1) com array e com lista encadeada.
+3. No array circular, o primeiro da fila está sempre na posição 0.
+4. Se duas chaves têm o mesmo hash, elas são iguais.
+5. Se duas chaves são iguais, elas têm o mesmo hash.
+6. Uma tabela hash bem feita pesquisa em O(1) mesmo no pior caso.
+
+::: {.notes}
+Os itens 4 e 5 parecem o mesmo e não são. Vale pedir um exemplo para cada um.
+:::
+
+## Questão 1 · Um método misterioso {.codigo-compacto}
+
+```python
+class ListaEncadeada:
+    # ... os métodos do livro
+
+    def misterio(self):
+        atual = self.inicio
+        while atual is not None and atual.proximo is not None:
+            atual.proximo = atual.proximo.proximo
+            atual = atual.proximo
+```
+
+a. Como fica a lista 7 → 2 → 9 → 4 → 5? E a lista 7 → 2 → 9 → 4?
+b. O que o método faz? Qual é o custo?
+c. Quais atributos ele esquece de atualizar? Em qual das duas listas?
+d. Sem a primeira condição do `while`, o que ocorre na lista vazia?
+
+## Questão 2 · Trocar os dois primeiros
+
+Escreva, na `ListaEncadeada`, o método `trocar_primeiros()`, que troca de lugar os dois primeiros **nós**, sem mudar os dados e sem criar nós. A lista 7 → 2 → 9 vira 2 → 7 → 9.
+
+a. Desenhe as setas antes e depois. Quais referências mudam?
+b. Em que ordem elas devem mudar?
+c. Trate os casos especiais: lista vazia, com um nó e com **dois** nós.
+d. Qual é o custo? Ele depende do tamanho da lista?
+
+::: {.notes}
+Peça o desenho antes do código. O caso de dois nós é o que mais se esquece: vale perguntar quem é o último nó depois da troca.
+:::
+
+## Questão 3 · Pilha e fila juntas
+
+```python
+pilha, fila = PilhaArray(), FilaEncadeada()
+for valor in [4, 7, 1, 8, 3]:
+    if pilha.esta_vazia() or valor > pilha.topo():
+        pilha.empilhar(valor)
+    else:
+        fila.enfileirar(pilha.desempilhar())
+while not pilha.esta_vazia():
+    fila.enfileirar(pilha.desempilhar())
+while not fila.esta_vazia():
+    print(fila.desenfileirar())
+```
+
+a. Desenhe a pilha e a fila depois de cada volta do `for`.
+b. O que o programa imprime? Quais valores se perderam?
+c. O que mudaria com uma `PilhaEncadeada` e uma `FilaArray`?
+
+## Questão 4 · A fila por dentro
+
+Uma `FilaArray` que não cresce está assim, com `ini` igual a 4 e `tamanho` igual a 4:
+
+| Posição | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Elemento | C | D | `None` | `None` | A | B |
+
+a. Qual é a ordem da fila, do primeiro ao último?
+b. Em que posição entra o próximo? Mostre a conta.
+c. Partindo da figura, saem dois e entram E, F e G. Desenhe o array e diga quanto valem `ini` e `tamanho`.
+d. Para crescer, um colega só acrescentou seis posições livres no fim do array da figura. O que dá errado?
+
+## Questão 5 · A caixa do meio
+
+Um depósito guarda caixas empilhadas. Para retirar uma caixa do meio, é preciso tirar as de cima e depois devolvê-las na mesma ordem.
+
+Escreva `retirar(pilha, codigo)`, que elimina a caixa mais próxima do topo com esse código e devolve `True`, ou devolve `False` se ela não existe. Use só os métodos da pilha e **uma** pilha auxiliar.
+
+a. No fim, as outras caixas precisam estar na ordem original. Por que uma segunda pilha resolve isso, e uma fila não?
+b. Qual é o custo no melhor e no pior caso?
+
+## Questão 6 · Quem chegou primeiro?
+
+Sondagem linear, 7 posições, com `chave % 7`. Não houve eliminações nem redimensionamento:
+
+| Posição | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Chave | 14 | 21 | 8 | | | 5 | |
+
+a. Quais chaves estão fora da posição que o hash indica?
+b. Em que ordem entraram 14, 21 e 8? E o 5, dá para saber?
+c. Quantas posições são olhadas para descobrir que o 15 não está?
+d. Elimine o 21, deixando a marca, e insira o 28. Onde ele fica? Por que a pesquisa do 28 não pode parar na marca?
+
+## Questão 7 · Tabela de tamanho fixo
+
+Uma `TabelaEncadeada` tem 100 posições e nunca muda de tamanho. A função hash espalha bem as chaves.
+
+| n | Fator de carga | Nós visitados, em média, se a chave está ausente |
+|--:|:-:|:-:|
+| 50 | | |
+| 1000 | | |
+| 100 000 | | |
+
+a. Complete a tabela.
+b. Com o tamanho fixo, qual é a ordem do custo da pesquisa?
+c. O que fazer para que seja O(1), em média? Quanto isso custa em cada inserção?
+d. E se todas as chaves tivessem o mesmo hash?
+
+## Questão 8 · A mesma compra
+
+Duas listas trazem os códigos dos itens de dois carrinhos. Escreva `mesma_compra(a, b)`, que diz se os carrinhos têm os mesmos itens, nas mesmas quantidades, em qualquer ordem:
+
+- `[5, 3, 5]` e `[3, 5, 5]`: `True`
+- `[5, 3, 5]` e `[3, 3, 5]`: `False`
+
+a. Escreva uma versão O(n), em média, com um `dict`.
+b. Por que comparar `set(a)` com `set(b)` não basta?
+c. Compare com `sorted(a) == sorted(b)`: tempo, memória e o que cada uma exige dos itens.
+
+## Questão 9 · O sistema da biblioteca
+
+Escolha uma estrutura para cada parte e dê o custo da operação principal:
+
+a. Encontrar um livro pelo ISBN.
+b. Guardar os leitores que esperam por um livro, por ordem de pedido. Cada livro tem a sua espera.
+c. Mostrar os 20 últimos livros consultados.
+d. Imprimir, uma vez por semestre, todos os títulos em ordem alfabética.
+
+Como a parte **a** e a parte **b** se encaixam no mesmo programa?
+
+::: {.notes}
+Boa questão para o quadro, com a turma inteira. A pergunta final mostra que uma estrutura pode guardar outra.
+:::
+
+## Até a prova
+
+- **Dúvidas:** qual questão você ainda não saberia resolver sozinho?
+- **Refaça sem consulta:** a eliminação em lista encadeada e a fila circular.
+- **Uma página de resumo:** o custo das operações de cada estrutura.
+- **Para praticar mais:** as listas [4](../../exercicios/lista-4.qmd), [5](../../exercicios/lista-5.qmd) e [6](../../exercicios/lista-6.qmd).
+
+A **Prova 2** é na segunda, 13/12, às 21h, sobre as aulas 21 a 31. No dia seguinte, às 19h, vence a entrega do [projeto final](../../projeto/index.qmd): deixe o notebook pronto antes.
+
+**Para estudar:** o [Estudo da semana](../aula-31/index.qmd#estudo-da-semana).

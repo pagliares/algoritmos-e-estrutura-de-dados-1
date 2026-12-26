@@ -11,11 +11,14 @@ Reposição de terça-feira, conforme o calendário acadêmico. O horário é o 
 
 Revisão do semestre; qual estrutura usar em cada situação; próximos passos no curso.
 
-Nesta aula também aplico o Instrumento de Recuperação de Aprendizagem, para quem não obteve nota mínima 6,0 (ver [Avaliação](../../avaliacao.qmd)).
+A retrospectiva é das 19h às 19h35, para toda a turma. Traga o seu resumo de uma página, do [Estudo da semana 17](../aula-33/index.qmd#estudo-da-semana).
+
+Das 19h40 às 20h40, aplico o Instrumento de Recuperação de Aprendizagem, para quem não obteve nota mínima 6,0 (ver [Avaliação](../../avaliacao.qmd)).
 
 ## Materiais
 
-Em breve.
+- Livro: comparação das estruturas, no fim da [seção 6.2](../../livro/6-2-colisoes.qmd#sec-qual-estrutura-final), e escolha entre pilha, fila e deque, no fim da [seção 5.3](../../livro/5-3-deques.qmd#sec-qual-estrutura)
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-36-slides.pdf"}
 
 ## Entregas
 
