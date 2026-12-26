@@ -3,10 +3,6 @@ title: "Projeto final"
 subtitle: "Resolver um problema com as estruturas de dados da disciplina · 10% da nota"
 ---
 
-::: {.callout-note}
-Rascunho do enunciado. Pode mudar até o lançamento, na aula 24.
-:::
-
 ## Objetivo
 
 Em grupos de **até 4 integrantes**, escolher um conjunto de dados, responder a perguntas sobre ele com as estruturas e os algoritmos que você implementou na disciplina e mostrar, com medidas, por que as escolhas do grupo são boas.
@@ -166,6 +162,28 @@ Em cada critério, um resultado incompleto recebe parte dos pontos:
 : {tbl-colwidths="[65,35]"}
 
 Uma previsão errada **não** tira pontos na comparação, desde que o grupo perceba a diferença e procure explicá-la.
+
+## Atraso e falta
+
+As notas precisam ficar prontas antes da recuperação, na [aula 36](../aulas/aula-36/index.qmd), Qui 16/12. Por isso os prazos são curtos.
+
+**Entrega do notebook**
+
+| Quando o notebook chega | O que acontece |
+|---|---|
+| Até Ter 14/12 às 19h | No prazo, sem desconto |
+| Depois disso, até Qua 15/12 às 19h | Desconto de 2 pontos na parte do grupo |
+| Depois de Qua 15/12 às 19h | Não aceito: a parte do grupo, de 8 pontos, fica com zero |
+
+: {tbl-colwidths="[42,58]"}
+
+O atraso não muda o dia da apresentação. O grupo apresenta no dia marcado, com o que tiver pronto.
+
+**Falta à apresentação**
+
+- A falta afeta só os 2 pontos individuais de quem faltou. O grupo apresenta sem a pessoa e não perde pontos por isso.
+- Quem tiver um motivo justificado me avisa assim que puder, de preferência antes da aula, e responde às perguntas em outro momento: na aula 35, se faltou à aula 34, ou em horário combinado comigo, antes do início da aula 36, se faltou à aula 35.
+- Sem justificativa, os 2 pontos individuais ficam com zero.
 
 ## Tempo previsto
 

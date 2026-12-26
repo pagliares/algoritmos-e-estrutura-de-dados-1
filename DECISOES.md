@@ -214,6 +214,18 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 - Apresentações de 15 minutos, com o próprio notebook, sem slides. Cabem 6 grupos por aula, ou 12 no total.
 - O projeto ocupa 5h30 de cada pessoa, nas semanas 13 a 17, dentro das 3h20 semanais. Para abrir esse tempo, o Estudo da semana perdeu três atividades (comparar as duas pilhas, verificar parênteses e resolver um problema com deque). Outras duas ficaram mais curtas, e a implementação da tabela hash passou a ser feita no projeto.
 
+## 2026-12-26 · Projeto final confirmado
+
+**Decidido.** O professor confirmou a proposta de projeto final. Substitui a situação "em avaliação" da entrada "Proposta de projeto final".
+
+## 2026-12-26 · Atraso e falta no projeto final
+
+**Em avaliação.** Regras sugeridas a pedido do professor (atraso) e por iniciativa da proposta (falta), para ele conferir:
+
+- Notebook entregue com até 24 horas de atraso perde 2 dos 8 pontos do grupo. Depois de 15/12 às 19h, não é aceito. O atraso não muda o dia da apresentação.
+- A falta à apresentação afeta só os 2 pontos individuais de quem faltou. Com justificativa, a pessoa responde às perguntas na aula 35 ou antes do início da aula 36. Sem justificativa, fica com zero nesses pontos.
+- Os prazos são curtos porque a nota do projeto entra no cálculo de quem faz a recuperação, na aula 36.
+
 ## 2026-12-25 · Mapa de progresso para imprimir
 
 **Em avaliação.** O site ganha um mapa de progresso em PDF, como o de Introdução à Ciência de Dados: duas folhas A4 para o aluno imprimir e marcar com um X cada atividade concluída. O link está nas páginas Estudo em casa e Início.
@@ -243,4 +255,4 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.
-- Enunciado do projeto final e semanas de preparação: proposta de 2026-12-25, à espera da revisão do professor.
+- Regras de atraso e de falta do projeto final: à espera da revisão do professor.
