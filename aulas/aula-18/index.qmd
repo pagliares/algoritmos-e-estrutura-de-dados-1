@@ -11,7 +11,7 @@ Comparação dos algoritmos vistos; `sorted` e `sort` do Python; ordenar por uma
 
 - Livro: [seção 3.4, Ordenação na prática](../../livro/3-4-ordenacao-na-pratica.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-18-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-18/notebook.ipynb)
 
 ## Entregas
 

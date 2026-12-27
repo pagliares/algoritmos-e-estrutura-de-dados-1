@@ -11,7 +11,7 @@ O último a entrar é o primeiro a sair; implementação com array e com lista e
 
 - Livro: [seção 5.1, Pilhas](../../livro/5-1-pilhas.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-25-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-25/notebook.ipynb)
 
 ## Entregas
 

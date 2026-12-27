@@ -11,7 +11,7 @@ Inserção e eliminação nas duas pontas; `collections.deque`; escolha da estru
 
 - Livro: [seção 5.3, Deques](../../livro/5-3-deques.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-28-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-28/notebook.ipynb)
 
 ## Entregas
 

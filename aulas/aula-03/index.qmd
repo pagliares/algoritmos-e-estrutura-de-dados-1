@@ -11,7 +11,7 @@ Medir tempo e contar operações; tamanho da entrada; melhor caso e pior caso.
 
 - Livro: [seção 1.2, Análise de algoritmos](../../livro/1-2-analise-de-algoritmos.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-03-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-03/notebook.ipynb)
 
 ## Entregas
 

@@ -12,7 +12,7 @@ Pivô e partição; caso médio e pior caso; escolha do pivô.
 - Livro: [seção 3.3, Quick sort](../../livro/3-3-quick-sort.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-17-slides.pdf"}
 - [Simulador de quick sort](../../simuladores/quick-sort.html)
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-17/notebook.ipynb)
 
 ## Entregas
 

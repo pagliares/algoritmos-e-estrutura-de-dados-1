@@ -11,7 +11,7 @@ Parênteses balanceados; desfazer e refazer; avaliação de expressões.
 
 - Livro: [seção 5.1, Pilhas](../../livro/5-1-pilhas.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-26-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-26/notebook.ipynb)
 
 ## Entregas
 

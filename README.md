@@ -135,11 +135,23 @@ Na publicação, o GitHub Actions gera o `slides.pdf` ao lado de cada `slides.ht
 
 ### Notebook de uma aula
 
-Salve como `aulas/aula-NN/notebook.ipynb`, com o botão do Colab na primeira célula:
+Salve como `aulas/aula-NN/notebook.ipynb`, com o título e o botão do Colab na primeira célula. O Quarto usa esse título como nome da página:
 
 ```markdown
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-NN/notebook.ipynb)
+# Aula NN · Título da aula
+
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-NN/notebook.ipynb) Abra no Colab para rodar e editar.
 ```
+
+E inclua os links na página da aula:
+
+```markdown
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-NN/notebook.ipynb)
+```
+
+- O código é o do livro. Se uma função ou classe mudar no livro, mude também o notebook da aula e os das aulas seguintes que a reaproveitam.
+- Salve sem as saídas (no Colab, **Editar → Limpar todas as saídas**), para que o aluno faça as previsões antes de ver os resultados.
+- As células **Para conferir** falham enquanto o exercício não é resolvido. Elas levam a etiqueta `raises-exception`, para que o Jupyter continue depois delas.
 
 ### Estudo da semana
 

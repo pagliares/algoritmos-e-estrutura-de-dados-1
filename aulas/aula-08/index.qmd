@@ -12,7 +12,7 @@ Funções que chamam a si mesmas; caso base e passo recursivo; a pilha de chamad
 - Livro: [seção 2.1, Recursão](../../livro/2-1-recursao.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-08-slides.pdf"}
 - [Simulador de recursão](../../simuladores/recursao.html)
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-08/notebook.ipynb)
 
 ## Entregas
 

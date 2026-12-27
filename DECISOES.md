@@ -258,6 +258,16 @@ Situação: **decidido** (vale para o semestre) ou **em avaliação** (proposta,
 
 - **Em avaliação:** a prova vai das 19h20 às 20h40, e a retrospectiva fica com os 20 minutos iniciais. Os slides que não cabem nesse tempo ficam no fim, para rever em casa.
 
+## 2026-12-27 · Notebooks das aulas
+
+**Em avaliação.** As aulas 2 a 18 e 21 a 31 ganham um notebook cada, em `aulas/aula-NN/notebook.ipynb`, com botão para abrir no Colab.
+
+- Cada notebook segue a ordem da aula: o código do livro pronto para rodar, as previsões com espaço para resposta, os testes, as medidas e os exercícios da parte **No laboratório** dos slides.
+- O código é o do livro, com os mesmos nomes. Quando uma aula depende de classes ou funções anteriores, o notebook as traz completas, para rodar sozinho.
+- Os exercícios trazem um esqueleto e uma célula **Para conferir**. A resposta não está no notebook. A maioria está comentada no livro.
+- Os notebooks são publicados sem as saídas, para que o aluno preveja antes de rodar.
+- O `pandas` entra no `requirements.txt`, por causa da aula 18.
+
 ## 2026-12-23 · Pendências
 
 - Código da disciplina, quando for criado: atualizar o programa de ensino.

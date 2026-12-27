@@ -11,7 +11,7 @@ O problema da ordenação; trocas entre vizinhos; parada antecipada; algoritmos 
 
 - Livro: [seção 3.1, Bubble, selection e insertion sort](../../livro/3-1-ordenacao-simples.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-12-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-12/notebook.ipynb)
 
 ## Entregas
 

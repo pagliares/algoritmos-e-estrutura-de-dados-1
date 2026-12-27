@@ -11,7 +11,7 @@ Lista simplesmente encadeada; visita aos nós; inserção no início e no fim.
 
 - Livro: [seção 4.2, Listas simplesmente encadeadas](../../livro/4-2-listas-encadeadas.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-22-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-22/notebook.ipynb)
 
 ## Entregas
 

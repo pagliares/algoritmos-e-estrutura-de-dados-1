@@ -11,7 +11,7 @@ O primeiro a entrar é o primeiro a sair; implementação com lista encadeada e 
 
 - Livro: [seção 5.2, Filas](../../livro/5-2-filas.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-27-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-27/notebook.ipynb)
 
 ## Entregas
 

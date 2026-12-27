@@ -4,9 +4,9 @@ title: "Configuração do ambiente"
 
 ## Opção 1: Google Colab (recomendada)
 
-Não é preciso instalar nada. Cada notebook do site terá um botão **Abrir no Colab**.
+Não é preciso instalar nada. As páginas das aulas 2 a 18 e 21 a 31 têm um notebook, com um botão **Abrir no Colab** no alto.
 
-Clique, entre com sua conta Google e execute as células com **Shift+Enter**. Para guardar suas alterações, use **Arquivo → Salvar uma cópia no Drive**.
+Clique, entre com sua conta Google e execute as células com **Shift+Enter**. Na primeira execução, o Colab avisa que o notebook não foi criado pelo Google. É normal: ele vem do repositório da disciplina, e basta confirmar. Para guardar suas alterações, use **Arquivo → Salvar uma cópia no Drive**.
 
 Se você ainda não tem conta Google, crie uma antes da aula 1 em <https://accounts.google.com/signup>.
 
