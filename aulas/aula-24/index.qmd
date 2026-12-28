@@ -11,7 +11,7 @@ Referência ao anterior; lista circular; comparação com arrays.
 
 - Livro: [seção 4.3, Listas duplamente encadeadas e circulares](../../livro/4-3-listas-duplas-e-circulares.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-24-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-24/notebook.ipynb)
 
 ## Entregas
 

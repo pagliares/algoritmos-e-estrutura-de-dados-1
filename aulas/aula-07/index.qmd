@@ -11,7 +11,7 @@ Alocação dinâmica de memória; como a `list` do Python cresce; custo amortiza
 
 - Livro: [seção 1.4, Arrays](../../livro/1-4-arrays.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-07-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-07/notebook.ipynb)
 
 ## Entregas
 

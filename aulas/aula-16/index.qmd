@@ -11,7 +11,7 @@ Implementação recursiva; O(n log n); memória auxiliar.
 
 - Livro: [seção 3.2, Merge sort](../../livro/3-2-merge-sort.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-16-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-16/notebook.ipynb)
 
 ## Entregas
 

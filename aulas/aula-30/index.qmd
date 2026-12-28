@@ -11,7 +11,7 @@ Por que há colisões; uma lista em cada posição; eliminação.
 
 - Livro: [seção 6.2, Colisões](../../livro/6-2-colisoes.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="aed1-aula-30-slides.pdf"}
-- Notebook: em breve
+- [Notebook](notebook.ipynb) · [abrir no Colab](https://colab.research.google.com/github/pagliares/algoritmos-e-estrutura-de-dados-1/blob/main/aulas/aula-30/notebook.ipynb)
 
 ## Entregas
 
